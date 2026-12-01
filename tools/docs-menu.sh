@@ -185,6 +185,19 @@ check_tqdm() {
     return 0
 }
 
+check_dataclasses_json() {
+    if ! python3 -c "import dataclasses_json" &>/dev/null; then
+        read -p "Package dataclasses-json isn't installed or not visible. Install it? (y/n): " REPLY
+        if [[ "$REPLY" == "y" ]]; then
+            sudo apt install -y python3-dataclasses-json || pip3 install --break-system-packages --user dataclasses-json
+        else
+            echo "Can't continue without dataclasses-json. Exiting..."
+            return 1
+        fi
+    fi
+    return 0
+}
+
 ignore_warnings() {
     echo -e "\033[1;33mNote: You can ignore any warnings about GitHub API authentication.\033[0m"
 }
@@ -425,49 +438,6 @@ check_ssh_keys() {
     fi
 }
 
-# Regenerate CLI documentation
-regen_cli_docs() {
-    start_in_docs_dir
-    check_src_repo || return 1
-    check_ssh_keys || return 1
-
-    local hg_opts="--config extensions.progress= --config progress.assume_tty=True --config progress.delay=0"
-
-    # Non-interactive execution
-    if [ -n "$1" ]; then
-        if [ "$1" = "current" ]; then
-            echo "Regenerating current CLI documentation from default branch..."
-            (cd ~/src && hg $hg_opts up default && hg $hg_opts fetch && ./tools/extract_cli_help.py --base-dir ~/git/docs-internal)
-            return 0
-        elif [[ "$1" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "Regenerating CLI documentation from release-$1 branch..."
-            (cd ~/src && hg $hg_opts up default && hg $hg_opts fetch && hg $hg_opts up "release-$1" && ./tools/extract_cli_help.py --base-dir ~/git/docs-internal)
-            return 0
-        else
-            echo "Error: Invalid version format '$1'. Expected 'current' or 'N.N.N'."
-            return 1
-        fi
-    fi
-
-    # Interactive execution
-    while true; do
-        read -p "Which version of qq CLI docs to generate docs for? Enter a valid Qumulo Core version or q to quit: " version_choice
-        if [ "$version_choice" = "q" ]; then
-            return 0
-        elif [ "$version_choice" = "current" ]; then
-            echo "Regenerating current CLI documentation from default branch..."
-            (cd ~/src && hg $hg_opts up default && hg $hg_opts fetch && ./tools/extract_cli_help.py --base-dir ~/git/docs-internal)
-            break
-        elif [[ "$version_choice" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "Regenerating CLI documentation from release-$version_choice branch..."
-            (cd ~/src && hg $hg_opts up default && hg $hg_opts fetch && hg $hg_opts up "release-$version_choice" && ./tools/extract_cli_help.py --base-dir ~/git/docs-internal)
-            break
-        else
-            echo "Error: Invalid version format '$version_choice'. Expected 'current' or 'N.N.N'."
-        fi
-    done
-}
-
 # Regenerate REST API documentation
 regen_api_docs() {
     start_in_docs_dir
@@ -511,10 +481,54 @@ regen_api_change_log() {
     python3 tools/gen-api-changes.py
 }
 
+# Regenerate CLI documentation
+regen_cli_docs() {
+    start_in_docs_dir
+    check_src_repo || return 1
+    check_ssh_keys || return 1
+
+    local hg_opts="--config extensions.progress= --config progress.assume_tty=True --config progress.delay=0"
+
+    # Non-interactive execution
+    if [ -n "$1" ]; then
+        if [ "$1" = "current" ]; then
+            echo "Regenerating current CLI documentation from default branch..."
+            (cd ~/src && hg $hg_opts up default && hg $hg_opts fetch && ./tools/extract_cli_help.py --base-dir ~/git/docs-internal)
+            return 0
+        elif [[ "$1" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Regenerating CLI documentation from release-$1 branch..."
+            (cd ~/src && hg $hg_opts up default && hg $hg_opts fetch && hg $hg_opts up "release-$1" && ./tools/extract_cli_help.py --base-dir ~/git/docs-internal)
+            return 0
+        else
+            echo "Error: Invalid version format '$1'. Expected 'current' or 'N.N.N'."
+            return 1
+        fi
+    fi
+
+    # Interactive execution
+    while true; do
+        read -p "Which version of qq CLI docs to generate docs for? Enter a valid Qumulo Core version or q to quit: " version_choice
+        if [ "$version_choice" = "q" ]; then
+            return 0
+        elif [ "$version_choice" = "current" ]; then
+            echo "Regenerating current CLI documentation from default branch..."
+            (cd ~/src && hg $hg_opts up default && hg $hg_opts fetch && ./tools/extract_cli_help.py --base-dir ~/git/docs-internal)
+            break
+        elif [[ "$version_choice" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Regenerating CLI documentation from release-$version_choice branch..."
+            (cd ~/src && hg $hg_opts up default && hg $hg_opts fetch && hg $hg_opts up "release-$version_choice" && ./tools/extract_cli_help.py --base-dir ~/git/docs-internal)
+            break
+        else
+            echo "Error: Invalid version format '$version_choice'. Expected 'current' or 'N.N.N'."
+        fi
+    done
+}
+
 # Regenerate qq CLI change log
 regen_cli_change_log() {
     start_in_docs_dir
     check_tqdm || return 1
+    check_dataclasses_json || return 1
 
     echo "Building qq CLI change log..."
     python3 tools/gen-cli-changes.py
