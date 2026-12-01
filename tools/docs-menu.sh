@@ -1008,10 +1008,10 @@ while true; do
     echo -e "15. 🆕\tList CLI documentation with appended content"
     echo
     echo -e "\033[1;33mGenerate Documentation\033[0m"
-    echo -e "16. ⚙️\tRegenerate qq CLI documentation"
-    echo -e "17. ⚙️\tRegenerate qq CLI change log"
-    echo -e "18. ⚙️\tRegenerate REST API documentation"
-    echo -e "19. ⚙️\tRegenerate REST API change log"
+    echo -e "16. ⚙️\tRegenerate REST API documentation"
+    echo -e "17. ⚙️\tRegenerate REST API change log"
+    echo -e "18. ⚙️\tRegenerate qq CLI documentation"
+    echo -e "19. ⚙️\tRegenerate qq CLI change log"
     echo -e "20. ⚙️\tOnly build HTML documentation"
     echo -e "21. ⚙️\tOnly build PDF documentation"
     echo
@@ -1055,10 +1055,10 @@ while true; do
         13) determine_host_upgrade_onprem_release ;;
         14) determine_lowest_replication_version ;;
         15) find_modified_cli ;;
-        16) regen_cli_docs ;;
-        17) regen_cli_change_log ;;
-        18) regen_api_docs ;;
-        19) regen_api_change_log ;;
+        16) regen_api_docs ;;
+        17) regen_api_change_log ;;
+        18) regen_cli_docs ;;
+        19) regen_cli_change_log ;;
         20) build_html_docs ;;
         21) build_pdf_docs ;;
         22) only_serve_docs_locally_tailscale ;;
