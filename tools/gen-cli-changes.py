@@ -671,10 +671,10 @@ def generate_cli_bullets(curr_v, prev_v):
 
     return res.strip()
 
-
 def ensure_dependencies():
     pip_names = {
         "tqdm": "tqdm",
+        "dataclasses_json": "dataclasses-json",
     }
     missing = []
     for module_name in pip_names:
