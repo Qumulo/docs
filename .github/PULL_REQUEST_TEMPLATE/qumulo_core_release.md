@@ -10,15 +10,16 @@
   - [ ] Email to company
 - [ ] Upgrade mode reference
 
-## (Optional) Feature Documentation Updates
+## (Optional) Manual Documentation Updates
 - [ ] Docs updates
 
-## Documentation Updates
-- [ ] `qq` CLI docs
+## Automatic Documentation Updates
 - [ ] REST API docs
 - [ ] REST API change log
+- [ ] `qq` CLI docs
+- [ ] `qq` CLI change log
 
-## Testing
+## Tests
 - [ ] Sidebar checker
 - [ ] Spelling checker
 - [ ] Script, link, and image checker
