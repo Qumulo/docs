@@ -316,8 +316,6 @@ install_docker() {
     fi
 }
 
-check_docker_mtu
-
 # Install Noto Color Emoji required for documentation builds
 install_noto_emoji() {
     if ! dpkg -l | grep -qw fonts-noto-color-emoji; then
