@@ -2645,6 +2645,133 @@ $(document).ready(function() {
   </li>
 </ol>
 
+<h1 id="-updated-upstream">«««&lt; Updated upstream</h1>
+<h3 id="to-add-an-nfs-over-tls-host-access-rule-by-using-the-qumulo-core-web-ui">To Add an NFS over TLS Host Access Rule by Using the Qumulo Core Web UI</h3>
+
+<ol>
+  <li>
+    <p>Log in to the Qumulo Core Web UI.</p>
+  </li>
+  <li>
+    <p>Click <strong>Sharing &gt; NFS Exports</strong>.</p>
+  </li>
+  <li>
+    <p>For an NFS export, in the <strong>Actions</strong> column, click <img class="inline" src="/images/shared-images/admin-guides/edit.png" alt="Edit" style="max-width: 40px">
+.</p>
+  </li>
+  <li>
+    <p>On the <strong>NFS Export</strong> page, in the <strong>Host Access Rules</strong> section, for each rule whose hosts must use NFS over TLS, click <strong>Require TLS</strong>.</p>
+  </li>
+  <li>
+    <p>Click <strong>Save</strong>.</p>
+  </li>
+</ol>
+
+<p>On the <strong>NFS Exports</strong> page, the <strong>Require TLS</strong> column shows the exports that require TLS.</p>
+
+<h3 id="to-add-an-nfs-over-tls-host-access-rule-by-using-the-qq-cli">To Add an NFS over TLS Host Access Rule by Using the qq CLI</h3>
+<div class="alert alert-warning" role="alert">
+<em class="fa fa-warning"></em> <strong>Important</strong><br>   <ul>
+    <li>When you replace all of an export's host access rules by using the <code class="language-plaintext highlighter-rouge">--restrictions</code> flag of the <a href="https://docs.qumulo.com/qq-cli-command-guide/nfs/nfs_modify_export.html"><code class="language-plaintext highlighter-rouge">qq nfs_modify_export</code></a> command or the <a href="https://docs.qumulo.com/rest-api-guide/nfs-methods-v3/v3_nfs_exports_export_id.html"><code class="language-plaintext highlighter-rouge">/v3/nfs/exports/{export_id}</code></a> Qumulo REST API endpoint, you must include <code class="language-plaintext highlighter-rouge">require_tls</code> for each rule to require TLS.</li>
+    <li>A <code class="language-plaintext highlighter-rouge">qq</code> CLI from a Qumulo Core version lower than 7.11.0 disables <strong>Require TLS</strong> for every rule when it creates an export or replaces an export's host access rules, even if the rules file specifies <code class="language-plaintext highlighter-rouge">require_tls</code>. To manage exports that require TLS, use the <code class="language-plaintext highlighter-rouge">qq</code> CLI from Qumulo Core 7.11.0 (or higher).</li>
+  </ul>
+</div>
+
+<ol>
+  <li>
+    <p>To require TLS for an existing host access rule, run the <a href="https://docs.qumulo.com/qq-cli-command-guide/nfs/nfs_modify_export_host_access.html"><code class="language-plaintext highlighter-rouge">qq nfs_modify_export_host_access</code></a>
+ command with the <code class="language-plaintext highlighter-rouge">modify_entry</code> subcommand, specify the export path and the rule’s position, and then use the <code class="language-plaintext highlighter-rouge">--require-tls</code> flag. For example:</p>
+
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>qq nfs_modify_export_host_access <span class="se">\</span>
+  <span class="nt">--export-path</span> /data <span class="se">\</span>
+  modify_entry <span class="se">\</span>
+  <span class="nt">--position</span> 1 <span class="se">\</span>
+  <span class="nt">--require-tls</span>
+</code></pre></div>    </div>
+
+    <p>To stop requiring TLS, use the <code class="language-plaintext highlighter-rouge">--no-require-tls</code> flag instead. To add a new rule that requires TLS, use the <code class="language-plaintext highlighter-rouge">add_entry</code> subcommand with the <code class="language-plaintext highlighter-rouge">--require-tls</code> flag.</p>
+  </li>
+  <li>
+    <p>To check the export’s host access rules, run the <a href="https://docs.qumulo.com/qq-cli-command-guide/nfs/nfs_get_export.html"><code class="language-plaintext highlighter-rouge">qq nfs_get_export</code></a>
+ command and specify the export path. For example:</p>
+
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>qq nfs_get_export <span class="nt">--export-path</span> /data
+</code></pre></div>    </div>
+
+    <p>The following is example output.</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ID:          2
+Export Path: /data
+Tenant ID:   1
+FS Path:     /data
+Description:
+32bit-mapped fields: None
+Host Access:
+ID  Hosts           Authentication Mode       Access Options
+==  ==============  ========================  =========================================
+1   203.0.113.0/24  AUTHENTICATION_MODE_NONE  rw, insecure, xprtsec=tls, no_root_squash
+</code></pre></div>    </div>
+
+    <p>For a rule that requires TLS, the <code class="language-plaintext highlighter-rouge">Access Options</code> column shows <code class="language-plaintext highlighter-rouge">xprtsec=tls</code>.</p>
+  </li>
+</ol>
+
+<h3 id="to-require-nfs-over-tls-while-permitting-some-clients-to-mount-in-plaintext">To Require NFS over TLS while Permitting Some Clients to Mount in Plaintext</h3>
+<p>While you move clients to NFS over TLS, you can require TLS only for the hosts that have already moved. Because Qumulo Core applies the first rule that matches a client, add a rule that requires TLS for the moved hosts and put it above the rule that matches the other hosts. For example:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Position</th>
+      <th>Hosts</th>
+      <th>Require TLS</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td><code class="language-plaintext highlighter-rouge">203.0.113.0/24</code> (moved to TLS)</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td><code class="language-plaintext highlighter-rouge">*</code></td>
+      <td>No</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>To insert a rule at the top of the list, run the <a href="https://docs.qumulo.com/qq-cli-command-guide/nfs/nfs_modify_export_host_access.html"><code class="language-plaintext highlighter-rouge">qq nfs_modify_export_host_access</code></a>
+ command with the <code class="language-plaintext highlighter-rouge">add_entry</code> subcommand and then specify <code class="language-plaintext highlighter-rouge">0</code> for the <code class="language-plaintext highlighter-rouge">--insert-after</code> flag. For example:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>qq nfs_modify_export_host_access <span class="se">\</span>
+  <span class="nt">--export-path</span> /data <span class="se">\</span>
+  add_entry <span class="se">\</span>
+  <span class="nt">--hosts</span> 203.0.113.0/24 <span class="se">\</span>
+  <span class="nt">--insert-after</span> 0 <span class="se">\</span>
+  <span class="nt">--require-tls</span>
+</code></pre></div></div>
+
+<p>As more hosts move, widen the first rule. When most hosts have moved, you can reverse the arrangement: put a rule without <strong>Require TLS</strong> for the hosts that still mount in plaintext first, and a rule with <strong>Require TLS</strong> for all hosts (<code class="language-plaintext highlighter-rouge">*</code>) below it.</p>
+
+<p>An NFSv4.1 TLS mount—that a client makes while it has a plaintext NFSv4.1 mount of the same node open—sends its traffic in plaintext, and a rule with <strong>Require TLS</strong> refuses that traffic. For this reason, you should count a host as moved only when it has no plaintext NFSv4.1 cluster export mounts left and the <code class="language-plaintext highlighter-rouge">findmnt</code> command shows <code class="language-plaintext highlighter-rouge">xprtsec=tls</code> for each of its mounts of the cluster. For more information, see <a href="nfs-over-tls-enabling-using.html#mixing-tls-and-plaintext-mounts-on-one-client">Mixing TLS and Plaintext Mounts on One Client</a>.</p>
+
+<blockquote>
+  <blockquote>
+    <blockquote>
+      <blockquote>
+        <blockquote>
+          <blockquote>
+            <blockquote>
+              <p>Stashed changes</p>
+            </blockquote>
+          </blockquote>
+        </blockquote>
+      </blockquote>
+    </blockquote>
+  </blockquote>
+</blockquote>
+
 <h2 id="to-troubleshoot-host-access-rules-for-an-nfs-export">To Troubleshoot Host Access Rules for an NFS Export</h2>
 <p>This section describes the troubleshooting steps for a scenario in which an NFS client can’t mount or access an NFS export.</p>
 
