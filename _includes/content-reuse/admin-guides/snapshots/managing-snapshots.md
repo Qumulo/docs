@@ -82,7 +82,7 @@ The **Snapshots** page lets you navigate a large number of snapshots.
 
    The table rows match your query as you type.
 
-1. (Optional) To turn off filtering, click **disable filters**.
+1. (Optional) To disable filtering, click **disable filters**.
 
 ### To Delete a Single Snapshot
 1. {{site.logIntoWebUI}}

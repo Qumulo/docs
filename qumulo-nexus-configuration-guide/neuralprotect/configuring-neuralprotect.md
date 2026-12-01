@@ -46,7 +46,7 @@ Nexus users can subscribe to email alerts for the clusters in their account.
 
 1. Choose the instances that you want to receive alerts from.
 
-1. In the **Alerts to receive** section, under **Threat Detection**, turn on the NeuralProtect alert types that you want.
+1. In the **Alerts to receive** section, under **Threat Detection**, enable the NeuralProtect alert types that you want.
 
 ## To Configure Exclude and Suppression Behavior
 NeuralProtect lets you configure glob path patterns to control how detection behavior applies to specific parts of the file system.

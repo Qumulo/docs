@@ -10,7 +10,7 @@ This section lists common debugging techniques.
    {{site.varNfsConf}}
    {{site.data.alerts.end}}
 
-1. Turn on `rpcdebug`, for example:
+1. Enable `rpcdebug`, for example:
 
    ```bash
    rpcdebug -m nfs -s all && rpcdebug -m rpc -s all
