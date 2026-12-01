@@ -18,6 +18,38 @@ div#toc {
 
 ## 7.11 Releases
 
+### Qumulo Core 7.11.1
+{{ nexusLink }}
+
+<ul>
+  <li>Removed <code>qq portal_list_quorum_events</code> command</li>
+  <li>Added <code>--exclude</code> flag to <code>qq audit_create_destination</code> command</li>
+  <li>Added <code>--json</code> flag to <code>qq audit_list_destinations</code> command</li>
+  <li>
+    Added flags to <code>qq audit_modify_destination</code> command:
+    <ul>
+      <li><code>--all</code></li>
+      <li><code>--exclude</code></li>
+      <li><code>--remove-exclusion</code></li>
+    </ul>
+  </li>
+  <li>
+    Modified <code>qq frozen_thaw</code> command:
+    <ul>
+      <li>Added <code>--restore-days</code> flag to <code>qq frozen_thaw</code> command</li>
+      <li>Added <code>LOW</code> value to <code>qq frozen_thaw --priority</code> command</li>
+      <li>Changed description of <code>qq frozen_thaw</code> command</li>
+      <li>
+        Changed help text for the following flags of the <code>qq frozen_thaw</code> command:
+        <ul>
+          <li><code>--priority</code></li>
+          <li><code>--tier</code></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
 ### Qumulo Core 7.11.0 (Quarterly)
 {{ nexusLink }}
 
@@ -722,7 +754,7 @@ div#toc {
       <li><code>qq object_bridge_export_rule_get</code></li>
       <li><code>qq object_bridge_export_rule_list</code></li>
       <li><code>qq portal_get_file_system</code></li>
-      <li><code>qq portal_list_filesystems</code></li>
+      <li><code>qq portal_list_file_systems</code></li>
     </ul>
   </li>
   <li>
@@ -1046,8 +1078,8 @@ div#toc {
   <li>
     Changed help text for commands:
     <ul>
-      <li><code>qq network_create_network --dns-servers</code></li>
-      <li><code>qq network_modify_network --dns-servers</code></li>
+      <li><code>qq network_add_network --dns-servers</code></li>
+      <li><code>qq network_mod_network --dns-servers</code></li>
     </ul>
   </li>
   <li>Added <code>--source</code> flag to <code>qq time_set</code> command</li>
@@ -1115,7 +1147,7 @@ div#toc {
     Added <code>--json</code> flag to commands:
     <ul>
       <li><code>qq portal_get_file_system</code></li>
-      <li><code>qq portal_list_filesystems</code></li>
+      <li><code>qq portal_list_file_systems</code></li>
     </ul>
   </li>
 </ul>

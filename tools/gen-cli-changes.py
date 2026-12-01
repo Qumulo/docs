@@ -190,7 +190,8 @@ def get_all_releases_from_gravyweb():
         parser = ReleaseIndexParser()
         parser.feed(html_content)
         return {v for v in parser.versions if parse_version_tuple(v) >= MIN_VERSION_CUTOFF}
-    except Exception:
+    except Exception as e:
+        print(f"Warning: failed to fetch release index from Gravyweb: {e}", file=sys.stderr)
         return set()
 
 
@@ -314,6 +315,7 @@ def fetch_version(version, force):
     try:
         rev = resolve_gravyweb_revision(version)
         if not rev:
+            print(f"Warning: could not resolve revision for {version} from Gravyweb", file=sys.stderr)
             cli_data[version] = None
             return
         envdir = tempfile.mkdtemp(prefix=f"qq-cli-{version}-")
@@ -331,17 +333,20 @@ def fetch_version(version, force):
             timeout=600,
         )
         if proc.returncode != 0 or not proc.stdout.strip():
+            print(f"Warning: extraction failed for {version}: {proc.stderr.strip()}", file=sys.stderr)
             cli_data[version] = None
             return
         data = json.loads(proc.stdout)
         if data.get("subclass_count", 0) < MIN_EXPECTED_COMMANDS:
+            print(f"Warning: only {data.get('subclass_count', 0)} commands extracted for {version}", file=sys.stderr)
             cli_data[version] = None
             return
         os.makedirs(CACHE_DIR, exist_ok=True)
         with open(cache_path, "w") as f:
             json.dump(data, f)
         cli_data[version] = data
-    except Exception:
+    except Exception as e:
+        print(f"Warning: fetch_version({version}) raised {e}", file=sys.stderr)
         cli_data[version] = None
     finally:
         if envdir:
@@ -690,6 +695,7 @@ def ensure_dependencies():
         print("pip install failed. Exiting.")
         sys.exit(1)
 
+
 def main():
     ensure_dependencies()
     from tqdm import tqdm
@@ -834,6 +840,7 @@ def main():
 
     final_output = yaml_header + "".join(processed_body)
     final_output = re.sub(r"\n+## ", r"\n\n\n## ", final_output)
+    final_output = re.sub(r"\n+### ", r"\n\n### ", final_output)
     final_output = re.sub(r"\n{3,}(?!## )", "\n\n", final_output)
 
     with open(TARGET_FILE, "w", encoding="utf-8") as f:
