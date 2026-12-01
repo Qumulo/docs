@@ -148,17 +148,20 @@ if !in_ci && not_in_sidebar.any?
       )
 
       if commit_success && prompt_yes?("Push changes? (y/n) ")
-        ssh_cmd = "ssh -o UserKnownHostsFile=#{Dir.home}/.ssh/known_hosts"
-        # Include default identity file if present so OpenSSH skips /etc/passwd lookup
-        %w[id_ed25519 id_rsa].each do |key|
-          key_path = File.join(Dir.home, ".ssh", key)
-          if File.exist?(key_path)
-            ssh_cmd += " -i #{key_path}"
-            break
+        # Let git/ssh use standard ~/.ssh/config and ssh-agent first
+        push_success = system("git", "push")
+
+        # Fallback only if default ssh fails (e.g., containerized environment without /etc/passwd)
+        unless push_success
+          ssh_args = ["ssh", "-o", "UserKnownHostsFile=#{File.join(Dir.home, '.ssh', 'known_hosts')}"]
+          %w[id_ed25519 id_ecdsa id_rsa].each do |key|
+            key_path = File.join(Dir.home, ".ssh", key)
+            ssh_args += ["-i", key_path] if File.exist?(key_path)
           end
+
+          push_success = system({ "GIT_SSH_COMMAND" => ssh_args.join(" ") }, "git", "push")
         end
 
-        push_success = system({ "GIT_SSH_COMMAND" => ssh_cmd }, "git", "push")
         warn "Warning: git push failed." unless push_success
       end
     end
