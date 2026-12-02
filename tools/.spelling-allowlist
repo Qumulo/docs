@@ -71,6 +71,7 @@ DnsAdmins
 donut
 DriveKey
 DS
+DSA
 Dx
 dæmon
 dæmons
@@ -78,6 +79,8 @@ EBS
 ECC
 ECDSA
 ECR
+Ed25519
+Ed448
 EdgeConnect
 ENI
 Entra
@@ -198,6 +201,7 @@ NeuralProtect
 NFS
 NIC
 NICs
+NIST
 NLB
 NLBs
 NLM
@@ -336,6 +340,7 @@ uncomment
 unconfigured
 Unencrypted
 unmount
+unmounts
 unpartitioned
 Unrack
 unregister

@@ -24,8 +24,12 @@ check_environment() {
         "$HOME/src/environment" > /tmp/env.out 2> /tmp/env.err
     }
 
+    local env_ok=false
+
     # First execution attempt
-    if ! run_env_check; then
+    if run_env_check; then
+        env_ok=true
+    else
         # Check if stderr or stdout contains the low disk space warning
         if grep -q "You've got a root file system which is less than 5 GB free!" /tmp/env.err /tmp/env.out 2>/dev/null; then
             echo -e "\033[1;33mRoot file system has less than 5 GB free.\033[0m"
@@ -40,22 +44,20 @@ check_environment() {
                 sweep_toolchain
 
                 echo "Retrying environment initialization..."
-                run_env_check
+                run_env_check && env_ok=true
             fi
         fi
 
         # If run_env_check is still failing, attempt toolchain remediation in a subshell
-        if ! run_env_check; then
-            if [[ -d "$HOME/src" ]]; then
-                echo "Detected an error while running environment script. Remediating toolchain..."
-                (cd "$HOME/src" && unset PYTHONPATH PYTHONHOME LD_LIBRARY_PATH && hg up default && hg fetch && ./prebuild)
-                run_env_check
-            fi
+        if [[ "$env_ok" == false && -d "$HOME/src" ]]; then
+            echo "Detected an error while running environment script. Remediating toolchain..."
+            (cd "$HOME/src" && unset PYTHONPATH PYTHONHOME LD_LIBRARY_PATH && hg up default && hg fetch && ./prebuild)
+            run_env_check && env_ok=true
         fi
     fi
 
     # Evaluate stdout environment variables only if run_env_check succeeded
-    if run_env_check && [[ -s /tmp/env.out ]]; then
+    if [[ "$env_ok" == true && -s /tmp/env.out ]]; then
         eval "$(cat /tmp/env.out)"
     fi
 }
@@ -64,6 +66,8 @@ check_symlinks() {
     local git_dir="$HOME/git"
     local docs_symlink="$git_dir/docs-internal"
     local vectara_symlink="$git_dir/vectara-ingest"
+
+    [[ (-e "$docs_symlink" || -L "$docs_symlink") && (-e "$vectara_symlink" || -L "$vectara_symlink") ]] && return 0
 
     # Detect current script directory as default repo location
     local script_path
@@ -326,6 +330,34 @@ install_docker() {
             echo "Can't continue without installing Docker. Exiting..."
             exit 1
         fi
+    fi
+}
+
+# Check whether the Docker bridge MTU is larger than the host interface MTU to prevent HTTP downloads
+# inside containers (such as GitHub and Ruby Gems) from freezing or failing with connection resets.
+check_docker_mtu() {
+    [[ "$(uname -s)" == "Linux" ]] || return 0
+    local iface host_mtu docker_mtu
+    iface=$(awk '$2 == "00000000" {print $1; exit}' /proc/net/route 2>/dev/null)
+    host_mtu=$(cat "/sys/class/net/${iface}/mtu" 2>/dev/null)
+    [[ -n "$host_mtu" ]] || return 0
+
+    # Fast path: standard 1500+ host MTU with no custom daemon.json needs no Docker daemon calls
+    if [[ "$host_mtu" -ge 1500 && ! -f /etc/docker/daemon.json ]]; then
+        return 0
+    fi
+
+    docker info >/dev/null 2>&1 || return 0
+    docker_mtu=$(docker network inspect bridge --format '{{index .Options "com.docker.network.driver.mtu"}}' 2>/dev/null)
+    docker_mtu=${docker_mtu:-1500}
+    if [[ "$docker_mtu" -gt "$host_mtu" ]]; then
+        echo ""
+        echo -e "\033[1;33m⚠️  Important: Docker's network MTU ($docker_mtu) is larger than the MTU of '$iface' ($host_mtu).\033[0m"
+        echo ""
+        echo -e "\033[1;33mHTTPS downloads inside containers, such as GitHub and RubyGems, can hang or fail with connection resets.\033[0m"
+        echo -e "\033[1;33mTo fix this, add \"mtu\": $host_mtu to /etc/docker/daemon.json and run: sudo systemctl restart docker\033[0m"
+        echo -e "\033[1;33m(Restarting Docker stops every running container.)\033[0m"
+        echo
     fi
 }
 
@@ -959,6 +991,7 @@ reverse_integrate_all_changes_from_mainline() {
 check_environment	# Set up environment variables and fix the toolchain if necessary
 check_symlinks		# Verify repository structures
 install_docker		# Install Docker if necessary
+check_docker_mtu    # Check Docker MTU
 install_noto_emoji	# Install Noto Emoji if necessary
 
 # Evaluate flag execution

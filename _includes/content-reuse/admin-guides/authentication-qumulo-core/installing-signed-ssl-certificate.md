@@ -18,6 +18,8 @@ Your Qumulo cluster uses one SSL certificate for every service that encrypts its
 
   * Not password-protected
 
+For more information, see [Cluster Certificate Requirements in Qumulo Core](../encryption-in-transit/cluster-certificate-requirements.html).
+
 ## To Install Signed SSL Certificates on a Qumulo Cluster from the Command Line
 
 1. Verify that your certificate and the CA-bundle are in the PEM format by running the `file *` command.

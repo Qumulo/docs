@@ -182,8 +182,47 @@ if [[ -f /.dockerenv ]] || grep -qa docker /proc/1/cgroup; then
     esac
 
 else
-    # Running outside the container
-    
+    # Running outside the container (on the host)
+
+    # Pre-flight MTU mismatch check (Linux hosts only)
+    if [[ "$(uname -s)" == "Linux" ]] && command -v ip >/dev/null 2>&1 && command -v docker >/dev/null 2>&1; then
+        # Find the default route interface and its MTU
+        DEFAULT_IFACE=$(ip route show default 2>/dev/null | awk '/default/ {print $5; exit}')
+        HOST_MTU=$(cat "/sys/class/net/${DEFAULT_IFACE}/mtu" 2>/dev/null || echo "")
+
+        # Get Docker's default bridge network MTU (defaults to 1500 if unset)
+        DOCKER_MTU=$(docker network inspect bridge --format '{{index .Options "com.docker.network.driver.mtu"}}' 2>/dev/null || echo "")
+        DOCKER_MTU=${DOCKER_MTU:-1500}
+
+        if [[ -n "$HOST_MTU" && "$DOCKER_MTU" -gt "$HOST_MTU" ]]; then
+            echo ""
+            echo -e "\033[1;33m⚠️  Warning: Docker network MTU ($DOCKER_MTU) is larger than your host interface '$DEFAULT_IFACE' MTU ($HOST_MTU).\033[0m"
+            echo "This causes HTTPS downloads (such as GitHub or RubyGems) to hang and fail with connection resets inside containers."
+            echo ""
+
+            # Only prompt interactively if attached to a terminal
+            if [[ -t 0 ]]; then
+                read -r -p "Would you like to configure Docker's MTU to $HOST_MTU in /etc/docker/daemon.json now? (requires sudo) [y/N] " REPLY
+                if [[ "$REPLY" =~ ^[Yy]$ ]]; then
+                    if [[ -f /etc/docker/daemon.json ]] && [[ -s /etc/docker/daemon.json ]]; then
+                        echo -e "\033[1;33m/etc/docker/daemon.json already exists. Please add \"mtu\": $HOST_MTU manually and run: sudo systemctl restart docker\033[0m"
+                        exit 1
+                    else
+                        sudo mkdir -p /etc/docker
+                        echo "{\"mtu\": $HOST_MTU}" | sudo tee /etc/docker/daemon.json >/dev/null
+                        sudo systemctl restart docker
+                        echo -e "\033[1;32m✓ Docker MTU updated to $HOST_MTU and daemon restarted.\033[0m"
+                    fi
+                else
+                    echo "Skipping automatic fix. To fix manually, set \"mtu\": $HOST_MTU in /etc/docker/daemon.json and restart Docker."
+                fi
+            else
+                echo "Non-interactive shell detected. Set \"mtu\": $HOST_MTU in /etc/docker/daemon.json and restart Docker."
+            fi
+            echo ""
+        fi
+    fi
+
     # Start the container immediately
     exec docker run -ti \
         --user "$(id -u):$(id -g)" \
