@@ -17,6 +17,18 @@ If Qumulo Core doesn't discover any unconfigured nodes, it displays the message 
 {{site.data.alerts.end}}
 
 
+## How IP Address Reassignment Works in Qumulo Core
+{% include important.html content="Because Qumulo Core assigns persistent addresses to nodes in ascending order, the IP address to which you have connected to manage your Qumulo cluster might belong to a different node in the cluster or might be reserved for a node that hasn't yet joined the cluster, if your management session is interrupted as a result of committing a networking change. Reconnect to your cluster by using one of the reassigned IP addresses." %}
+
+* If you extend the IP address range _to the top_ of the IP address pool, the following conditions don't apply.
+
+* If you add IP addresses (for example, `{{ site.exampleIP0 }}`&ndash;`{{ site.exampleIP3 }}`) _to the bottom_ of the IP address pool (for example, `{{ site.exampleIP4 }}`&ndash;`{{ site.exampleIP7 }}`) for a 4-node Qumulo cluster, the system&hellip;
+
+  * Reassigns all existing nodes to different IP addresses
+
+  * Assigns the lowest IP addresses to the first nodes in the cluster, for example to `{{ site.exampleIP0 }}`&ndash;`{{ site.exampleIP3 }}`
+
+
 ## Prerequisites
 * **Sufficient Static IP Addresses:** The number of static IP addresses must be equal to or greater than the number of nodes in your cluster. For more information, see [IP Failover with Qumulo Core](https://care.qumulo.com/hc/en-us/articles/115007075107) on Qumulo Care.
 
