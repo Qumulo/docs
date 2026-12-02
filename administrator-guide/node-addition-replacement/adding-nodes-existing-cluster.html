@@ -2738,6 +2738,29 @@ $(document).ready(function() {
   </ul>
 </div>
 
+<h2 id="how-ip-address-reassignment-works-in-qumulo-core">How IP Address Reassignment Works in Qumulo Core</h2>
+<div class="alert alert-warning" role="alert">
+<span class="alert-title"><span class="fa fa-warning"></span> <strong>Important</strong></span><br> Because Qumulo Core assigns persistent addresses to nodes in ascending order, the IP address to which you have connected to manage your Qumulo cluster might belong to a different node in the cluster or might be reserved for a node that hasn’t yet joined the cluster, if your management session is interrupted as a result of committing a networking change. Reconnect to your cluster by using one of the reassigned IP addresses.
+</div>
+
+<ul>
+  <li>
+    <p>If you extend the IP address range <em>to the top</em> of the IP address pool, the following conditions don’t apply.</p>
+  </li>
+  <li>
+    <p>If you add IP addresses (for example, <code class="language-plaintext highlighter-rouge">203.0.113.0</code>–<code class="language-plaintext highlighter-rouge">203.0.113.3</code>) <em>to the bottom</em> of the IP address pool (for example, <code class="language-plaintext highlighter-rouge">203.0.113.4</code>–<code class="language-plaintext highlighter-rouge">203.0.113.7</code>) for a 4-node Qumulo cluster, the system…</p>
+
+    <ul>
+      <li>
+        <p>Reassigns all existing nodes to different IP addresses</p>
+      </li>
+      <li>
+        <p>Assigns the lowest IP addresses to the first nodes in the cluster, for example to <code class="language-plaintext highlighter-rouge">203.0.113.0</code>–<code class="language-plaintext highlighter-rouge">203.0.113.3</code></p>
+      </li>
+    </ul>
+  </li>
+</ul>
+
 <h2 id="prerequisites">Prerequisites</h2>
 <ul>
   <li>
