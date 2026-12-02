@@ -1,0 +1,3231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="utf-8">
+
+<!-- Headers -->
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta http-equiv="Content-Security-Policy" content="
+  default-src 'self'; 
+  script-src 'self' 'unsafe-inline'
+    https://cdn.datatables.net    
+    https://cdn.jsdelivr.net    
+    https://cdnjs.cloudflare.com
+    https://maxcdn.bootstrapcdn.com
+    https://www.googletagmanager.com;
+  connect-src 'self'
+    https://*.googletagmanager.com
+    https://*.google-analytics.com
+    https://api.vectara.io  
+    https://maxcdn.bootstrapcdn.com;
+  img-src 'self' data:
+    https://*.google-analytics.com
+    https://*.googletagmanager.com;
+  style-src 'self' 'unsafe-inline'
+    https://cdn.datatables.net
+    https://fonts.googleapis.com
+    https://maxcdn.bootstrapcdn.com; 
+  font-src 'self' data:
+    https://fonts.gstatic.com
+    https://maxcdn.bootstrapcdn.com; 
+  frame-src 
+    https://www.googletagmanager.com;
+  object-src 'none';
+  base-uri 'self';
+">
+<!-- The following replaces frame-ancestors 'self', which is unsupported in meta tags. -->
+<script>
+  if (self !== top) {
+    top.location = self.location;
+  }
+</script>
+
+<!-- AI Agent Discovery Headers -->
+<link rel="sitemap" type="application/xml" href="https://docs.qumulo.com/sitemap.xml">
+<link rel="service-doc" href="https://docs.qumulo.com/">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enabling and Using NFS over TLS in Qumulo Core | Qumulo Documentation Portal</title>
+
+<link rel="canonical" href="https://docs.qumulo.com/azure-native-administrator-guide/nfs/nfs-over-tls-enabling-using.html">
+
+<!-- Organization JSON-LD Schema -->
+<script>
+fetch('/data/organization.json')
+.then(response => response.text())
+.then(structuredDataText => {
+  const script = document.createElement('script');
+  script.setAttribute('type', 'application/ld+json');
+  script.textContent = structuredDataText;
+  document.head.appendChild(script);
+});    
+</script>
+
+<!-- Website JSON-LD Schema -->
+<script>
+fetch('/data/website.json')
+.then(response => response.text())
+.then(structuredDataText => {
+  const script = document.createElement('script');
+  script.setAttribute('type', 'application/ld+json');
+  script.textContent = structuredDataText;
+  document.head.appendChild(script);
+});    
+</script>
+
+<!-- BEGIN TO PREPARE WEBSITE RESOURCES -->
+<!-- Preload image for LCP request discovery -->
+<link rel="preload" href="/images/below-header.webp" as="image" fetchpriority="high">
+
+<!-- Preconnect to CDNs -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://maxcdn.bootstrapcdn.com">
+
+<!-- Prefetch DNS -->
+<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+
+<!-- BEGIN TO LOAD WEBSITE RESOURCES -->
+<!-- Load Bootstrap and Font Awesome -->
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<!-- Load local stylesheets inline -->
+<link rel="stylesheet" href="/css/boxshadowproperties.css">
+<link rel="stylesheet" href="/css/customstyles.css">
+<link rel="stylesheet" href="/css/grt-cookies-consent.css">
+<link rel="stylesheet" href="/css/modern-business.css">
+<link rel="stylesheet" href="/css/syntax.css">
+<link rel="stylesheet" href="/css/theme-blue.css">
+
+<!-- Optimize web font load
+     * Loading Noto Color Emoji by using `link rel=stylesheet`
+       syntax causes multiple versions of the font to load.
+     * Additional instructions are necessary for Font Awesome
+       to load with the font-display attribute.
+-->
+<style>
+  @import url('https://fonts.googleapis.com/css?family=Montserrat&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap');
+  @font-face {
+    font-family:'FontAwesome';
+    src: url('/fonts/fontawesome-webfont.woff?v=4.7.0') format('woff'),
+         url('/fonts/fontawesome-webfont.woff2?v=4.7.0') format('woff2');
+    font-display: swap;
+  }
+</style>
+
+<!-- Web font fallbacks for older browsers -->
+<noscript>
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Montserrat&display=swap">
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap">
+</noscript>
+
+<!-- Define page metadata -->
+<meta name="description" content="This section provides an overview of how NFS over TLS works in Qumulo Core.">
+
+<!-- Open Graph Meta Tags -->
+<meta property="og:title" content="Enabling and Using NFS over TLS in Qumulo Core | Qumulo Documentation Portal">
+<meta property="og:url" content="https://docs.qumulo.com/azure-native-administrator-guide/nfs/nfs-over-tls-enabling-using.html">
+<meta property="og:site_name" content="Qumulo Documentation Portal">
+<meta property="og:description" content="This section provides an overview of how NFS over TLS works in Qumulo Core.">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://docs.qumulo.com/images/docs.qumulo.com-qumulo-documentation-portal-630px.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter Meta Tags -->
+<meta name="twitter:title" content="Enabling and Using NFS over TLS in Qumulo Core | Qumulo Documentation Portal">
+<meta property="twitter:url" content="https://docs.qumulo.com/azure-native-administrator-guide/nfs/nfs-over-tls-enabling-using.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:description" content="This section provides an overview of how NFS over TLS works in Qumulo Core.">
+<meta name="twitter:image" content="https://docs.qumulo.com/images/docs.qumulo.com-qumulo-documentation-portal-418px.png">
+<meta property="twitter:domain" content="docs.qumulo.com">
+
+<!-- Define favicon variants -->
+<link rel="shortcut icon" href=/favicon.ico>
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="194x194" href="/images/favicon-194x194.png">
+<link rel="manifest" href="/images/site.webmanifest">
+<link rel="mask-icon" href="/images/safari-pinned-tab.svg" color="#5bbad5">
+<meta name="apple-mobile-web-app-title" content="Qumulo Documentation Portal">
+<meta name="application-name" content="Qumulo Documentation Portal">
+<meta name="msapplication-TileColor" content="#2b5797">
+<meta name="msapplication-TileImage" content="/images/mstile-144x144.png">
+<meta name="msapplication-config" content="/images/browserconfig.xml">
+<meta name="theme-color" content="#ffffff">
+
+<!-- Define RSS feed -->
+<!-- TEMPORARILY DISABLED
+<link rel="alternate" href="https://docs.qumulo.com/feed.xml" type="application/rss+xml" title="">
+-->
+
+<!-- Load scripts from cloudflare.com -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.4.1/jquery.cookie.min.js"></script>
+
+<!-- Load local scripts with dependencies on jQuery -->
+<script src="/js/jquery.navgoco.min.js"></script>
+
+<!-- Load scripts from jsdelivr.net and cloudflare.com -->
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/5.0.0/anchor.min.js"></script>
+
+<!-- Load local scripts with dependencies on Bootstrap and Anchor JS -->
+<script src="/js/toc.js"></script>
+<script src="/js/customscripts.js"></script>
+
+<!-- Fallback for IE9 -->
+<!--[if lt IE 9]>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/respond.js/1.4.2/respond.min.js"></script>
+<![endif]-->
+
+<!-- Load default Google Analytics consent settings -->
+<script src="/js/grt-cookie-consent-default.js"></script>
+
+<!-- Load Google Analytics -->
+<meta name="google-site-verification" content="_KoxPR0qF_ZeMyH6uWvlX84cFRujO_AZ1eq0eT9alAg">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-81J7N4LMSE"></script>
+<script defer src="/js/googletag.js"></script>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js"></script>
+    
+    <script>
+        $(document).ready(function() {
+            // Initialize navgoco with default options
+            $("#mysidebar").navgoco({
+                caretHtml: '',
+                accordion: true,
+                openClass: 'active', // open
+                save: false, // leave false or nav highlighting doesn't work right
+                cookie: {
+                    name: 'navgoco',
+                    expires: false,
+                    path: '/'
+                },
+                slide: {
+                    duration: 400,
+                    easing: 'swing'
+                }
+            });
+
+            $("#collapseAll").click(function(e) {
+                e.preventDefault();
+                $("#mysidebar").navgoco('toggle', false);
+            });
+
+            $("#expandAll").click(function(e) {
+                e.preventDefault();
+                $("#mysidebar").navgoco('toggle', true);
+            });
+
+        });
+
+    </script>
+    <script>
+        $(function () {
+            $('[data-toggle="tooltip"]').tooltip()
+        })
+    </script>
+    <script>
+        $(document).ready(function() {
+            if (Cookies.get('reading_mode') == '1' ) {
+                $("#tg-sb-sidebar").toggle();
+                $("#tg-sb-content").toggleClass('col-md-9');
+                $("#tg-sb-content").toggleClass('col-md-12');
+                $("#tg-sb-icon").toggleClass('fa-toggle-on');
+                $("#tg-sb-icon").toggleClass('fa-toggle-off');                   
+            }
+            
+            $("#tg-sb-link").click(function() {
+                if (Cookies.get('reading_mode') == '1' ) {
+                    // If the Reading Mode is on, remove the cookie.
+                    Cookies.remove('reading_mode');
+                } else {
+                    // If the Reading Mode is on, place the cookie.
+                    Cookies.set('reading_mode', '1');
+                }
+                
+                // Toggle the Reading Mode and change the button color.
+                $("#tg-sb-sidebar").toggle();
+                $("#tg-sb-content").toggleClass('col-md-9');
+                $("#tg-sb-content").toggleClass('col-md-12');
+                $("#tg-sb-icon").toggleClass('fa-toggle-on');
+                $("#tg-sb-icon").toggleClass('fa-toggle-off');
+            });
+        });
+    </script>
+    
+
+</head>
+<body data-page="doc">
+<!-- ==================== TOPNAV START ==================== -->
+<div class="above-header"></div>
+
+<div class="header-container">
+<header class="header">
+  <div class="logo">
+    <a class="header-link" href="https://docs.qumulo.com/">
+      <picture>
+	<source type="image/webp" srcset="/images/qumulo-logo.webp">
+	<source type="image/png" srcset="/images/qumulo-logo.png">	      
+        <img class="header-logo" src="/images/qumulo-logo.png" alt="Qumulo Logo">
+      </picture>
+    </a>
+  </div>
+
+  <div class="nav-wrapper">
+    <span class="icon-menu"></span>
+    <nav class="user-nav" id="user-nav">
+      <div class="qf2header">
+        <div class="flex-links">
+          <a class="header-link header-right" href="https://qumulo.com/company/about-qumulo/" target="_blank">About Qumulo</a>
+          <a class="header-link header-right" href="https://care.qumulo.com/s/knowledge" target="_blank">Knowledge Base</a>
+          <a class="header-link header-right" href="https://nexus.qumulo.com/" target="_blank">Nexus <span class="emoji">🔒</span></a>
+        </div>
+        <div class="contact-links">
+          <a class="btn-contact no_icon" href="https://qumulocare.slack.com/">Send Slack Message</a>
+          <a class="btn-contact no_icon" href="https://care.qumulo.com/s/submit-a-case">Open a Case</a>
+        </div>
+      </div>
+    </nav>
+</div>
+</header>
+</div>
+<div class="below-header navbar navbar-inverse navbar-static-top">
+    <div class="container topnavlinks">
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand" href="/index.html">&nbsp;<span class="projectTitle"> Qumulo Documentation Portal</span></a>
+        </div>
+        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+            <ul class="nav navbar-nav navbar-right">
+                <!-- toggle sidebar button -->
+                <li><a id="tg-sb-link" href="#" data-proofer-ignore><i id="tg-sb-icon" class="fa fa-toggle-off"></i> Toggle Reading Mode</a></li>
+
+                <li><a id="view-favorites" href="/favorites.html" data-proofer-ignore><i id="fav-nav-icon" class="fa fa-star-o"></i> View Favorites</a></li>
+
+                <!-- entries without drop-downs appear here -->
+
+
+
+
+                
+                <!-- entries with drop-downs appear here -->
+                <!-- conditional logic to control which topnav appears for the audience defined in the configuration file.-->
+                
+                
+                <li>
+                  <div id="search-demo-container">
+                    <div class="parent">
+                      <div class="search_container">
+                        <div id="search-widget">
+                          <div class="vectara__search_Box">
+                            <form id="vectara__search_form" action="/search.html" method="GET">
+                              <input class="vectara__search_field" name="query" id="search-input" placeholder="What would you like to know?" autofocus>
+                              <button class="vectara__logo_btn">
+                                <img class="vectara__search_logo" width="26" height="28" src="/images/magnifying-glass.png" alt="Search">
+                              </button>
+                            </form>
+                          </div>
+                        </div>
+                        <ul class="tags" id="widget-tags"></ul>
+                      </div>
+                    </div>
+                  </div>
+                  <ul id="list"></ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+        <!-- /.container -->
+</div>
+<!-- ==================== TOPNAV END ==================== -->
+
+<!-- Page Content -->
+
+<div class="container">
+  <main id="main">
+    <!-- Content Row -->
+    <div class="row">
+        
+        
+            <!-- Sidebar Column -->
+            <div class="col-md-3" id="tg-sb-sidebar">
+                
+
+
+<div class="nav nav-buttons">
+  
+    <a target="_blank" rel="noopener" href="https://github.com/qumulo/docs/blob/mainline/azure-native-administrator-guide/nfs/nfs-over-tls-enabling-using.md" class="btn btn-default githubEditButton no_icon" role="button" data-proofer-ignore><span class="fa fa-github fa-lg"></span> Edit on GitHub</a>
+  
+
+  
+    <a target="_blank" rel="noopener" href="/pdf/azure-native-qumulo-administrator-guide.pdf" class="btn btn-default downloadPDFButton no_icon" role="button"><span class="glyphicon glyphicon-file" aria-hidden="true"></span> Download PDF</a>
+  
+</div>
+
+
+<ul id="mysidebar" class="nav">
+  <li class="sidebarTitle"> </li>
+  
+  
+  
+      
+  
+
+  
+
+  
+
+  
+  <li>
+  
+
+  <a title="Azure Native Qumulo Administrator Guide" href="" data-proofer-ignore>
+  
+  
+  
+  
+
+  
+
+  Azure Native Qumulo Administrator Guide
+  </a>
+
+      <ul>
+          
+          
+          
+          <li>
+            <a title="Documentation Home" href="/index.html">
+              Documentation Home
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Guide Table of Contents" href="/azure-native-administrator-guide/">
+              Guide Table of Contents
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Contacting the Qumulo Care Team" href="/contacting-qumulo-care-team.html">
+              Contacting the Qumulo Care Team
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+      </ul>
+   </li>
+     
+      
+  
+
+  
+
+  
+
+  
+  <li>
+  
+
+  <a title="Getting Started" href="/azure-native-administrator-guide/getting-started/index.html" data-proofer-ignore>
+  
+  
+  
+  
+
+  
+
+  Getting Started
+  </a>
+
+      <ul>
+          
+          
+          
+          <li>
+            <a title="How Azure Native Qumulo Works" href="/azure-native-administrator-guide/getting-started/how-azure-native-qumulo-works.html">
+              How Azure Native Qumulo Works
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Virtual Networking Prerequisites" href="/azure-native-administrator-guide/getting-started/virtual-networking-prerequisites-azure-native-qumulo.html">
+              Virtual Networking Prerequisites
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Deploying an Instance" href="/azure-native-administrator-guide/getting-started/deploying-instance-azure-native-qumulo.html">
+              Deploying an Instance
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Connecting to Microsoft Entra Domain Services" href="/azure-native-administrator-guide/getting-started/connecting-azure-native-qumulo-to-microsoft-entra-domain-services.html">
+              Connecting to Microsoft Entra Domain Services
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Performance Characteristics and Default Limits" href="/azure-native-administrator-guide/getting-started/performance-characteristics-default-limits-azure-native-qumulo.html">
+              Performance Characteristics and Default Limits
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Supported Configurations and Known Limits" href="/azure-native-administrator-guide/getting-started/supported-configurations-known-limits.html">
+              Supported Configurations and Known Limits
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Replication Version Requirements" href="/azure-native-administrator-guide/getting-started/replication-version-requirements.html">
+              Replication Version Requirements
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+      </ul>
+   </li>
+     
+      
+  
+
+  
+
+  
+
+  
+  <li>
+  
+
+  <a title="Authentication" href="/azure-native-administrator-guide/authentication-qumulo-core/index.html" data-proofer-ignore>
+  
+  
+  
+  
+
+  
+
+  Authentication
+  </a>
+
+      <ul>
+          
+          
+          
+          <li>
+            <a title="Installing a Signed SSL Certificate" href="/azure-native-administrator-guide/authentication-qumulo-core/installing-signed-ssl-certificate.html">
+              Installing a Signed SSL Certificate
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Installing a Custom Root CA Certificate" href="/azure-native-administrator-guide/authentication-qumulo-core/installing-custom-root-ca-certificate.html">
+              Installing a Custom Root CA Certificate
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Configuring Active Directory" href="/azure-native-administrator-guide/authentication-qumulo-core/configuring-ad.html">
+              Configuring Active Directory
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Configuring LDAP" href="/azure-native-administrator-guide/authentication-qumulo-core/configuring-ldap.html">
+              Configuring LDAP
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Configuring SAML Single Sign-On (SSO)" href="/azure-native-administrator-guide/authentication-qumulo-core/configuring-saml-single-sign-on-sso.html">
+              Configuring SAML Single Sign-On (SSO)
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Configuring Search Trusted Domains" href="/azure-native-administrator-guide/authentication-qumulo-core/configuring-search-trusted-domains-active-directory.html">
+              Configuring Search Trusted Domains
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Creating and Using Bearer Tokens" href="/azure-native-administrator-guide/authentication-qumulo-core/creating-using-bearer-tokens-to-authenticate-qumulo-rest-api-calls.html">
+              Creating and Using Bearer Tokens
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+      </ul>
+   </li>
+     
+      
+  
+
+  
+
+  
+
+  
+  <li>
+  
+
+  <a title="Connecting to External Services" href="/azure-native-administrator-guide/connecting-to-external-services/index.html" data-proofer-ignore>
+  
+  
+  
+  
+
+  
+
+  Connecting to External Services
+  </a>
+
+      <ul>
+          
+          
+          
+          <li>
+            <a title="Creating and Using Access Tokens" href="/azure-native-administrator-guide/connecting-to-external-services/creating-using-access-tokens-to-authenticate-external-services-qumulo-core.html">
+              Creating and Using Access Tokens
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Connecting a Kubernetes Cluster" href="/azure-native-administrator-guide/connecting-to-external-services/connecting-kubernetes-cluster-with-container-storage-interface-csi-driver.html">
+              Connecting a Kubernetes Cluster
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+      </ul>
+   </li>
+     
+      
+  
+
+  
+
+  
+
+  
+  <li>
+  
+
+  <a title="Authorization" href="/azure-native-administrator-guide/authorization-qumulo-core/index.html" data-proofer-ignore>
+  
+  
+  
+  
+
+  
+
+  Authorization
+  </a>
+
+      <ul>
+          
+          
+          
+          <li>
+            <a title="Managing Role-Based Access Control (RBAC)" href="/azure-native-administrator-guide/authorization-qumulo-core/managing-role-based-access-control-rbac.html">
+              Managing Role-Based Access Control (RBAC)
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Managing Cross-Protocol (XPP) Permissions" href="/azure-native-administrator-guide/authorization-qumulo-core/managing-cross-protocol-permissions-xpp.html">
+              Managing Cross-Protocol (XPP) Permissions
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Using SMB Host Restrictions" href="/azure-native-administrator-guide/authorization-qumulo-core/using-smb-host-restrictions.html">
+              Using SMB Host Restrictions
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Using Active Directory for POSIX Attributes" href="/azure-native-administrator-guide/authorization-qumulo-core/using-active-directory-for-posix-attributes.html">
+              Using Active Directory for POSIX Attributes
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Managing File Locks" href="/azure-native-administrator-guide/authorization-qumulo-core/managing-file-locks.html">
+              Managing File Locks
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+      </ul>
+   </li>
+     
+      
+  
+
+  
+
+  
+
+  
+  <li>
+  
+
+  <a title="Encryption at Rest" href="/azure-native-administrator-guide/encryption-at-rest/index.html" data-proofer-ignore>
+  
+  
+  
+  
+
+  
+
+  Encryption at Rest
+  </a>
+
+      <ul>
+          
+          
+          
+          <li>
+            <a title="Managing Encryption at Rest" href="/azure-native-administrator-guide/encryption-at-rest/managing-encryption-at-rest.html">
+              Managing Encryption at Rest
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+      </ul>
+   </li>
+     
+      
+  
+
+  
+
+  
+
+  
+  <li>
+  
+
+  <a title="Encryption in Transit" href="/azure-native-administrator-guide/encryption-in-transit/index.html" data-proofer-ignore>
+  
+  
+  
+  
+
+  
+
+  Encryption in Transit
+  </a>
+
+      <ul>
+          
+          
+          
+          <li>
+            <a title="Cluster Certificate Requirements" href="/azure-native-administrator-guide/encryption-in-transit/cluster-certificate-requirements.html">
+              Cluster Certificate Requirements
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Managing SMB3 Encryption in Transit" href="/azure-native-administrator-guide/encryption-in-transit/managing-smb3-encryption-in-transit.html">
+              Managing SMB3 Encryption in Transit
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="How NFSv4.1 Works with Kerberos" href="/azure-native-administrator-guide/kerberos/kerberos-with-qumulo-core.html">
+              How NFSv4.1 Works with Kerberos
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li class="active">
+            <a title="Enabling and Using NFS over TLS" href="/azure-native-administrator-guide/nfs/nfs-over-tls-enabling-using.html">
+              Enabling and Using NFS over TLS
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Host Access Rules for NFS Exports" href="/azure-native-administrator-guide/nfs/configuring-troubleshooting-host-access-rules-nfs-exports.html">
+              Host Access Rules for NFS Exports
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+      </ul>
+   </li>
+     
+      
+  
+
+  
+
+  
+
+  
+  <li>
+  
+
+  <a title="Cryptographic Key Management" href="/azure-native-administrator-guide/cryptographic-key-management/index.html" data-proofer-ignore>
+  
+  
+  
+  
+
+  
+
+  Cryptographic Key Management
+  </a>
+
+      <ul>
+          
+          
+          
+          <li>
+            <a title="Generating and Storing ECDSA Keys" href="/azure-native-administrator-guide/cryptographic-key-management/generating-storing-ecdsa-keys.html">
+              Generating and Storing ECDSA Keys
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Managing Security Keys" href="/azure-native-administrator-guide/cryptographic-key-management/managing-security-keys.html">
+              Managing Security Keys
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+      </ul>
+   </li>
+     
+      
+  
+
+  
+
+  
+
+  
+  <li>
+  
+
+  <a title="Storage Management" href="/azure-native-administrator-guide/storage-management/index.html" data-proofer-ignore>
+  
+  
+  
+  
+
+  
+
+  Storage Management
+  </a>
+
+      <ul>
+          
+          
+          
+          <li>
+            <a title="Creating and Managing Directory Quotas" href="/azure-native-administrator-guide/storage-management/creating-directory-quotas.html">
+              Creating and Managing Directory Quotas
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+      </ul>
+   </li>
+     
+      
+  
+
+  
+
+  
+
+  
+  <li>
+  
+
+  <a title="Network Configuration" href="/azure-native-administrator-guide/network-configuration/index.html" data-proofer-ignore>
+  
+  
+  
+  
+
+  
+
+  Network Configuration
+  </a>
+
+      <ul>
+          
+          
+          
+          <li>
+            <a title="Required Networking Ports" href="/azure-native-administrator-guide/network-configuration/required-ports.html">
+              Required Networking Ports
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Configuring IPv6" href="/azure-native-administrator-guide/network-configuration/configuring-ipv6.html">
+              Configuring IPv6
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Configuring Round-Robin DNS on Windows Server" href="/azure-native-administrator-guide/network-configuration/configuring-round-robin-dns-windows-server.html">
+              Configuring Round-Robin DNS on Windows Server
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Configuring Qumulo Authoritative DNS (QDNS)" href="/azure-native-administrator-guide/network-configuration/configuring-authoritative-dns.html">
+              Configuring Qumulo Authoritative DNS (QDNS)
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+      </ul>
+   </li>
+     
+      
+  
+
+  
+
+  
+
+  
+  <li>
+  
+
+  <a title="Cloud Data Fabric" href="/azure-native-administrator-guide/cloud-data-fabric/index.html" data-proofer-ignore>
+  
+  
+  
+  
+
+  
+
+  Cloud Data Fabric
+  </a>
+
+      <ul>
+          
+          
+          
+          <li>
+            <a title="How Cloud Data Fabric Works" href="/azure-native-administrator-guide/cloud-data-fabric/how-portal-creation-enables-cloud-data-fabric.html">
+              How Cloud Data Fabric Works
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Known Limits for Cloud Data Fabric" href="/azure-native-administrator-guide/cloud-data-fabric/known-limits.html">
+              Known Limits for Cloud Data Fabric
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Configuring a Portal Relationship" href="/azure-native-administrator-guide/cloud-data-fabric/configuring-portal-relationship.html">
+              Configuring a Portal Relationship
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Changing the Portal Relationship Type" href="/azure-native-administrator-guide/cloud-data-fabric/changing-portal-relationship-type.html">
+              Changing the Portal Relationship Type
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Configuring Cache Management" href="/azure-native-administrator-guide/cloud-data-fabric/configuring-cache-management-for-spoke-portals.html">
+              Configuring Cache Management
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+      </ul>
+   </li>
+     
+      
+  
+
+  
+
+  
+
+  
+  <li>
+  
+
+  <a title="Web UI" href="/azure-native-administrator-guide/web-ui/index.html" data-proofer-ignore>
+  
+  
+  
+  
+
+  
+
+  Web UI
+  </a>
+
+      <ul>
+          
+          
+          
+          <li>
+            <a title="Setting the Web UI Login Banner" href="/azure-native-administrator-guide/web-ui/login-banner.html">
+              Setting the Web UI Login Banner
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Setting the Web UI Inactivity Timeout" href="/azure-native-administrator-guide/web-ui/inactivity-timeout.html">
+              Setting the Web UI Inactivity Timeout
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+      </ul>
+   </li>
+     
+      
+  
+
+  
+
+  
+
+  
+  <li>
+  
+
+  <a title="qq CLI" href="/azure-native-administrator-guide/qq-cli/index.html" data-proofer-ignore>
+  
+  
+  
+  
+
+  
+
+  qq CLI
+  </a>
+
+      <ul>
+          
+          
+          
+          <li>
+            <a title="Getting Started with the qq CLI" href="/azure-native-administrator-guide/qq-cli/getting-started.html">
+              Getting Started with the qq CLI
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Enabling Autocomplete for the qq CLI" href="/azure-native-administrator-guide/qq-cli/enabling-autocomplete.html">
+              Enabling Autocomplete for the qq CLI
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+      </ul>
+   </li>
+     
+      
+  
+
+  
+
+  
+
+  
+  <li>
+  
+
+  <a title="Metadata" href="/azure-native-administrator-guide/metadata/index.html" data-proofer-ignore>
+  
+  
+  
+  
+
+  
+
+  Metadata
+  </a>
+
+      <ul>
+          
+          
+          
+          <li>
+            <a title="Managing User-Defined Metadata" href="/azure-native-administrator-guide/metadata/managing-user-defined-metadata.html">
+              Managing User-Defined Metadata
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+      </ul>
+   </li>
+     
+      
+  
+
+  
+
+  
+
+  
+  <li>
+  
+
+  <a title="Snapshots" href="/azure-native-administrator-guide/snapshots/index.html" data-proofer-ignore>
+  
+  
+  
+  
+
+  
+
+  Snapshots
+  </a>
+
+      <ul>
+          
+          
+          
+          <li>
+            <a title="How Snapshots Work" href="/azure-native-administrator-guide/snapshots/how-snapshots-work.html">
+              How Snapshots Work
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Managing Snapshots" href="/azure-native-administrator-guide/snapshots/managing-snapshots.html">
+              Managing Snapshots
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Locking and Unlocking Snapshots" href="/azure-native-administrator-guide/snapshots/locking-unlocking-snapshots.html">
+              Locking and Unlocking Snapshots
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Recovering Files by Using Snapshots" href="/azure-native-administrator-guide/snapshots/recovering-files.html">
+              Recovering Files by Using Snapshots
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+      </ul>
+   </li>
+     
+      
+  
+
+  
+
+  
+
+  
+  <li>
+  
+
+  <a title="Data Replication" href="/azure-native-administrator-guide/replicating-data/index.html" data-proofer-ignore>
+  
+  
+  
+  
+
+  
+
+  Data Replication
+  </a>
+
+      <ul>
+          
+          
+          
+          <li>
+            <a title="Creating and Managing a Continuous Replication Relationship" href="/azure-native-administrator-guide/replicating-data/creating-managing-continuous-replication-relationship.html">
+              Creating and Managing a Continuous Replication Relationship
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Shift-To Amazon S3" href="/azure-native-administrator-guide/replicating-data/shift-to-s3.html">
+              Shift-To Amazon S3
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Shift-From Amazon S3" href="/azure-native-administrator-guide/replicating-data/shift-from-s3.html">
+              Shift-From Amazon S3
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+      </ul>
+   </li>
+     
+      
+  
+
+  
+
+  
+
+  
+  <li>
+  
+
+  <a title="File System Changes" href="/azure-native-administrator-guide/watching-file-attribute-directory-changes/index.html" data-proofer-ignore>
+  
+  
+  
+  
+
+  
+
+  File System Changes
+  </a>
+
+      <ul>
+          
+          
+          
+          <li>
+            <a title="How File System Change Notifications Work" href="/azure-native-administrator-guide/watching-file-attribute-directory-changes/how-file-system-change-notifications-work.html">
+              How File System Change Notifications Work
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Watching for Changes with SMB2 CHANGE_NOTIFY" href="/azure-native-administrator-guide/watching-file-attribute-directory-changes/smb2-change-notify.html">
+              Watching for Changes with SMB2 CHANGE_NOTIFY
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Watching for Changes with REST" href="/azure-native-administrator-guide/watching-file-attribute-directory-changes/rest.html">
+              Watching for Changes with REST
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+      </ul>
+   </li>
+     
+      
+  
+
+  
+
+  
+
+  
+  <li>
+  
+
+  <a title="NFS" href="/azure-native-administrator-guide/nfs/index.html" data-proofer-ignore>
+  
+  
+  
+  
+
+  
+
+  NFS
+  </a>
+
+      <ul>
+          
+          
+          
+          <li>
+            <a title="Creating and Managing an NFS Export" href="/azure-native-administrator-guide/nfs/creating-nfs-export.html">
+              Creating and Managing an NFS Export
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Enabling and Using NFSv4.1" href="/azure-native-administrator-guide/nfs/nfsv4.1-enabling-using.html">
+              Enabling and Using NFSv4.1
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li class="active">
+            <a title="Enabling and Using NFS over TLS" href="/azure-native-administrator-guide/nfs/nfs-over-tls-enabling-using.html">
+              Enabling and Using NFS over TLS
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Managing File Access Permissions with ACLs" href="/azure-native-administrator-guide/nfs/nfsv4.1-acls.html">
+              Managing File Access Permissions with ACLs
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Host Access Rules for NFS Exports" href="/azure-native-administrator-guide/nfs/configuring-troubleshooting-host-access-rules-nfs-exports.html">
+              Host Access Rules for NFS Exports
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+      </ul>
+   </li>
+     
+      
+  
+
+  
+
+  
+
+  
+  <li>
+  
+
+  <a title="NFSv4.1 with Kerberos" href="/azure-native-administrator-guide/kerberos/index.html" data-proofer-ignore>
+  
+  
+  
+  
+
+  
+
+  NFSv4.1 with Kerberos
+  </a>
+
+      <ul>
+          
+          
+          
+          <li>
+            <a title="How NFSv4.1 Works with Kerberos" href="/azure-native-administrator-guide/kerberos/kerberos-with-qumulo-core.html">
+              How NFSv4.1 Works with Kerberos
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Prerequisites for Joining to Active Directory" href="/azure-native-administrator-guide/kerberos/kerberos-prerequisites-joining-cluster-active-directory.html">
+              Prerequisites for Joining to Active Directory
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Configuring Active Directory" href="/azure-native-administrator-guide/kerberos/kerberos-configuring-active-directory.html">
+              Configuring Active Directory
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Performing Additional Cluster Configuration" href="/azure-native-administrator-guide/kerberos/kerberos-additional-cluster-configuration.html">
+              Performing Additional Cluster Configuration
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Using Kerberos Permissions" href="/azure-native-administrator-guide/kerberos/kerberos-qumulo-permissions.html">
+              Using Kerberos Permissions
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Configuring a Linux Client" href="/azure-native-administrator-guide/kerberos/kerberos-configuring-linux-client.html">
+              Configuring a Linux Client
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Configuring Cross-Domain Active Directory Trusts" href="/azure-native-administrator-guide/kerberos/kerberos-configuring-cross-domain-active-directory-trusts.html">
+              Configuring Cross-Domain Active Directory Trusts
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Troubleshooting NFSv4.1 with Kerberos" href="/azure-native-administrator-guide/kerberos/kerberos-troubleshooting.html">
+              Troubleshooting NFSv4.1 with Kerberos
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+      </ul>
+   </li>
+     
+      
+  
+
+  
+
+  
+
+  
+  <li>
+  
+
+  <a title="SMB" href="/azure-native-administrator-guide/smb/index.html" data-proofer-ignore>
+  
+  
+  
+  
+
+  
+
+  SMB
+  </a>
+
+      <ul>
+          
+          
+          
+          <li>
+            <a title="Creating and Managing an SMB Share" href="/azure-native-administrator-guide/smb/creating-smb-share.html">
+              Creating and Managing an SMB Share
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Resolving Access Issues with an SMB Share" href="/azure-native-administrator-guide/smb/resolving-smb-share-permission-errors-on-windows-clients.html">
+              Resolving Access Issues with an SMB Share
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Managing File Shares by Using the Shared Folders MMC Snap-In" href="/azure-native-administrator-guide/smb/managing-file-shares-shared-folders-mmc.html">
+              Managing File Shares by Using the Shared Folders MMC Snap-In
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+      </ul>
+   </li>
+     
+      
+  
+
+  
+
+  
+
+  
+  <li>
+  
+
+  <a title="S3 API" href="/azure-native-administrator-guide/s3-api/index.html" data-proofer-ignore>
+  
+  
+  
+  
+
+  
+
+  S3 API
+  </a>
+
+      <ul>
+          
+          
+          
+          <li>
+            <a title="Configuring and Using the S3 API" href="/azure-native-administrator-guide/s3-api/configuring-using-s3-api.html">
+              Configuring and Using the S3 API
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Creating and Managing S3 Access Keys" href="/azure-native-administrator-guide/s3-api/creating-managing-s3-access-keys.html">
+              Creating and Managing S3 Access Keys
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Creating and Managing S3 Buckets" href="/azure-native-administrator-guide/s3-api/creating-managing-s3-buckets.html">
+              Creating and Managing S3 Buckets
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Managing Access to S3 Buckets" href="/azure-native-administrator-guide/s3-api/managing-access-to-s3-buckets.html">
+              Managing Access to S3 Buckets
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Managing Access Policies for S3 Buckets" href="/azure-native-administrator-guide/s3-api/managing-access-policies-for-s3-buckets.html">
+              Managing Access Policies for S3 Buckets
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Managing Multipart S3 Uploads" href="/azure-native-administrator-guide/s3-api/managing-multipart-uploads.html">
+              Managing Multipart S3 Uploads
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Managing S3 Bucket Versioning" href="/azure-native-administrator-guide/s3-api/managing-s3-bucket-versioning.html">
+              Managing S3 Bucket Versioning
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Managing Object Lock for S3 Buckets" href="/azure-native-administrator-guide/s3-api/managing-object-lock-for-s3-buckets.html">
+              Managing Object Lock for S3 Buckets
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Supported Functionality and Limits" href="/azure-native-administrator-guide/s3-api/supported-s3-functionality-known-limits.html">
+              Supported Functionality and Limits
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+      </ul>
+   </li>
+     
+      
+  
+
+  
+
+  
+
+  
+  <li>
+  
+
+  <a title="Monitoring and Metrics" href="/azure-native-administrator-guide/monitoring-and-metrics/index.html" data-proofer-ignore>
+  
+  
+  
+  
+
+  
+
+  Monitoring and Metrics
+  </a>
+
+      <ul>
+          
+          
+          
+          <li>
+            <a title="How Cloud-Based Monitoring Works" href="/azure-native-administrator-guide/monitoring-and-metrics/how-cloud-based-monitoring-works.html">
+              How Cloud-Based Monitoring Works
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="How Audit Logging Works" href="/azure-native-administrator-guide/monitoring-and-metrics/how-audit-logging-works.html">
+              How Audit Logging Works
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Configuring NeuralProtect in ANQ" href="/qumulo-nexus-configuration-guide/neuralprotect/configuring-neuralprotect.html">
+              Configuring NeuralProtect in ANQ
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="OpenMetrics API Specification" href="/azure-native-administrator-guide/monitoring-and-metrics/openmetrics-api-specification.html">
+              OpenMetrics API Specification
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+      </ul>
+   </li>
+     
+      
+      
+      
+</ul>
+
+<!-- this highlights the active parent class in the navgoco sidebar. this is critical so that the parent expands when you're viewing a page. This must appear below the sidebar code above. Otherwise, if placed inside customscripts.js, the script runs before the sidebar code runs and the class never gets inserted.-->
+<script>$("li.active").parents('li').addClass("active");</script>
+
+            </div>
+            
+        
+
+        <!-- Content Column -->
+        <div class="col-md-9" id="tg-sb-content">
+            
+
+
+
+
+
+
+
+<nav>
+<div class="breadcrumb-line">
+  <a href='/'>Home</a> <span>&rsaquo;</span> 
+
+
+  <a href='/azure-native-administrator-guide/'>Azure Native Qumulo Administrator Guide</a> <span>&rsaquo;</span>
+
+
+
+  <a href='/azure-native-administrator-guide/nfs/index.html'>NFS</a> <span>&rsaquo;</span>
+
+
+  Enabling and Using NFS over TLS in Qumulo Core
+  </div>
+</nav>
+
+
+            
+
+<div class="post-header">
+   <div class="star" id="page-star" title="Save to Favorites">&#9733;</div>
+   <h1 class="post-title-main">Enabling and Using NFS over TLS in Qumulo Core</h1>
+</div>
+
+
+
+<div class="post-content">
+
+    
+    
+<!-- Create the automatic mini-TOC on a page (unless disabled with #toc{display:none;}.
+     Note: If you use HTML tags, add an ID to the heading so that it appears in the mini-TOC.
+-->
+
+<script>
+$(document).ready(function() {
+    $('#toc').toc({
+      minimumHeaders: 2,
+      listType: 'ul',
+      showSpeed: 0,
+      headers: 'h2'
+    });
+
+    /* Account for the space that the floating toolbar takes up. */
+    $('#toc').on('click', 'a', function() {
+      var target = $(this.getAttribute('href')), 
+          scroll_target = target.offset().top
+          $(window).scrollTop(scroll_target - 10);
+      return false
+    });
+});
+</script>
+
+
+<div id="toc"></div>
+
+    
+
+   <p>This section provides an overview of how NFS over TLS works in Qumulo Core.</p>
+   
+     
+     <p>NFS over TLS encrypts NFSv3 and NFSv4.1 traffic in transit by using Transport Layer Security (TLS) 1.3, according to <a target="_blank" href="https://www.ietf.org/rfc/rfc9289.txt">RFC 9289</a>
+. This section explains how to configure your Qumulo cluster and your Linux clients to encrypt NFS traffic by using NFS over TLS and how to require TLS for specific hosts.</p>
+
+<p>In Qumulo Core 7.11.0 (and higher), Linux NFS clients can mount NFS exports over TLS, which a Qumulo cluster permits by default.</p>
+
+<div class="alert alert-warning" role="alert">
+<em class="fa fa-warning"></em> <strong>Important</strong><br>   <ul>
+    <li>To use NFS over TLS, you must <a href="../authentication-qumulo-core/installing-signed-ssl-certificate.html">install your own cluster certificate</a>.</li>
+    <li>A new Qumulo cluster has a self-signed certificate for <code class="language-plaintext highlighter-rouge">localhost</code>. No NFS client trusts this certificate and no client mounts by the name <code class="language-plaintext highlighter-rouge">localhost</code>. Until you install your own certificate, every TLS mount fails.</li>
+    <li>An NFSv4.1 client can mount with a <a href="../kerberos/kerberos-with-qumulo-core.html">Kerberos</a> security flavor and the <code class="language-plaintext highlighter-rouge">xprtsec=tls</code> option. However, because NFS over TLS encrypts the same traffic, we don't recommend combining it with Kerberos by using the <code class="language-plaintext highlighter-rouge">sec=krb5p</code> option.</li>
+  </ul>
+</div>
+
+<h2 id="how-qumulo-core-refuses-plaintext-nfs-calls">How Qumulo Core Refuses Plaintext NFS Calls</h2>
+<p>When <a href="configuring-troubleshooting-host-access-rules-nfs-exports.html#require-tls">a host access rule requires TLS</a>, Qumulo Core refuses the plaintext NFS calls of the hosts that the rule matches.</p>
+
+<div class="alert alert-warning" role="alert">
+<em class="fa fa-warning"></em> <strong>Important</strong><br>   <ul>
+    <li>On NFSv4.1, because writes into the client's page cache and the <code class="language-plaintext highlighter-rouge">close()</code> system call still succeed, the client can lose any writes that it hasn't yet sent to the cluster.</li>
+    <li>If a host access rule refuses a plaintext mount, mount the export by using the <code class="language-plaintext highlighter-rouge">xprtsec=tls</code> option, or change the host access rule that matches the client.</li>
+    <li>
+      <p>Host access rules that require TLS never refuse Mount Protocol (MOUNT), Network Lock Manager (NLM), Network Status Monitor (NSM), or <em>port mapper calls</em> (<code class="language-plaintext highlighter-rouge">rpcbind</code> requests). Even for a TLS mount, the Linux client sends MOUNT calls and NLM lock calls over separate plaintext connections.</p>
+      <p>Because refusing these calls can break every NFSv3 TLS mount, the <code class="language-plaintext highlighter-rouge">showmount -e</code> command still lists the export and the MOUNT call of a plaintext NFSv3 mount succeeds before its first NFS call fails.</p>
+    </li>
+    <li>Because NFSv3 calls over RDMA or UDP can't use TLS, a host access rule that requires TLS refuses all of them. If your Qumulo cluster doesn't support NFS over TLS, no client can enable TLS and host access rules that require TLS refuse every NFS call from any host that they match.</li>
+  </ul>
+</div>
+
+<ul>
+  <li>
+    <p><strong>NFSv3:</strong> Qumulo Core answers each plaintext NFS call with the <code class="language-plaintext highlighter-rouge">NFS3ERR_ACCES</code> error code, which the Linux client reports as <code class="language-plaintext highlighter-rouge">Permission denied</code>. A new plaintext mount of the export fails with an error message similar to the following example:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>mount.nfs: access denied by server while mounting cluster.example.com:/data
+</code></pre></div>    </div>
+
+    <p>On a plaintext mount that is already open, the next <code class="language-plaintext highlighter-rouge">close()</code>, <code class="language-plaintext highlighter-rouge">fsync()</code>, or <code class="language-plaintext highlighter-rouge">stat()</code> system call fails with the <code class="language-plaintext highlighter-rouge">Permission denied</code> error message.</p>
+  </li>
+  <li>
+    <p><strong>NFSv4.1:</strong> Qumulo Core answers each plaintext NFS call with the <code class="language-plaintext highlighter-rouge">NFS4ERR_WRONGSEC</code> error code. A new plaintext mount of the export fails with an error message similar to the following example:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>mount.nfs: Operation not permitted for cluster.example.com:/data on /mnt/data
+</code></pre></div>    </div>
+
+    <p>On a plaintext mount that is already open, reads and the <code class="language-plaintext highlighter-rouge">fsync()</code> and <code class="language-plaintext highlighter-rouge">stat()</code> system calls fail with the <code class="language-plaintext highlighter-rouge">Operation not permitted</code> error message.</p>
+  </li>
+</ul>
+
+<h3 id="what-tls-protects-in-qumulo-core">What TLS Protects in Qumulo Core</h3>
+<div class="alert alert-warning" role="alert">
+<span class="alert-title"><span class="fa fa-warning"></span> <strong>Important</strong></span><br> To protect a directory, you must require TLS from each export through which clients can reach it.
+</div>
+
+<p>When a host access rule that requires TLS matches a host, TLS protects the NFSv3 and NFSv4.1 calls and replies that carry your data and metadata. The following traffic remains in plaintext:</p>
+
+<ul>
+  <li>
+    <p>MOUNT calls and the export’s root file handle within the MOUNT reply</p>
+  </li>
+  <li>
+    <p>NLM <code class="language-plaintext highlighter-rouge">LOCK</code>, <code class="language-plaintext highlighter-rouge">TEST</code>, and <code class="language-plaintext highlighter-rouge">UNLOCK</code> calls and the file handles within them</p>
+  </li>
+  <li>
+    <p>NLM callbacks and NSM notifications that the cluster sends to clients</p>
+  </li>
+  <li>
+    <p>The export names that the NFSv4.1 pseudo-root lists</p>
+  </li>
+</ul>
+
+<p>As with every setting of a host access rule, a TLS requirement applies to the export that the client mounts. If an export without the TLS requirement contains the directory of another export that requires TLS, a client that mounts the outer export reaches the inner export’s files in plaintext. Similarly, a second export of the same directory serves its files under its own host access rules.</p>
+
+<h2 id="prerequisites">Prerequisites</h2>
+<p>This section lists the prerequisites for enabling and using NFS over TLS.</p>
+
+<ul>
+  <li>
+    <p>Qumulo Core 7.11.0 (or higher)</p>
+  </li>
+  <li>
+    <p id="client-requirements">Linux NFS clients that meet the following criteria:</p>
+
+    <ul>
+      <li>
+        <p>RPC-with-TLS support in the kernel, for example in:</p>
+
+        <ul>
+          <li>
+            <p>Debian 13 (or higher)</p>
+          </li>
+          <li>
+            <p>Linux 6.5 (or higher)</p>
+          </li>
+          <li>
+            <p>Red Hat Enterprise Linux (RHEL) 9.4 (or higher)</p>
+          </li>
+          <li>
+            <p>Ubuntu 24.04 (or higher)</p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>The <code class="language-plaintext highlighter-rouge">tls</code> kernel module</p>
+
+        <div class="alert alert-info" role="alert">
+<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> Ubuntu 24.04 loads this kernel module automatically when a client starts a TLS mount.
+        </div>
+      </li>
+      <li>
+        <p>The <code class="language-plaintext highlighter-rouge">tlshd</code> dæmon from the <code class="language-plaintext highlighter-rouge">ktls-utils</code> package, installed and running.</p>
+
+        <div class="alert alert-warning" role="alert">
+<span class="alert-title"><span class="fa fa-warning"></span> <strong>Important</strong></span><br> To mount by IP address, ensure that a reverse DNS lookup of the address returns a hostname that the cluster certificate lists. The <code class="language-plaintext highlighter-rouge">tlshd</code> dæmon from the <code class="language-plaintext highlighter-rouge">ktls-utils</code> 0.9 package (the version in Ubuntu 24.04) checks the certificate against this hostname but ignores the address.
+        </div>
+
+        <p>To install the package and start the dæmon, run the command for your client’s operating system:</p>
+
+        <ul>
+          <li>
+            <p><strong>Debian and Ubuntu:</strong> <code class="language-plaintext highlighter-rouge">sudo apt install ktls-utils &amp;&amp; sudo systemctl enable --now tlshd</code></p>
+          </li>
+          <li>
+            <p><strong>RHEL:</strong> <code class="language-plaintext highlighter-rouge">sudo dnf install ktls-utils &amp;&amp; sudo systemctl enable --now tlshd</code></p>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>A cluster certificate that meets the <a href="../encryption-in-transit/cluster-certificate-requirements.html">cluster certificate requirements</a> and lists, in a Subject Alternative Name (SAN) entry, a hostname that resolves to the Qumulo cluster</p>
+
+    <p>To view your cluster certificate, run the <code class="language-plaintext highlighter-rouge">openssl x509 -in cluster.pem -noout -text</code> command.</p>
+
+    <div class="alert alert-info" role="alert">
+<em class="fa fa-info-circle"></em> <strong>Note</strong><br>       <ul>
+        <li>Because a single cluster certificate serves every tenant on your cluster, the certificate must list every hostname that any tenant's clients use for mounts and every tenant's clients can read all of these hostnames.</li>
+        <li>When you replace the cluster certificate:           <ul>
+            <li>A client that doesn't trust the new certificate continues to work only until its connection reopens. Its next operation then fails immediately with the <code class="language-plaintext highlighter-rouge">Permission denied</code> error message. NFSv4.1 clients retry the handshake in the background about once a second and the next operation succeeds without a remount as soon as the client trusts the new certificate.</li>
+            <li>All nodes in the cluster begin to use the new certificate as soon as the <a href="https://docs.qumulo.com/qq-cli-command-guide/ssl/ssl_modify_certificate.html"><code class="language-plaintext highlighter-rouge">qq ssl_modify_certificate</code></a> command completes. New TLS handshakes use the new certificate and connections that already use TLS keep the previous certificate until they close.</li>
+            <li>The new certificate applies to FTP, NFS over TLS, the Qumulo Core Web UI, the Qumulo REST API, and the S3 API.</li>
+            <li>To check that a client trusts the new certificate, mount an NFS export over TLS from the client.</li>
+          </ul>
+        </li>
+        <li>For information about installing a cluster certificate, see <a href="../authentication-qumulo-core/installing-signed-ssl-certificate.html">Installing a Signed SSL Certificate on a Qumulo Cluster</a>.</li>
+      </ul>
+    </div>
+  </li>
+  <li>
+    <p id="add-cert-to-trust-store">The certificate of the certificate authority (CA) that signed the cluster certificate (the <em>cluster CA certificate</em>), in each client’s system trust store</p>
+
+    <p>To add the cluster CA certificate to the system trust store, take the step for your client’s operating system:</p>
+
+    <ul>
+      <li>
+        <p><strong>Debian and Ubuntu:</strong> Copy the PEM certificate with the <code class="language-plaintext highlighter-rouge">.crt</code> extension to <code class="language-plaintext highlighter-rouge">/usr/local/share/ca-certificates/</code> and then run the <code class="language-plaintext highlighter-rouge">update-ca-certificates</code> command.</p>
+      </li>
+      <li>
+        <p><strong>RHEL:</strong> Copy the PEM certificate to <code class="language-plaintext highlighter-rouge">/etc/pki/ca-trust/source/anchors/</code> and then run the <code class="language-plaintext highlighter-rouge">update-ca-trust</code> command.</p>
+      </li>
+    </ul>
+
+    <p>To check that the cluster CA certificate verifies the cluster certificate, run the <code class="language-plaintext highlighter-rouge">openssl verify -CAfile ca.pem cluster.pem</code> command.</p>
+
+    <div class="alert alert-info" role="alert">
+<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> If a different CA signs a replacement cluster certificate, add the new cluster CA certificate to each client’s system trust store before you install the replacement certificate.
+    </div>
+  </li>
+</ul>
+
+<h2 id="to-mount-an-nfs-export-over-tls">To Mount an NFS Export Over TLS</h2>
+<ol>
+  <li>
+    <p>To mount the export, run the <code class="language-plaintext highlighter-rouge">mount</code> command with the <code class="language-plaintext highlighter-rouge">xprtsec=tls</code> option and then specify the hostname that the cluster certificate lists. For example:</p>
+
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>mount <span class="nt">-t</span> nfs <span class="se">\</span>
+  <span class="nt">-o</span> <span class="nv">nfsvers</span><span class="o">=</span>4.1,xprtsec<span class="o">=</span>tls <span class="se">\</span>
+  cluster.example.com:/data <span class="se">\</span>
+  /mnt/data
+</code></pre></div>    </div>
+
+    <p>For NFSv3, use the <code class="language-plaintext highlighter-rouge">nfsvers=3</code> option. You can combine the <code class="language-plaintext highlighter-rouge">xprtsec=tls</code> option with other mount options, such as <code class="language-plaintext highlighter-rouge">nconnect=16</code>.</p>
+  </li>
+  <li>
+    <p>To check that the mount uses TLS, run the <code class="language-plaintext highlighter-rouge">findmnt</code> command. For example:</p>
+
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>findmnt <span class="nt">-t</span> nfs,nfs4 <span class="nt">-o</span> TARGET,SOURCE,OPTIONS
+</code></pre></div>    </div>
+
+    <p>The following is example output. In the following example, <code class="language-plaintext highlighter-rouge">xprtsec=tls</code> indicates that the mount uses TLS.</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>TARGET     SOURCE                     OPTIONS
+/mnt/data  cluster.example.com:/data  rw,relatime,vers=4.1,rsize=1048576,wsize=1048576,namlen=255,hard,proto=tcp,timeo=600,retrans=2,sec=sys,xprtsec=tls,clientaddr=203.0.113.5,local_lock=none,addr=203.0.113.1
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<h2 id="to-repair-a-failed-tls-mount">To Repair a Failed TLS Mount</h2>
+<p>Begin by checking the error message that the <code class="language-plaintext highlighter-rouge">mount</code> command returns.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:30%">Error Message</th>
+      <th style="width:20%">Cause</th>
+      <th style="width:50%">Resolution</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>mount.nfs: access denied by server while mounting cluster.example.com:/data</code></td>
+      <td>The client rejects the cluster certificate or the cluster refuses the mount.</td>
+      <td>
+        On the client, run the <code>journalctl -u tlshd</code> command. The following is example output.
+<pre><code>tlshd[11334]: Certificate signer not found.
+tlshd[11334]: Handshake with 'cluster.example.com' (203.0.113.1) failed</code></pre>
+        <div class="alert alert-info" role="alert"><i class="fa fa-info-circle"></i> <b>Note</b><br>
+        <ul>
+          <li>Because the <code>mount.nfs</code> command reports every <code>Permission denied</code> error from the kernel as <code>access denied by server</code> (even when the client itself rejects the cluster certificate), you must examine the <code>tlshd</code> dæmon's log for the actual cause.</li>
+          <li>If the <code>tlshd</code> dæmon logs a successful handshake, the cluster refuses the mount for another reason (for example, because of a host access rule). For information about host access rules, see <a href="configuring-troubleshooting-host-access-rules-nfs-exports.html">Configuring and Troubleshooting Host Access Rules for NFS Exports in Qumulo Core</a>.</li>
+        </ul>
+        </div>
+        The following error messages indicate that the client rejects the cluster certificate:
+        <ul>
+          <li><code>Certificate owner unexpected.</code> The client mounts the export by using a hostname that the cluster certificate doesn't list. When the log shows the <code>'unknown'</code> name, the client mounts the export by using an IP address and a reverse DNS lookup of the address returns no hostname. Add this hostname to the cluster certificate or mount the export by using a hostname that the certificate lists.</li>
+          <li><code>Certificate signature failure.</code> The client might trust an older certificate with the same name (for example, the cluster's original self-signed certificate). Add the cluster CA certificate to the client's system trust store.</li>
+          <li><code>Certificate signer not found.</code> The client's system trust store doesn't contain the cluster CA certificate. <a href="#add-cert-to-trust-store">Add the cluster CA certificate to the client's system trust store</a>.</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td><code>mount.nfs: an incorrect mount option was specified</code></td>
+      <td>The client's kernel doesn't recognize the <code>xprtsec</code> option.</td>
+      <td>Use a kernel that meets the <a href="#client-requirements">client requirements</a>.</td>
+    </tr>
+    <tr>
+      <td><code>mount.nfs: Protocol not supported for cluster.example.com:/data on /mnt/data</code></td>
+      <td>The client or the cluster can't start TLS.</td>
+      <td>
+        <ol>
+          <li>On the client, to check that the <code>tls</code> kernel module is loaded and that the <code>tlshd</code> dæmon is running, run the <code>lsmod | grep tls</code> and <code>systemctl status tlshd</code> commands.</li>
+          <li>If the <code>lsmod</code> command shows no <code>tls</code> module, to load the module now and at every boot, run the <code>sudo modprobe tls &amp;&amp; echo tls | sudo tee /etc/modules-load.d/tls.conf</code> command and then mount the export again.</li>
+          <li>
+            <p>If the <code>tls</code> kernel module is loaded and the <code>tlshd</code> dæmon is running, your cluster might not offer NFS over TLS. In this scenario, no handshake starts and the <code>tlshd</code> dæmon logs nothing.</p>
+            <p>To find out whether your cluster offers NFS over TLS, <a href="https://docs.qumulo.com/contacting-qumulo-care-team.html">contact the Qumulo Care Team</a>.</p>
+          </li>
+        </ol>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="to-move-a-client-from-plaintext-nfs-to-nfs-over-tls">To Move a Client from Plaintext NFS to NFS over TLS</h2>
+<div class="alert alert-warning" role="alert">
+<em class="fa fa-warning"></em> <strong>Important</strong><br>   <ul>
+    <li>Because Qumulo Core doesn't keep a list of the clients that still mount in plaintext, you must check each client before you require TLS.</li>
+    <li>To undo the move, clear the TLS requirement from the host access rules and then remount the clients without the <code class="language-plaintext highlighter-rouge">xprtsec=tls</code> option. If you remount the clients first, the cluster refuses each client that you remount in plaintext.</li>
+    <li>For information about requiring TLS only for the clients that have already moved, see <a href="configuring-troubleshooting-host-access-rules-nfs-exports.html#to-require-nfs-over-tls-while-permitting-some-clients-to-mount-in-plaintext">To Require NFS over TLS while Permitting Some Clients to Mount in Plaintext</a>.</li>
+  </ul>
+</div>
+
+<ol>
+  <li>
+    <p>On the client, unmount every plaintext mount of the cluster (regardless of the name or IP address that the mount uses) and then mount each export again by using the <code class="language-plaintext highlighter-rouge">xprtsec=tls</code> option.</p>
+  </li>
+  <li>
+    <p>To check that each mount uses TLS, run the <code class="language-plaintext highlighter-rouge">findmnt</code> command on the client. Each mount of the cluster must show the <code class="language-plaintext highlighter-rouge">xprtsec=tls</code> option.</p>
+  </li>
+  <li>
+    <p>In the host access rules of each NFS export, <a href="configuring-troubleshooting-host-access-rules-nfs-exports.html#require-tls">require TLS</a> for the hosts that you moved.</p>
+  </li>
+</ol>
+
+<h2 id="to-allow-plaintext-and-tls-mounts-on-the-same-client">To Allow Plaintext and TLS Mounts on the Same Client</h2>
+<div class="alert alert-warning" role="alert">
+<em class="fa fa-warning"></em> <strong>Important</strong><br>   <ul>
+    <li>To avoid sending TLS traffic in plaintext, mount all of a client's NFSv4.1 mounts of a cluster in the same way: either all with TLS or all in plaintext.</li>
+    <li>A Linux client can send the traffic of an NFSv4.1 TLS mount in plaintext without reporting an error.</li>
+    <li>Only <a href="configuring-troubleshooting-host-access-rules-nfs-exports.html#require-tls">host access rules that require TLS</a> cause the cluster to refuse this plaintext traffic.</li>
+    <li>NFSv3 mounts use their own connections and never share connections.</li>
+  </ul>
+</div>
+
+<p>When a Linux client mounts the same cluster node more than once over NFSv4.1, every mount uses the connection of the first mount, regardless of its <code class="language-plaintext highlighter-rouge">xprtsec</code> option. Qumulo has observed this behavior on Linux kernel 7.0.</p>
+
+<ul>
+  <li>
+    <p><strong>A plaintext mount after a TLS mount:</strong> Because the mount uses the TLS connection, its traffic is encrypted. If the client later can’t use TLS (for example, because it no longer trusts the cluster certificate), both mounts fail when the connection reopens.</p>
+  </li>
+  <li>
+    <p><strong>A TLS mount after a plaintext mount:</strong> The TLS handshake completes, but the mount sends its traffic over the plaintext connection. The <code class="language-plaintext highlighter-rouge">findmnt</code> command doesn’t show the <code class="language-plaintext highlighter-rouge">xprtsec=tls</code> option for this mount.</p>
+  </li>
+</ul>
+
+<h2 id="known-limits">Known Limits</h2>
+<p>Qumulo’s implementation of NFS over TLS currently supports:</p>
+
+<ul>
+  <li>
+    <p>Linux clients that meet the <a href="#client-requirements">client requirements</a></p>
+
+    <div class="alert alert-info" role="alert">
+<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> We’ve tested Ubuntu 24.04 with kernel 6.8 or 7.0.
+    </div>
+  </li>
+  <li>
+    <p>NFS over TLS with NFSv3</p>
+  </li>
+  <li>
+    <p>NFS over TLS with NFSv4.1</p>
+  </li>
+</ul>
+
+<p>Qumulo Core doesn’t currently support:</p>
+
+<ul>
+  <li>
+    <p>Linux clients with default TLS negotiation</p>
+
+    <div class="alert alert-info" role="alert">
+<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> Linux clients don’t negotiate TLS by default, even when your cluster supports NFS over TLS. To use NFS over TLS, a client must mount by using the <code class="language-plaintext highlighter-rouge">xprtsec=tls</code> option.
+    </div>
+  </li>
+  <li>
+    <p>Mutual TLS (where the cluster also authenticates the client)</p>
+  </li>
+  <li>
+    <p>NFS over TLS with NFS over RDMA</p>
+  </li>
+  <li>
+    <p>NFS over TLS with NFSv3 over UDP</p>
+  </li>
+</ul>
+
+   
+
+
+
+
+  
+    
+      
+        
+    
+      
+        
+    
+  
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+  
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+  
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+  
+    
+      
+        
+    
+      
+        
+    
+  
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+  
+    
+      
+        
+    
+  
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+      
+<h2 id="related-topics" class="clickable-header top-level-header">Related Topics</h2>
+<ul id="related-topics-list">
+        
+        
+          
+            
+            
+  <li><a href="/azure-native-administrator-guide/encryption-in-transit/cluster-certificate-requirements.html">Cluster Certificate Requirements</a></li>
+            
+          
+            
+            
+  <li><a href="/azure-native-administrator-guide/encryption-in-transit/managing-smb3-encryption-in-transit.html">Managing SMB3 Encryption in Transit</a></li>
+            
+          
+            
+            
+  <li><a href="/azure-native-administrator-guide/kerberos/kerberos-with-qumulo-core.html">How NFSv4.1 Works with Kerberos</a></li>
+            
+          
+            
+            
+          
+            
+            
+  <li><a href="/azure-native-administrator-guide/nfs/configuring-troubleshooting-host-access-rules-nfs-exports.html">Host Access Rules for NFS Exports</a></li>
+            
+          
+        
+</ul>
+        
+    
+      
+        
+    
+  
+    
+      
+        
+    
+      
+        
+    
+  
+    
+      
+        
+    
+  
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+  
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+  
+    
+      
+        
+    
+      
+        
+    
+  
+    
+      
+        
+    
+      
+        
+    
+  
+    
+      
+        
+    
+  
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+  
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+  
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+  
+    
+      
+        
+    
+      
+        
+    
+      
+      
+<h2 id="related-topics" class="clickable-header top-level-header">Related Topics</h2>
+<ul id="related-topics-list">
+        
+        
+          
+            
+            
+  <li><a href="/azure-native-administrator-guide/nfs/creating-nfs-export.html">Creating and Managing an NFS Export</a></li>
+            
+          
+            
+            
+  <li><a href="/azure-native-administrator-guide/nfs/nfsv4.1-enabling-using.html">Enabling and Using NFSv4.1</a></li>
+            
+          
+            
+            
+          
+            
+            
+  <li><a href="/azure-native-administrator-guide/nfs/nfsv4.1-acls.html">Managing File Access Permissions with ACLs</a></li>
+            
+          
+            
+            
+  <li><a href="/azure-native-administrator-guide/nfs/configuring-troubleshooting-host-access-rules-nfs-exports.html">Host Access Rules for NFS Exports</a></li>
+            
+          
+        
+</ul>
+        
+    
+      
+        
+    
+      
+        
+    
+  
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+  
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+  
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+  
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+  
+
+
+</div>
+
+        </div>
+    <!-- /.row -->
+    </div>
+  <!-- /main -->
+  </main>
+<!-- /.container -->
+</div>
+
+<button id="send-feedback">Send Feedback</button>
+
+<footer>
+  <div class="footer">
+    <div class="footer-text">
+      Copyright &copy; 2021&ndash;2026 Qumulo, Inc.<br>
+
+      <a class="no_icon footer_link" href="https://qumulo.com/legal/privacy-policy/">Privacy Policy</a> &VerticalSeparator; <a class="no_icon footer_link" href="https://qumulo.com/legal/cookie-policy/">Cookie Policy</a> &VerticalSeparator; <a class="no_icon footer_link" href="https://qumulo.com/terms-hub/">Terms Hub</a><br>
+      <p>
+        <picture>
+          <source type="image/webp" srcset="/images/qumulo-logo-inverse.webp">
+          <source type="image/png" srcset="/images/qumulo-logo-inverse.png">       
+          <img class="footer-logo" src="/images/qumulo-logo-inverse.png" alt="Qumulo Logo">
+        </picture>
+      </p>
+    </div>
+    <div class="footer-grumpquats">
+      <picture>
+        <source type="image/webp" srcset="/images/grumpquats.webp">
+        <source type="image/png" srcset="/images/grumpquats.png"> 
+        <img src="/images/grumpquats.png" class="three-grumpquats" alt="Three Grumpquats">
+      </picture>
+    </div>
+  </div>
+
+  <!-- Cookie Consent Banner -->
+  <div id="cookie-banner" class="grt-cookie">
+    <div class="grt-cookies-msg">
+      <p>We use cookies to improve your user experience and remember your preferences. Which cookies would you like to accept?</p>
+    </div>
+    <div class="grt-cookie-buttons">
+      <span class="grt-cookie-button grt-allow-all">Allow All</span>
+      <span class="grt-cookie-button grt-essential-only">Essential Only</span>
+      <span class="grt-cookie-button grt-deny-all">Deny All</span>
+    </div>
+  </div>
+
+  <!-- LOCAL SCRIPTS -->
+  <!-- Cookie consent banner -->
+  <script src="/js/grt-cookie-consent.js"></script>
+  <script>
+    $(".grt-cookie").grtCookie();
+  </script>
+
+  <!-- Send Feedback button -->
+  <script src="/js/send-feedback.js"></script>
+
+  <!-- UI enhancements -->
+  <script src="/js/expand-collapse.js"></script>
+  <script src="/js/check-favorites.js"></script>
+  <script src="/js/copy-code.js"></script>
+
+  
+
+  
+
+  
+
+  
+
+ <!-- Admin guide switcher -->
+  <script src="/js/switch-admin-guide.js"></script>
+</footer>
+
+
+</body>
+
+</html>

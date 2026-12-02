@@ -986,6 +986,22 @@ fetch('/data/website.json')
           
           
           <li>
+            <a title="Cluster Certificate Requirements" href="/cloud-native-gcp-administrator-guide/encryption-in-transit/cluster-certificate-requirements.html">
+              Cluster Certificate Requirements
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
             <a title="Managing SMB3 Encryption in Transit" href="/cloud-native-gcp-administrator-guide/encryption-in-transit/managing-smb3-encryption-in-transit.html">
               Managing SMB3 Encryption in Transit
               <span class="tag-container">
@@ -1004,6 +1020,22 @@ fetch('/data/website.json')
           <li>
             <a title="How NFSv4.1 Works with Kerberos" href="/cloud-native-gcp-administrator-guide/kerberos/kerberos-with-qumulo-core.html">
               How NFSv4.1 Works with Kerberos
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Enabling and Using NFS over TLS" href="/cloud-native-gcp-administrator-guide/nfs/nfs-over-tls-enabling-using.html">
+              Enabling and Using NFS over TLS
               <span class="tag-container">
               
               
@@ -1795,6 +1827,22 @@ fetch('/data/website.json')
           
           
           <li>
+            <a title="Enabling and Using NFS over TLS" href="/cloud-native-gcp-administrator-guide/nfs/nfs-over-tls-enabling-using.html">
+              Enabling and Using NFS over TLS
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
             <a title="Managing File Access Permissions with ACLs" href="/cloud-native-gcp-administrator-guide/nfs/nfsv4.1-acls.html">
               Managing File Access Permissions with ACLs
               <span class="tag-container">
@@ -2435,12 +2483,16 @@ $(document).ready(function() {
    
      
      <h2 id="how-host-access-rules-for-nfs-exports-work-in-qumulo-core">How Host Access Rules for NFS Exports Work in Qumulo Core</h2>
-<p>This section explains the two types of host access rules for NFS exports.</p>
+<p>This section explains the three types of host access rules for NFS exports.</p>
 
 <h3 id="restricting-access-by-ip-address-or-hostname">Restricting Access by IP Address or Hostname</h3>
+<div class="alert alert-warning" role="alert">
+<span class="alert-title"><span class="fa fa-warning"></span> <strong>Important</strong></span><br> If you don’t specify a host access rule, Qumulo Core allows access to all IP addresses.
+</div>
+
 <p id="host-access-rule">In Qumulo Core 6.2.0.1 (and higher), you can add a host access rule to an NFS export to restrict the export by IP address or hostname.</p>
 
-<p>The following examples show the elements that a host access rule can include.</p>
+<p>The following examples show the elements that a host access rule can include:</p>
 
 <ul>
   <li>
@@ -2448,10 +2500,10 @@ $(document).ready(function() {
 
     <ul>
       <li>
-        <p>Without a wildcard (<code class="language-plaintext highlighter-rouge">name.example.com</code>)</p>
+        <p>With a wildcard (<code class="language-plaintext highlighter-rouge">*.example.com</code>)</p>
       </li>
       <li>
-        <p>With a wildcard (<code class="language-plaintext highlighter-rouge">*.example.com</code>)</p>
+        <p>Without a wildcard (<code class="language-plaintext highlighter-rouge">name.example.com</code>)</p>
       </li>
     </ul>
   </li>
@@ -2460,55 +2512,74 @@ $(document).ready(function() {
 
     <ul>
       <li>
-        <p>Single IP addresses (<code class="language-plaintext highlighter-rouge">203.0.113.0</code>)</p>
+        <p>IP address ranges (<code class="language-plaintext highlighter-rouge">203.0.113.0-203.0.113.10</code> or <code class="language-plaintext highlighter-rouge">203.0.113.0-10</code>)</p>
       </li>
       <li>
-        <p>IP address range (<code class="language-plaintext highlighter-rouge">203.0.113.0-203.0.113.10</code> or <code class="language-plaintext highlighter-rouge">203.0.113.0-10</code>)</p>
+        <p>Single IP addresses (<code class="language-plaintext highlighter-rouge">203.0.113.0</code>)</p>
       </li>
     </ul>
   </li>
   <li>
-    <p><strong>Network Segment</strong></p>
+    <p><strong>Network Segments</strong></p>
 
     <ul>
       <li>
-        <p>Without a subnet mask (<code class="language-plaintext highlighter-rouge">203.0.113.0/24</code>)</p>
+        <p>With a subnet mask (<code class="language-plaintext highlighter-rouge">203.0.113.0/255.255.255.0</code>)</p>
       </li>
       <li>
-        <p>With a subnet mask (<code class="language-plaintext highlighter-rouge">203.0.113.0/255.255.255.0</code>)</p>
+        <p>Without a subnet mask (<code class="language-plaintext highlighter-rouge">203.0.113.0/24</code>)</p>
       </li>
     </ul>
   </li>
 </ul>
 
-<div class="alert alert-warning" role="alert">
-<span class="alert-title"><span class="fa fa-warning"></span> <strong>Important</strong></span><br> If you don’t specify a host access rule, Qumulo Core allows access to all IP addresses.
-</div>
-
 <h3 id="restricting-access-by-the-nfs-clients-kerberos-security-flavor">Restricting Access by the NFS Client’s Kerberos Security Flavor</h3>
-<p>In Qumulo Core 7.7.1.1 (and higher), it is possible to further restrict access to NFSv4.1 clients that use the following <a href="../kerberos/kerberos-with-qumulo-core.html#choosing-a-kerberos-security-flavor">Kerberos security flavors</a>:</p>
+<p>In Qumulo Core 7.7.1.1 (and higher), you can also restrict access to NFSv4.1 clients by <a href="../kerberos/kerberos-with-qumulo-core.html#choosing-a-kerberos-security-flavor">Kerberos security flavor</a>:</p>
 
 <ul>
   <li>
-    <p><strong>None:</strong> No authentication restrictions.</p>
+    <p><strong>KRB5:</strong> Allows access to clients that use any Kerberos security flavor for authentication</p>
   </li>
   <li>
-    <p><strong>KRB5:</strong> Allows access to clients that use any Kerberos flavor for authentication.</p>
+    <p><strong>KRB5I:</strong> Allows access only to clients that use a Kerberos security flavor with message integrity or encryption for authentication</p>
   </li>
   <li>
-    <p><strong>KRB5I:</strong> Allows access only to clients that use a Kerberos flavor with message integrity or encryption for authentication.</p>
+    <p><strong>KRB5P:</strong> Allows access only to clients that use a Kerberos security flavor with encryption for authentication</p>
   </li>
   <li>
-    <p><strong>KRB5P:</strong> Allows access only to clients that use a Kerberos flavor with encryption for authentication.</p>
+    <p><strong>None:</strong> No authentication restrictions</p>
   </li>
 </ul>
 
+<h3 id="require-tls">Restricting Access by the NFS Client’s TLS Connectivity</h3>
+<div class="alert alert-danger" role="alert">
+<em class="fa fa-exclamation-circle"></em> <strong>Caution</strong><br>   <ul>
+    <li>To avoid potential data loss, move your clients to NFS over TLS first.</li>
+    <li>If a host access rule that requires TLS matches clients that still mount the export in plaintext, their mounts fail at the next NFS call and the clients lose any writes that they have cached but haven't yet sent to the cluster.</li>
+    <li>On NFSv4.1, a client with files open at that moment can't close or unlock them on the cluster. The client's opens and byte-range locks remain on the cluster until the client unmounts the export or restarts the client. Until that time, other clients can't lock those byte ranges.</li>
+  </ul>
+</div>
+
+<p>In Qumulo Core 7.11.0 (and higher), you can require the hosts that a host access rule matches to use NFS over TLS for an NFS export. When a host access rule requires TLS, Qumulo Core refuses NFS calls that arrive in plaintext from the hosts that the rule matches and it serves the same calls when they arrive over TLS. For information about configuring your cluster and your clients for NFS over TLS, see <a href="nfs-over-tls-enabling-using.html">Enabling and Using NFS over TLS in Qumulo Core</a>.</p>
+
+<div class="alert alert-info" role="alert">
+<em class="fa fa-info-circle"></em> <strong>Note</strong><br>   <ul>
+    <li>Because Qumulo Core applies only the first host access rule that matches a client, and a rule that requires TLS takes effect for a client only when it is the first rule that matches the client, you must place more specific rules above broader ones.</li>
+    <li>When a rule that requires TLS refuses a plaintext client, Qumulo Core doesn't use the rules below it.</li>
+    <li>The TLS requirement is separate from the other settings of a host access rule (such as read-only access and the required authentication mode).</li>
+    <li>A host access rule can require both TLS and a Kerberos security flavor.</li>
+  </ul>
+</div>
+
 <h2 id="prerequisites">Prerequisites</h2>
-<p>To be able to use hostnames, you must:</p>
+<p>To use hostnames in host access rules, you must:</p>
 
 <ul>
   <li>
-    <p>Enable and configure reverse look-ups on your DNS server.</p>
+    <p>Enable and configure reverse DNS lookups on your DNS server.</p>
+  </li>
+  <li>
+    <p><a href="#optimize-for-reverse-dns">Optimize your system for reverse DNS lookups</a>.</p>
   </li>
   <li>
     <p>Use fully qualified domain names (FQDNs).</p>
@@ -2516,13 +2587,10 @@ $(document).ready(function() {
   <li>
     <p>Use wildcards carefully because they match only one hostname level. For example, <code class="language-plaintext highlighter-rouge">*.accounting.example.com</code> matches <code class="language-plaintext highlighter-rouge">user1.accounting.example.com</code> but not <code class="language-plaintext highlighter-rouge">machine.user1.accounting.example.com</code>.</p>
   </li>
-  <li>
-    <p><a href="#optimize-for-reverse-dns">Optimize your system for reverse-dns look-ups.</a></p>
-  </li>
 </ul>
 
 <h2 id="adding-a-host-access-rule-to-an-existing-nfs-export">Adding a Host Access Rule to an Existing NFS Export</h2>
-<p>This section explains how you can add a host access rule to an existing NFS export by using the Qumulo Core Web UI or the <code class="language-plaintext highlighter-rouge">qq</code> CLI.</p>
+<p>This section explains how to add a host access rule to an existing NFS export by using the Qumulo Core Web UI or the <code class="language-plaintext highlighter-rouge">qq</code> CLI.</p>
 
 <h3 id="to-add-a-host-access-rule-by-using-the-qumulo-core-web-ui">To Add a Host Access Rule by Using the Qumulo Core Web UI</h3>
 
@@ -2542,26 +2610,31 @@ $(document).ready(function() {
 
     <ol>
       <li>
-        <p>For <strong>Allowed Hosts</strong>, enter a comma-separated <a href="#host-access-rule">host access rule.</a></p>
+        <p>For <strong>Allowed Hosts</strong>, enter a comma-separated <a href="#host-access-rule">host access rule</a>.</p>
       </li>
       <li>
-        <p>(Optional) To ensure that the allowed hosts have limited access to the NFS export, click <strong>Read-only</strong>.</p>
+        <p>(Optional) To give the allowed hosts read-only access to the NFS export, click <strong>Read-only</strong>.</p>
+      </li>
+      <li>
+        <p>(Optional) To require the allowed hosts to use NFS over TLS, click <strong>Require TLS</strong>.</p>
+
+        <p>For more information, see <a href="#require-tls">Restricting Access by the NFS Client’s TLS Connectivity</a>.</p>
       </li>
       <li>
         <p>(Optional) Select the <strong>Required Authentication Mode</strong>.</p>
       </li>
       <li>
-        <p>(Optional) For <strong>User mapping</strong> select one of the following:</p>
+        <p>(Optional) For <strong>User mapping</strong>, select one of the following:</p>
 
         <ul>
           <li>
-            <p><strong>No mapping:</strong> Qumulo Core doesn’t apply a user mapping when it accesses the NFS export and relies on default NFS protocol behavior.</p>
+            <p><strong>Map all to…:</strong> Qumulo Core associates all users that access the NFS export with a specific user in your Qumulo cluster.</p>
           </li>
           <li>
             <p><strong>Map root to…:</strong> Qumulo Core associates the root user that accesses the NFS export with a specific user in your Qumulo cluster.</p>
           </li>
           <li>
-            <p><strong>Map all to…:</strong> Qumulo Core associates all users that access the NFS export with a specific user in your Qumulo cluster.</p>
+            <p><strong>No mapping:</strong> Qumulo Core doesn’t apply a user mapping when it accesses the NFS export and relies on default NFS protocol behavior.</p>
           </li>
         </ul>
       </li>
@@ -2575,7 +2648,7 @@ $(document).ready(function() {
   </li>
 </ol>
 
-<p>Qumulo Core applies the host access rule to the NFS export.</p>
+<p>Qumulo Core applies the host access rule to the NFS export. On the <strong>NFS Exports</strong> page, the <strong>Require TLS</strong> column shows the exports that require TLS.</p>
 
 <h3 id="to-add-a-host-access-rule-by-using-the-qq-cli">To Add a Host Access Rule by Using the qq CLI</h3>
 
@@ -2596,10 +2669,10 @@ $(document).ready(function() {
 </span></code></pre></div>    </div>
   </li>
   <li>
-    <p>Run the <a href="https://docs.qumulo.com/qq-cli-command-guide/nfs/nfs_mod_export.html"><code class="language-plaintext highlighter-rouge">qq nfs_mod_export</code></a>
+    <p>Run the <a href="https://docs.qumulo.com/qq-cli-command-guide/nfs/nfs_modify_export.html"><code class="language-plaintext highlighter-rouge">qq nfs_modify_export</code></a>
  command and specify the export path and the file with the host access rules. For example:</p>
 
-    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>qq nfs_mod_export <span class="se">\</span>
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>qq nfs_modify_export <span class="se">\</span>
   <span class="nt">--export-path</span> / <span class="se">\</span>
   <span class="nt">--restrictions</span> root_restrictions.json
 </code></pre></div>    </div>
@@ -2621,6 +2694,7 @@ $(document).ready(function() {
     </span><span class="nl">"read_only"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
     </span><span class="nl">"required_authentication_mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AUTHENTICATION_MODE_KRB5"</span><span class="p">,</span><span class="w">
     </span><span class="nl">"require_privileged_port"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"require_tls"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
     </span><span class="nl">"user_mapping"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NFS_MAP_NONE"</span><span class="w">
   </span><span class="p">}],</span><span class="w">
   </span><span class="nl">"tenant_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w">
@@ -2629,11 +2703,112 @@ $(document).ready(function() {
   </li>
 </ol>
 
+<h3 id="to-add-an-nfs-over-tls-host-access-rule-by-using-the-qq-cli">To Add an NFS over TLS Host Access Rule by Using the qq CLI</h3>
+<div class="alert alert-warning" role="alert">
+<em class="fa fa-warning"></em> <strong>Important</strong><br>   <ul>
+    <li>When you replace all of an export's host access rules by using the <code class="language-plaintext highlighter-rouge">--restrictions</code> flag of the <a href="https://docs.qumulo.com/qq-cli-command-guide/nfs/nfs_modify_export.html"><code class="language-plaintext highlighter-rouge">qq nfs_modify_export</code></a> command or the <a href="https://docs.qumulo.com/rest-api-guide/nfs-methods-v3/v3_nfs_exports_export_id.html"><code class="language-plaintext highlighter-rouge">/v3/nfs/exports/{export_id}</code></a> Qumulo REST API endpoint, you must include <code class="language-plaintext highlighter-rouge">require_tls</code> for each rule that must require TLS.</li>
+    <li><code class="language-plaintext highlighter-rouge">qq</code> CLI from a Qumulo Core version lower than 7.11.0 disables the TLS requirement of every host access rule when it creates an export or replaces an export's host access rules, even if the rules file specifies <code class="language-plaintext highlighter-rouge">require_tls</code>. To manage exports that require TLS, use <code class="language-plaintext highlighter-rouge">qq</code> CLI from Qumulo Core 7.11.0 (or higher).</li>
+  </ul>
+</div>
+
+<ol>
+  <li>
+    <p>To add a TLS requirement for an existing host access rule, run the <a href="https://docs.qumulo.com/qq-cli-command-guide/nfs/nfs_modify_export_host_access.html"><code class="language-plaintext highlighter-rouge">qq nfs_modify_export_host_access</code></a>
+ command with the <code class="language-plaintext highlighter-rouge">modify_entry</code> subcommand, specify the export path and the rule’s position, and then use the <code class="language-plaintext highlighter-rouge">--require-tls</code> flag. For example:</p>
+
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>qq nfs_modify_export_host_access <span class="se">\</span>
+  <span class="nt">--export-path</span> /data <span class="se">\</span>
+  modify_entry <span class="se">\</span>
+  <span class="nt">--position</span> 1 <span class="se">\</span>
+  <span class="nt">--require-tls</span>
+</code></pre></div>    </div>
+
+    <div class="alert alert-success" role="alert">
+<em class="fa fa-check-square-o"></em> <strong>Tip</strong><br>       <ul>
+        <li>To add a new host access rule that requires TLS, use the <code class="language-plaintext highlighter-rouge">add_entry</code> subcommand with the <code class="language-plaintext highlighter-rouge">--require-tls</code> flag.</li>
+        <li>To remove the TLS requirement from a host access rule, use the <code class="language-plaintext highlighter-rouge">--no-require-tls</code> flag.</li>
+      </ul>
+    </div>
+  </li>
+  <li>
+    <p>To check the export’s host access rules, run the <a href="https://docs.qumulo.com/qq-cli-command-guide/nfs/nfs_get_export.html"><code class="language-plaintext highlighter-rouge">qq nfs_get_export</code></a>
+ command and specify the export path. For example:</p>
+
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>qq nfs_get_export <span class="nt">--export-path</span> /data
+</code></pre></div>    </div>
+
+    <p>The following is example output. In the following example, <code class="language-plaintext highlighter-rouge">xprtsec=tls</code> in the <code class="language-plaintext highlighter-rouge">Access Options</code> column indicates that the rule requires TLS.</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ID:          2
+Export Path: /data
+Tenant ID:   1
+FS Path:     /data
+Description:
+32bit-mapped fields: None
+Host Access:
+ID  Hosts           Authentication Mode       Access Options
+==  ==============  ========================  =========================================
+1   203.0.113.0/24  AUTHENTICATION_MODE_NONE  rw, insecure, xprtsec=tls, no_root_squash
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<h3 id="to-require-nfs-over-tls-while-permitting-some-clients-to-mount-in-plaintext">To Require NFS over TLS while Permitting Some Clients to Mount in Plaintext</h3>
+<div class="alert alert-info" role="alert">
+<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> An NFSv4.1 TLS mount—that a client makes while it has a plaintext NFSv4.1 mount of the same node open—sends its traffic in plaintext, and a host access rule that requires TLS refuses that traffic. For this reason, you should count a host as moved only when it has no plaintext NFSv4.1 cluster export mounts left and the <code class="language-plaintext highlighter-rouge">findmnt</code> command shows <code class="language-plaintext highlighter-rouge">xprtsec=tls</code> for each of its mounts of the cluster. For more information, see <a href="nfs-over-tls-enabling-using.html#allowing-plaintext-and-tls-mounts-on-the-same-client">Allowing Plaintext and TLS Mounts on the Same Client</a>.
+</div>
+
+<p>When you move clients to NFS over TLS, you can require TLS <em>only</em> from specific hosts that have already moved. Because Qumulo Core applies the first rule that matches a client, you must add a rule that requires TLS for the moved hosts and put it above the rule that matches the other hosts. For example:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Position</th>
+      <th>Hosts</th>
+      <th>Require TLS</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td><code class="language-plaintext highlighter-rouge">203.0.113.0/24</code> (moved to TLS)</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td><code class="language-plaintext highlighter-rouge">*</code></td>
+      <td>No</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>To add a rule to the top of the list, run the <a href="https://docs.qumulo.com/qq-cli-command-guide/nfs/nfs_modify_export_host_access.html"><code class="language-plaintext highlighter-rouge">qq nfs_modify_export_host_access</code></a>
+ command with the <code class="language-plaintext highlighter-rouge">add_entry</code> subcommand and then specify <code class="language-plaintext highlighter-rouge">0</code> for the <code class="language-plaintext highlighter-rouge">--insert-after</code> flag. For example:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>qq nfs_modify_export_host_access <span class="se">\</span>
+  <span class="nt">--export-path</span> /data <span class="se">\</span>
+  add_entry <span class="se">\</span>
+  <span class="nt">--hosts</span> 203.0.113.0/24 <span class="se">\</span>
+  <span class="nt">--insert-after</span> 0 <span class="se">\</span>
+  <span class="nt">--require-tls</span>
+</code></pre></div></div>
+
+<p>As more hosts move, you can expand the first rule. When most hosts have moved, you can reverse the configuration as follows:</p>
+
+<ol>
+  <li>
+    <p>Place a rule without the TLS requirement for the hosts that continue to mount in plaintext.</p>
+  </li>
+  <li>
+    <p>Below the first rule, place a rule that requires TLS for all hosts (<code class="language-plaintext highlighter-rouge">*</code>).</p>
+  </li>
+</ol>
+
 <h2 id="to-troubleshoot-host-access-rules-for-an-nfs-export">To Troubleshoot Host Access Rules for an NFS Export</h2>
-<p>This section describes the troubleshooting steps for a scenario in which an NFS client can’t mount or access an NFS export.</p>
+<p>This section explains how to troubleshoot an NFS client that can’t mount or access an NFS export.</p>
 
 <div class="alert alert-info" role="alert">
-<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> Currently, if you use multiple DNS servers, the <a href="https://docs.qumulo.com/qq-cli-command-guide/dns/dns_resolve_hostnames.html"><code class="language-plaintext highlighter-rouge">qq dns_resolve_hostnames</code></a>
+<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> If you use multiple DNS servers, the <a href="https://docs.qumulo.com/qq-cli-command-guide/dns/dns_resolve_hostnames.html"><code class="language-plaintext highlighter-rouge">qq dns_resolve_hostnames</code></a>
  and <a href="https://docs.qumulo.com/qq-cli-command-guide/dns/dns_resolve_ips.html"><code class="language-plaintext highlighter-rouge">qq dns_resolve_ips</code></a>
  commands aren't tenant-aware and might not return the same results as the DNS resolution mechanism in NFS.
 </div>
@@ -2660,10 +2835,10 @@ ID  Hosts                          Access Options
 1   user1.accounting.example.com   rw, insecure, no_root_squash
 </code></pre></div>    </div>
 
-    <p>In this example, only the machine <code class="language-plaintext highlighter-rouge">user1.accounting.example.com</code> can access the NFS export at <code class="language-plaintext highlighter-rouge">/</code>.</p>
+    <p>In this example, only the <code class="language-plaintext highlighter-rouge">user1.accounting.example.com</code> host can access the NFS export at <code class="language-plaintext highlighter-rouge">/</code>.</p>
   </li>
   <li>
-    <p>To find the client’s IP address, we recommend viewing your Qumulo cluster logs. For example:</p>
+    <p>To find the client’s IP address, check your Qumulo cluster’s logs for a message such as the following:</p>
 
     <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Client 203.0.113.2 is not authorized to use export ExportId(1)
 </code></pre></div>    </div>
@@ -2691,60 +2866,47 @@ ID  Hosts                          Access Options
 
     <ul>
       <li>
-        <p>Ensure the NFS client configuration entry is correct.</p>
+        <p>Ensure that the NFS client configuration entry is correct.</p>
       </li>
       <li>
-        <p>Run the <a href="https://docs.qumulo.com/qq-cli-command-guide/dns/dns_resolve_ips.html"><code class="language-plaintext highlighter-rouge">qq dns_resolve_ips</code></a>
- command to verify that the IP address maps to the correct name.</p>
-      </li>
-      <li>
-        <p>Update the host access rules for <code class="language-plaintext highlighter-rouge">user2.accounting.example.com</code>.</p>
-      </li>
-      <li>
-        <p>Ensure that your Qumulo cluster’s DNS cache isn’t out of date, for example, if <code class="language-plaintext highlighter-rouge">203.0.113.2</code> should resolve to <code class="language-plaintext highlighter-rouge">user1.accounting.example.com</code>.</p>
-
-        <p>To reset your Qumulo cluster’s DNS cache, run the <a href="https://docs.qumulo.com/qq-cli-command-guide/dns/dns_clear_cache.html"><code class="language-plaintext highlighter-rouge">qq dns_clear_cache</code></a>
+        <p>Ensure that your Qumulo cluster’s DNS cache isn’t out of date (for example, if <code class="language-plaintext highlighter-rouge">203.0.113.2</code> should resolve to <code class="language-plaintext highlighter-rouge">user1.accounting.example.com</code>). To clear your Qumulo cluster’s DNS cache, run the <a href="https://docs.qumulo.com/qq-cli-command-guide/dns/dns_clear_cache.html"><code class="language-plaintext highlighter-rouge">qq dns_clear_cache</code></a>
  command.</p>
       </li>
       <li>
-        <p>Run the <a href="https://docs.qumulo.com/qq-cli-command-guide/dns/dns_resolve_hostnames.html"><code class="language-plaintext highlighter-rouge">qq dns_resolve_hostnames</code></a>
- command and specify the hostname to perform a lookup for <code class="language-plaintext highlighter-rouge">user1.accounting.example.com</code>.</p>
+        <p>If the NFS client can access the NFS export but shouldn’t be able to, remove the client’s IP address from the export’s host access rules.</p>
+      </li>
+      <li>
+        <p>If the NFS client can’t access the NFS export but should be able to, add the client’s IP address to the export’s host access rules.</p>
+      </li>
+      <li>
+        <p>To look up <code class="language-plaintext highlighter-rouge">user1.accounting.example.com</code>, run the <a href="https://docs.qumulo.com/qq-cli-command-guide/dns/dns_resolve_hostnames.html"><code class="language-plaintext highlighter-rouge">qq dns_resolve_hostnames</code></a>
+ command and specify the hostname.</p>
 
         <p>The following is example output.</p>
 
         <div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">[{</span><span class="w">
-  </span><span class="nl">"hostname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"user2.accounting.example.com"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"hostname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"user1.accounting.example.com"</span><span class="p">,</span><span class="w">
   </span><span class="nl">"ip_addresses"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"203.0.113.1"</span><span class="p">],</span><span class="w">
   </span><span class="nl">"result"</span><span class="p">:</span><span class="w"> </span><span class="s2">"OK"</span><span class="w">
 </span><span class="p">}]</span><span class="w">
 </span></code></pre></div>        </div>
       </li>
       <li>
-        <p>Run the <a href="https://docs.qumulo.com/qq-cli-command-guide/dns/dns_resolve_ips.html"><code class="language-plaintext highlighter-rouge">qq dns_resolve_ips</code></a>
- command to find the hostname for your client’s IP address and…</p>
-
-        <ul>
-          <li>
-            <p>If the NFS client can’t access a share, but should be able to, add the IP address to the NFS export’s host access rules.</p>
-          </li>
-          <li>
-            <p>If the NFS client can access a share, but shouldn’t be able to, remove the IP address from the NFS export’s host access rules.</p>
-          </li>
-        </ul>
+        <p>Update the host access rules for <code class="language-plaintext highlighter-rouge">user2.accounting.example.com</code>.</p>
       </li>
     </ul>
   </li>
 </ol>
 
-<h2 id="optimize-for-reverse-dns">Optimizing Your System for Reverse-DNS Look-Ups</h2>
-<p>Qumulo Core checks hostnames by performing a reverse-DNS lookup on the cluster. Because continuous reverse-DNS look-ups can affect system performance, Qumulo Core caches the results on the cluster. Because Qumulo Core’s cache abides by the DNS TTL, a low TTL can cause cache entries to expire frequently, which might require a new query.</p>
+<h2 id="optimize-for-reverse-dns">Optimizing Your System for Reverse DNS Lookups</h2>
+<p>Qumulo Core checks hostnames by performing a reverse DNS lookup on the cluster. Because continuous reverse DNS lookups can affect system performance, Qumulo Core caches the results on the cluster. Because the cache follows the DNS time to live (TTL), a low TTL can cause cache entries to expire frequently and require new queries.</p>
 
-<p>By increasing TTL, you can reduce the number of DNS requests that your cluster makes. However, this might cause your cluster to keep outdated results for a longer time. For the most optimal configuration, list your organization’s DNS servers first in your DNS configuration.</p>
+<p>By increasing the TTL, you can reduce the number of DNS requests that your cluster makes. However, a higher TTL can also cause your cluster to keep outdated results for longer. For the best performance, list your organization’s DNS servers first in your DNS configuration.</p>
 
-<p>To bypass DNS, you can set explicit IP-host mappings for your cluster by using the <a href="https://docs.qumulo.com/qq-cli-command-guide/dns/dns_set_lookup_overrides.html"><code class="language-plaintext highlighter-rouge">qq dns_set_lookup_overrides</code></a>
+<p>To bypass DNS, you can set explicit IP address-to-hostname mappings for your cluster by using the <a href="https://docs.qumulo.com/qq-cli-command-guide/dns/dns_set_lookup_overrides.html"><code class="language-plaintext highlighter-rouge">qq dns_set_lookup_overrides</code></a>
  command. If Qumulo Core finds an override for an IP address or host, it uses the override instead of the DNS cache.</p>
 
-<p>In the following JSON example, the IP address <code class="language-plaintext highlighter-rouge">203.0.113.2</code> binds to the host <code class="language-plaintext highlighter-rouge">user3.accounting.qumulo.com</code> explicitly.</p>
+<p>In the following JSON example, the IP address <code class="language-plaintext highlighter-rouge">203.0.113.2</code> binds to the host <code class="language-plaintext highlighter-rouge">user3.accounting.example.com</code> explicitly.</p>
 
 <div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
   </span><span class="nl">"lookup_overrides"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w">
@@ -2862,11 +3024,22 @@ ID  Hosts                          Access Options
         
     
       
+        
+    
+      
+        
+    
+      
       
 <h2 id="related-topics" class="clickable-header top-level-header">Related Topics</h2>
 <ul id="related-topics-list">
         
         
+          
+            
+            
+  <li><a href="/cloud-native-gcp-administrator-guide/encryption-in-transit/cluster-certificate-requirements.html">Cluster Certificate Requirements</a></li>
+            
           
             
             
@@ -2876,6 +3049,11 @@ ID  Hosts                          Access Options
             
             
   <li><a href="/cloud-native-gcp-administrator-guide/kerberos/kerberos-with-qumulo-core.html">How NFSv4.1 Works with Kerberos</a></li>
+            
+          
+            
+            
+  <li><a href="/cloud-native-gcp-administrator-guide/nfs/nfs-over-tls-enabling-using.html">Enabling and Using NFS over TLS</a></li>
             
           
             
@@ -2998,6 +3176,9 @@ ID  Hosts                          Access Options
         
     
       
+        
+    
+      
       
 <h2 id="related-topics" class="clickable-header top-level-header">Related Topics</h2>
 <ul id="related-topics-list">
@@ -3012,6 +3193,11 @@ ID  Hosts                          Access Options
             
             
   <li><a href="/cloud-native-gcp-administrator-guide/nfs/nfsv4.1-enabling-using.html">Enabling and Using NFSv4.1</a></li>
+            
+          
+            
+            
+  <li><a href="/cloud-native-gcp-administrator-guide/nfs/nfs-over-tls-enabling-using.html">Enabling and Using NFS over TLS</a></li>
             
           
             
