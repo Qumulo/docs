@@ -170,7 +170,7 @@ In Qumulo Core 5.3.0 (and higher), a user can authenticate a `qq` CLI session by
 ## Requiring SSO Authentication for Cluster Management
 {{site.data.alerts.important}}
 <ul>
-  <li>If you use the <code>--require-sso</code> flag, you can no longer run the {% include qq.html command="login" %} command with your AD account password. Instead, you must run the {% include qq.html command="sso_login" %} command</a>.</li>
+  <li>If you use the <code>--require-sso</code> flag, you can no longer run the {% include qq.html command="login" %} command with your AD account password. Instead, you must run the {% include qq.html command="sso_login" %} command.</li>
   <li>This setting doesn't restrict access through file protocols such as SMB.</li>
   <li>Because the FTP protocol sends passwords in plaintext, it is inherently insecure. In addition, many FTP clients don't support Transport Layer Security (TLS) or fall back quietly to the plaintext protocol. For this reason, all Qumulo clusters have FTP disabled by default.</li>
 </ul>

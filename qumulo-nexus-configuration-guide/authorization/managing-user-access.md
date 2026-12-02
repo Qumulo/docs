@@ -20,7 +20,7 @@ Nexus roles are preconfigured for specific user tasks in your Nexus organization
   To be able to work with <a href="../monitoring-and-metrics/enabling-nexus-remote-support-and-remote-management.html">Nexus Remote Management</a>:
   <ul>
     <li>SSO users must have the Cluster API Access role and either the <code>View</code> or <code>Admin</code> role assigned.</li>
-    <li>The user's email address in Nexus and Active Directory (AD) for the Qumulo cluster must match. The AD user must also have RBAC configured in Qumulo Core</a>.</li>
+    <li>The user's email address in Nexus and Active Directory (AD) for the Qumulo cluster must match. The AD user must also have RBAC configured in Qumulo Core.</li>
   </ul>
   {{site.data.alerts.end}}
 

@@ -42,7 +42,7 @@ This role is suitable for users or groups who can access the Qumulo Core Web UI 
 {{site.data.alerts.important}}
 <ul>
 {% if page.platform == 'anq' %}
-  <li>Because Azure Native Qumulo is a managed service, the Qumulo Care Team has access to your cluster's configuration regardless of how the <code>Qumulo-Support</code> RBAC role is configured on your cluster.
+  <li>Because Azure Native Qumulo is a managed service, the Qumulo Care Team has access to your cluster's configuration regardless of how the <code>Qumulo-Support</code> RBAC role is configured on your cluster.</li>
 {% endif %}
 {% unless page.platform == 'anq' %}
   <li>The built-in <code>Qumulo-Support</code> RBAC role doesn't include file-level access to your cluster's data.</li>    

@@ -124,7 +124,7 @@ To be able to generate access tokens, you must create a local user for Qumulo Al
      <li><code>NETWORK_IP_ALLOCATION_READ</code>: View network IP address allocations</li>
      <li><code>NETWORK_READ</code>: Read network status and settings</li>
      <li><code>NFS_EXPORT_READ</code>: Read network status and settings</li>
-     <li><code>NFS_SETTINGS_READ</code>: Internal-Only</code>: View NFS server settings</li>
+     <li><code>NFS_SETTINGS_READ</code>: Internal-Only: View NFS server settings</li>
      <li><code>QUOTA_READ</code>: View all file system quotas</li>
      <li><code>REBOOT_READ</code>: View Reboot Status</li>
      <li><code>RECONCILER_READ</code>: View reconciler status and metrics</li>
