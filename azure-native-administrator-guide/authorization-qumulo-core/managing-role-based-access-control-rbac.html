@@ -2440,13 +2440,121 @@ $(document).ready(function() {
 <h3 id="qumulo-support">Qumulo-Support</h3>
 <div class="alert alert-warning" role="alert">
 <em class="fa fa-warning"></em> <strong>Important</strong><br>   <ul>
-    <li>Because Azure Native Qumulo is a managed service, the Qumulo Care Team has access to your cluster's configuration regardless of how the <code class="language-plaintext highlighter-rouge">Qumulo-Support</code> RBAC role is configured on your cluster. &lt;/ul&gt; &lt;/div&gt; This role is suitable for members of the Qumulo Care Team who access and support your Qumulo cluster. Users with this role have: * Read permissions for Qumulo REST API endpoints that control cluster configuration * Write permissions (including `DEBUG` Qumulo REST API endpoints) for internal debugging features * Permissions for Qumulo REST API endpoints that help debug integration with external services (such as Active Directory, LDAP, and DNS) ## Custom Roles {#custom-roles} For information about managing RBAC and creating custom roles by using the `qq` CLI, see the following sections in the Qumulo <code class="language-plaintext highlighter-rouge">qq</code> CLI Command Guide: * <a href="https://docs.qumulo.com/qq-cli-command-guide/auth/auth_assign_role.html"><code class="language-plaintext highlighter-rouge">qq auth_assign_role</code></a> * <a href="https://docs.qumulo.com/qq-cli-command-guide/auth/auth_create_role.html"><code class="language-plaintext highlighter-rouge">qq auth_create_role</code></a> * <a href="https://docs.qumulo.com/qq-cli-command-guide/auth/auth_list_privileges.html"><code class="language-plaintext highlighter-rouge">qq auth_list_privileges</code></a> * <a href="https://docs.qumulo.com/qq-cli-command-guide/auth/auth_modify_role.html"><code class="language-plaintext highlighter-rouge">qq auth_modify_role</code></a> * <a href="https://docs.qumulo.com/qq-cli-command-guide/auth/auth_unassign_role.html"><code class="language-plaintext highlighter-rouge">qq auth_unassign_role</code></a> ## Managing Roles by Using the Qumulo Core Web UI This section explains how to add a member to, and remove a member from, an existing Qumulo Core role and how to create and edit a custom role. ### To Add a Member to an Existing Qumulo Core Role 1. Log in to the Qumulo Core Web UI. 1. Click **Cluster &gt; Role Management**. 1. On the **Role Management** page, next to the role to assign, click **Add Member**. 1. In the **Add Member to &lt;Role Type&gt;** dialog box, enter the **Trustee** and then click **Yes, Add Member**.       <div class="alert alert-success" role="alert">
-<span class="alert-title"><span class="fa fa-check-square-o"></span> <strong>Tip</strong></span><br> For examples of valid trustees, click <img class="inline" src="/images/shared-images/admin-guides/question-mark.png" alt="Question Mark" style="max-width: 40px">
-.
-      </div>
- 1. Click **Yes, Assign Role**. ### To Remove a Member from an Existing Qumulo Core Role 1. Log in to the Qumulo Core Web UI. 1. Click **Cluster &gt; Role Management**. 1. On the **Role Management** page, next to the user or group to remove from a role, click <img class="inline" src="/images/shared-images/admin-guides/edit-large.png" alt="Delete" style="max-width: 20px"> . ### To Create a Custom Qumulo Core Role 1. Log in to the Qumulo Core Web UI. 1. Click **Cluster &gt; Role Management**. 1. On the **Role Management** page, on the the upper-right side, click **Create Role**. 1. On the **Create Role** page: 1. Enter a **Name** and **Description**. 1. Select the privileges to add to the role and click **Save**. ### To Edit a Custom Qumulo Core Role 1. Log in to the Qumulo Core Web UI. 1. Click **Cluster &gt; Role Management**. 1. On the **Cluster Management** page, next to the role to edit, click <img class="inline" src="/images/shared-images/admin-guides/delete.png" alt="Edit" style="max-width: 40px"> . 1. On the **Edit &lt;Role Name&gt;** page, select the privileges to include in the role and click **Save**.</li>
+    <li>Because Azure Native Qumulo is a managed service, the Qumulo Care Team has access to your cluster's configuration regardless of how the <code class="language-plaintext highlighter-rouge">Qumulo-Support</code> RBAC role is configured on your cluster.</li>
   </ul>
 </div>
+
+<p>This role is suitable for members of the Qumulo Care Team who access and support your Qumulo cluster. Users with this role have:</p>
+
+<ul>
+  <li>Read permissions for Qumulo REST API endpoints that control cluster configuration</li>
+  <li>Write permissions (including <code class="language-plaintext highlighter-rouge">DEBUG</code> Qumulo REST API endpoints) for internal debugging features</li>
+  <li>Permissions for Qumulo REST API endpoints that help debug integration with external services (such as Active Directory, LDAP, and DNS)</li>
+</ul>
+
+<h2 id="custom-roles">Custom Roles</h2>
+<p>For information about managing RBAC and creating custom roles by using the <code class="language-plaintext highlighter-rouge">qq</code> CLI, see the following sections in the Qumulo <code class="language-plaintext highlighter-rouge">qq</code> CLI Command Guide:</p>
+
+<ul>
+  <li>
+    <p><a href="https://docs.qumulo.com/qq-cli-command-guide/auth/auth_assign_role.html"><code class="language-plaintext highlighter-rouge">qq auth_assign_role</code></a></p>
+  </li>
+  <li>
+    <p><a href="https://docs.qumulo.com/qq-cli-command-guide/auth/auth_create_role.html"><code class="language-plaintext highlighter-rouge">qq auth_create_role</code></a></p>
+  </li>
+  <li>
+    <p><a href="https://docs.qumulo.com/qq-cli-command-guide/auth/auth_list_privileges.html"><code class="language-plaintext highlighter-rouge">qq auth_list_privileges</code></a></p>
+  </li>
+  <li>
+    <p><a href="https://docs.qumulo.com/qq-cli-command-guide/auth/auth_modify_role.html"><code class="language-plaintext highlighter-rouge">qq auth_modify_role</code></a></p>
+  </li>
+  <li>
+    <p><a href="https://docs.qumulo.com/qq-cli-command-guide/auth/auth_unassign_role.html"><code class="language-plaintext highlighter-rouge">qq auth_unassign_role</code></a></p>
+  </li>
+</ul>
+
+<h2 id="managing-roles-by-using-the-qumulo-core-web-ui">Managing Roles by Using the Qumulo Core Web UI</h2>
+<p>This section explains how to add a member to, and remove a member from, an existing Qumulo Core role and how to create and edit a custom role.</p>
+
+<h3 id="to-add-a-member-to-an-existing-qumulo-core-role">To Add a Member to an Existing Qumulo Core Role</h3>
+<ol>
+  <li>
+    <p>Log in to the Qumulo Core Web UI.</p>
+  </li>
+  <li>
+    <p>Click <strong>Cluster &gt; Role Management</strong>.</p>
+  </li>
+  <li>
+    <p>On the <strong>Role Management</strong> page, next to the role to assign, click <strong>Add Member</strong>.</p>
+  </li>
+  <li>
+    <p>In the <strong>Add Member to &lt;Role Type&gt;</strong> dialog box, enter the <strong>Trustee</strong> and then click <strong>Yes, Add Member</strong>.</p>
+
+    <div class="alert alert-success" role="alert">
+<span class="alert-title"><span class="fa fa-check-square-o"></span> <strong>Tip</strong></span><br> For examples of valid trustees, click <img class="inline" src="/images/shared-images/admin-guides/question-mark.png" alt="Question Mark" style="max-width: 40px">
+.
+    </div>
+  </li>
+  <li>
+    <p>Click <strong>Yes, Assign Role</strong>.</p>
+  </li>
+</ol>
+
+<h3 id="to-remove-a-member-from-an-existing-qumulo-core-role">To Remove a Member from an Existing Qumulo Core Role</h3>
+<ol>
+  <li>
+    <p>Log in to the Qumulo Core Web UI.</p>
+  </li>
+  <li>
+    <p>Click <strong>Cluster &gt; Role Management</strong>.</p>
+  </li>
+  <li>
+    <p>On the <strong>Role Management</strong> page, next to the user or group to remove from a role, click <img class="inline" src="/images/shared-images/admin-guides/edit-large.png" alt="Delete" style="max-width: 20px">
+.</p>
+  </li>
+</ol>
+
+<h3 id="to-create-a-custom-qumulo-core-role">To Create a Custom Qumulo Core Role</h3>
+<ol>
+  <li>
+    <p>Log in to the Qumulo Core Web UI.</p>
+  </li>
+  <li>
+    <p>Click <strong>Cluster &gt; Role Management</strong>.</p>
+  </li>
+  <li>
+    <p>On the <strong>Role Management</strong> page, on the the upper-right side, click <strong>Create Role</strong>.</p>
+  </li>
+  <li>
+    <p>On the <strong>Create Role</strong> page:</p>
+
+    <ol>
+      <li>
+        <p>Enter a <strong>Name</strong> and <strong>Description</strong>.</p>
+      </li>
+      <li>
+        <p>Select the privileges to add to the role and click <strong>Save</strong>.</p>
+      </li>
+    </ol>
+  </li>
+</ol>
+
+<h3 id="to-edit-a-custom-qumulo-core-role">To Edit a Custom Qumulo Core Role</h3>
+<ol>
+  <li>
+    <p>Log in to the Qumulo Core Web UI.</p>
+  </li>
+  <li>
+    <p>Click <strong>Cluster &gt; Role Management</strong>.</p>
+  </li>
+  <li>
+    <p>On the <strong>Cluster Management</strong> page, next to the role to edit, click <img class="inline" src="/images/shared-images/admin-guides/delete.png" alt="Edit" style="max-width: 40px">
+.</p>
+  </li>
+  <li>
+    <p>On the <strong>Edit &lt;Role Name&gt;</strong> page, select the privileges to include in the role and click <strong>Save</strong>.</p>
+  </li>
+</ol>
 
    
 

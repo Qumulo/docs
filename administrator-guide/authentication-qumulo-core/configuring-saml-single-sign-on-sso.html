@@ -2963,7 +2963,7 @@ $(document).ready(function() {
 <h2 id="requiring-sso-authentication-for-cluster-management">Requiring SSO Authentication for Cluster Management</h2>
 <div class="alert alert-warning" role="alert">
 <em class="fa fa-warning"></em> <strong>Important</strong><br>   <ul>
-    <li>If you use the <code class="language-plaintext highlighter-rouge">--require-sso</code> flag, you can no longer run the <a href="https://docs.qumulo.com/qq-cli-command-guide/login/login.html"><code class="language-plaintext highlighter-rouge">qq login</code></a> command with your AD account password. Instead, you must run the <a href="https://docs.qumulo.com/qq-cli-command-guide/sso/sso_login.html"><code class="language-plaintext highlighter-rouge">qq sso_login</code></a> command&lt;/a&gt;.</li>
+    <li>If you use the <code class="language-plaintext highlighter-rouge">--require-sso</code> flag, you can no longer run the <a href="https://docs.qumulo.com/qq-cli-command-guide/login/login.html"><code class="language-plaintext highlighter-rouge">qq login</code></a> command with your AD account password. Instead, you must run the <a href="https://docs.qumulo.com/qq-cli-command-guide/sso/sso_login.html"><code class="language-plaintext highlighter-rouge">qq sso_login</code></a> command.</li>
     <li>This setting doesn't restrict access through file protocols such as SMB.</li>
     <li>Because the FTP protocol sends passwords in plaintext, it is inherently insecure. In addition, many FTP clients don't support Transport Layer Security (TLS) or fall back quietly to the plaintext protocol. For this reason, all Qumulo clusters have FTP disabled by default.</li>
   </ul>
