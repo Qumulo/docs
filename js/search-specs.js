@@ -1,6 +1,6 @@
 // Configure the search widget
 let searchWidget = createSearch(
-  "zqt_8wQ3QoFUYf53ymz-8ceKXsxAnFNwEJsobnvK6A", 	    // api key
+  "zrt_8wQ3Qqw0KH8nqVcI45R8uVgVMVxgHCVmTYOPBw",             // api key
   4077139778,                                   	    // customer id
   ['Qumulo_Documentation_Portal_2', 'Qumulo_Care_4'],	// array of corpus keys
   successFn,                                    	    // success function
