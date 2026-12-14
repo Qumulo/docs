@@ -161,7 +161,7 @@ function createSearch(
               }
             },
             "generation": {
-              "generation_preset_name": "vectara-summary-ext-25-09-gpt-5",
+              "generation_preset_name": "mockingbird-2.0",
               "response_language": "eng",
               "max_used_search_results": maxSummarizedResults
             }
