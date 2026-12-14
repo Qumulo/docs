@@ -23,5 +23,5 @@ sidebar: qq_cli_command_reference_sidebar
 summary: This section explains how to use the <code>qq login</code> command.
 synopsis: Log in to qfsd to get REST credentials
 title: qq login
-usage: qq login [-h] -u USERNAME [-p PASSWORD]
+usage: qq login [-h] [-u USERNAME] [-p PASSWORD | --netrc [FILE]]
 ---

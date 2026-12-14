@@ -1,7 +1,7 @@
 ## To Join a Qumulo Cluster to Active Directory (AD) by Using the Qumulo Core Web UI
 1. {{site.logIntoWebUI}}
 
-1. Click **Cluster > Active Directory**.
+1. Click **Access > Active Directory**.
 
 1. On the **Active Directory** page, click **Edit** and then take the following steps:
 

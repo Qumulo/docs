@@ -5,7 +5,7 @@ permalink: /azure-native-administrator-guide/snapshots/managing-snapshots.html
 redirect_from:
   - /azure-administrator-guide/snapshots/managing-snapshots.html
 sidebar: azure_native_administrator_guide_sidebar
-varSaved: 1. Click **Cluster > Saved Snapshots**.
+varSaved: 1. Click **Data > Saved Snapshots**.
 var433Only: In Qumulo Core version 4.3.3 (and higher),
 varSeeLockUnlock: For more information, see <a href="locking-unlocking-snapshots.html">Locking and Unlocking Snapshots in Qumulo Core</a>.
 include_content: content-reuse/admin-guides/snapshots/managing-snapshots.md

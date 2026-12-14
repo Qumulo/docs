@@ -4,7 +4,9 @@ methods:
   post:
     summary: Create a new file, link, or directory. In addition, this method can be
       use to rename an existing file. The return value is an attribute structure for
-      the new file; refer to the 'Set Attributes' method for field descriptions.
+      the new file; refer to the 'Set Attributes' method for field descriptions. Every
+      attribute but the path and name is empty when the caller can't read the file's
+      attributes.
     parameters:
     - name: ref
       description: The file ID or the absolute path to the filesystem object. File

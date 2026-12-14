@@ -18,6 +18,41 @@ div#toc {
 
 ## 7.11 Releases
 
+### Qumulo Core 7.11.1
+{{ nexusLink }}
+<ul>
+  <li>Removed <code>/v1/portal/quorum/events</code> endpoint</li>
+  <li>Added <code>GET /v1/object-portal/bridge-availability</code> endpoint</li>
+  <li>Added <code>excluded_categories</code> parameter to <code>GET /v2/audit/destinations/</code> response</li>
+</ul>
+<details>
+  <summary>Click to expand</summary>
+  <ul>
+    <li>
+      Modified <code>POST /v2/audit/destinations/</code>:
+      <ul>
+        <li>Added <code>excluded_categories</code> parameter to <code>POST /v2/audit/destinations/</code> request body</li>
+        <li>Added <code>excluded_categories</code> parameter to <code>POST /v2/audit/destinations/</code> response</li>
+      </ul>
+    </li>
+    <li>Added <code>excluded_categories</code> parameter to <code>GET /v2/audit/destinations/{id}</code> response</li>
+    <li>
+      Modified <code>PATCH /v2/audit/destinations/{id}</code>:
+      <ul>
+        <li>Added <code>excluded_categories</code> parameter to <code>PATCH /v2/audit/destinations/{id}</code> request body</li>
+        <li>Added <code>excluded_categories</code> parameter to <code>PATCH /v2/audit/destinations/{id}</code> response</li>
+      </ul>
+    </li>
+    <li>
+      Modified <code>PUT /v2/audit/destinations/{id}</code>:
+      <ul>
+        <li>Added <code>excluded_categories</code> parameter to <code>PUT /v2/audit/destinations/{id}</code> request body</li>
+        <li>Added <code>excluded_categories</code> parameter to <code>PUT /v2/audit/destinations/{id}</code> response</li>
+      </ul>
+    </li>
+  </ul>
+</details>
+
 ### Qumulo Core 7.11.0 (Quarterly)
 {{ nexusLink }}
 <ul>
@@ -1850,13 +1885,4 @@ Added <code>POST /v2/cluster/data-core/create</code> endpoint
 
 ### Qumulo Core 7.6.0.2 (Quarterly)
 {{ nexusLink }}
-Removed parameters from <code>POST /v1/smb/files/close</code> request body:
-  <ul>
-    <li><code>access_mask</code></li>
-    <li><code>file_number</code></li>
-    <li><code>num_byte_range_locks</code></li>
-    <li><code>num_notify_watches</code></li>
-    <li><code>owner</code></li>
-    <li><code>path</code></li>
-    <li><code>version</code></li>
-  </ul>
+{{ noAPIchanges }}

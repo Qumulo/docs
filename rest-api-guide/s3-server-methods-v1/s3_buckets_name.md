@@ -8,8 +8,9 @@ methods:
       description: Bucket name
       required: true
     - name: delete-root-dir
-      description: If set to true, the root directory of the bucket will also be unlinked.
-        Otherwise the root directory is not unlinked.
+      description: If set to true, the root directory of the bucket will also be unlinked,
+        unless another bucket uses the same directory as its root. Otherwise the root
+        directory is not unlinked.
       required: true
     response_body: {}
     responses:

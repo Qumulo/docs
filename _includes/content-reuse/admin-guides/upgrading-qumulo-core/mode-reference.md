@@ -16,6 +16,11 @@ For information about the most important features from each release, click the Q
   </thead>
   <tbody>
     <tr>
+      <td><a href="feature-log.html#qumulo-core-7111">7.11.1</a></td>
+      <td><span class="emoji">✅</span></td>
+      <td class="platform">Platform</td>
+    </tr>
+    <tr>
       <td><a href="feature-log.html#qumulo-core-7110-quarterly">7.11.0</a></td>
       <td><span class="emoji">✅</span></td>
       <td class="instant">Instant</td>

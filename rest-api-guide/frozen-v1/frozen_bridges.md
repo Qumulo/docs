@@ -3,12 +3,13 @@ category: /Frozen V1
 methods:
   post:
     summary: '[preview] Creates a Frozen bridge at `mount_path` and returns it. File
-      access across the cluster pauses briefly while the cluster restarts its services,
-      so create a bridge while clients are quiet. On AWS the bridge uses the bucket,
-      event queue and archive class the request names; on a Qumulo-managed Azure cluster,
-      storage Qumulo set aside for it. Returns HTTP 409 if another bridge already
-      uses the bucket, and HTTP 503 while the cluster or AWS is briefly unavailable,
-      which a retry clears. Other refusals say what to fix.'
+      access across the cluster pauses briefly during or just after this call, so
+      create a bridge while clients are quiet. Until that pause ends, starting a job
+      on the bridge can return HTTP 404; retry shortly. On AWS the bridge uses the
+      bucket, event queue and archive class the request names; on a Qumulo-managed
+      Azure cluster, storage Qumulo set aside for it. Returns HTTP 409 if another
+      bridge already uses the bucket, and HTTP 503 while the cluster or AWS is briefly
+      unavailable, which a retry clears. Other refusals say what to fix.'
     parameters: []
     response_body: {}
     responses:

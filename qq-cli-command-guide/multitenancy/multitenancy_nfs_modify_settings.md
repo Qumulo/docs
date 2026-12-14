@@ -63,6 +63,6 @@ synopsis: Modify NFS settings for a tenant
 title: qq multitenancy_nfs_modify_settings
 usage: "qq multitenancy_nfs_modify_settings [-h] --tenant-id TENANT_ID [--enable-v4\
   \ | --disable-v4] [--enable-krb5 | --disable-krb5] [--enable-krb5p | --disable-krb5p]\
-  \ [--enable-krb5i | --disable-krb5i] [--enable-auth-sys | --disable-auth-sys]\n\
-  \    [--idmap-domain OVERRIDE | --clear-idmap-domain]"
+  \ [--enable-krb5i | --disable-krb5i]\n    [--enable-auth-sys | --disable-auth-sys]\
+  \ [--idmap-domain OVERRIDE | --clear-idmap-domain]"
 ---

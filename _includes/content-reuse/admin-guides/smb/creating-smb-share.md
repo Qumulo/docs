@@ -1,7 +1,7 @@
 ## To Create an SMB Share {#create-smb-share}
 1. {{site.logIntoWebUI}}
 
-1. Click **Sharing > SMB Shares**.
+1. Click **Protocols > SMB > Shares**.
 
 1. On the right side of the **SMB Shares** page, click **Create Share**.
 
@@ -71,7 +71,7 @@ Qumulo core expands the `%U` placeholder:
 ## To Modify an SMB Share
 1. {{site.logIntoWebUI}}
 
-1. Click **Sharing > SMB Shares**.
+1. Click **Protocols > SMB > Shares**.
 
 1. For an SMB share, in the **Actions** column, click {% include shared_inline_image.html alt="Edit" file="shared-images/admin-guides/edit.png" max-width="40" %}.
 
@@ -81,7 +81,7 @@ Qumulo core expands the `%U` placeholder:
 ## To Delete an SMB Share
 1. {{site.logIntoWebUI}}
 
-1. Click **Sharing > SMB Shares**.
+1. Click **Protocols > SMB > Shares**.
 
 1. For an SMB share, in the **Actions** column, click {% include shared_inline_image.html alt="Delete" file="shared-images/admin-guides/delete.png" max-width="40" %}.
 

@@ -1,4 +1,4 @@
-To confirm the settings for your cluster from the Qumulo Core Web UI, click **Sharing > SMB Shares > SMB Settings**. By default, Qumulo Core supports AES-128-GCM and AES-128-CCM encryption, sets cluster-level SMB encryption to **None** and share-level encryption to **Unencrypted**.
+To confirm the settings for your cluster from the Qumulo Core Web UI, click **Protocols > SMB > Settings**. By default, Qumulo Core supports AES-128-GCM and AES-128-CCM encryption, sets cluster-level SMB encryption to **None** and share-level encryption to **Unencrypted**.
 
 For all clusters created by using Qumulo Core 3.1.5 (and higher), [Qumulo Core enables at-rest encryption automatically](/administrator-guide/encryption-at-rest/managing-encryption-at-rest.html).
 
@@ -74,7 +74,7 @@ This section explains how to configure cluster-level encryption in Qumulo Core b
 
 1. {{site.logIntoWebUI}}
 
-1. Click **Cluster > SMB Settings**.
+1. Click **Protocols > SMB > Settings**.
 
 1. On the **SMB Settings** page, select an encryption level.
 

@@ -213,7 +213,7 @@ This section describes how to use the Qumulo Core Web UI 3.2.5 (and higher) to c
 ### To Copy Files to Amazon S3
 1. {{site.logIntoWebUI}}
 
-1. Click **Cluster > Copy to/from S3**.
+1. Click **Data > Copy to/from S3**.
 
 1. On the **Copy to/from S3** page, click **Create Copy**.
 

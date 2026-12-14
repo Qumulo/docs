@@ -3,11 +3,13 @@ category: /Object Portals V1
 methods:
   post:
     summary: '[preview] Creates a bridge filesystem rooted at the given external bucket
-      prefix. Requires a license whose `object_bridges` level permits the requested
-      mode or, on a Qumulo-managed Azure cluster, a `key_vault_hostname` naming the
-      cluster''s own key vault, an arrangement Qumulo operations sets up. Without
-      either the call returns HTTP 404; a license that permits only READ_ONLY bridges
-      refuses a READ_WRITE_EXPORT one with HTTP 403. A FROZEN bridge requires a Qumulo-managed
+      prefix, in an AWS S3 bucket or an Azure Blob container; any other `bucket_uri`
+      is refused with HTTP 400, and so is an Azure Blob container without a `key_vault_hostname`.
+      Requires a license whose `object_bridges` level permits the requested mode or,
+      on a Qumulo-managed Azure cluster, a `key_vault_hostname` naming the cluster''s
+      own key vault, an arrangement Qumulo operations sets up. Without either the
+      call returns HTTP 404; a license that permits only READ_ONLY bridges refuses
+      a READ_WRITE_EXPORT one with HTTP 403. A FROZEN bridge requires a Qumulo-managed
       Azure cluster and a `key_vault_hostname` naming the cluster''s own key vault,
       and is refused with HTTP 400 otherwise. A bucket that holds one of the cluster''s
       own object stores, or a Qumulo account''s managed container reached through
@@ -96,14 +98,14 @@ methods:
       schema: "{\n  \"description\": \"api_object_bridges\",\n  \"type\": \"object\"\
         ,\n  \"properties\": {\n    \"entries\": {\n      \"type\": \"array\",\n \
         \     \"items\": {\n        \"description\": \"Every bridge on the cluster,\
-        \ in filesystem id order.\",\n        \"type\": \"object\",\n        \"properties\"\
-        : {\n          \"filesystem_uuid\": {\n            \"description\": \"The\
-        \ bridge's filesystem UUID.\",\n            \"type\": \"string\"\n       \
-        \   },\n          \"mount_path\": {\n            \"description\": \"Absolute\
-        \ path of the bridge's directory on the cluster, without a trailing slash.\"\
-        ,\n            \"type\": \"string\"\n          },\n          \"bucket_uri\"\
-        : {\n            \"description\": \"Full URI of the bridge's bucket.\",\n\
-        \            \"type\": \"string\"\n          },\n          \"key_prefix\"\
+        \ in filesystem UUID order.\",\n        \"type\": \"object\",\n        \"\
+        properties\": {\n          \"filesystem_uuid\": {\n            \"description\"\
+        : \"The bridge's filesystem UUID.\",\n            \"type\": \"string\"\n \
+        \         },\n          \"mount_path\": {\n            \"description\": \"\
+        Absolute path of the bridge's directory on the cluster, without a trailing\
+        \ slash.\",\n            \"type\": \"string\"\n          },\n          \"\
+        bucket_uri\": {\n            \"description\": \"Full URI of the bridge's bucket.\"\
+        ,\n            \"type\": \"string\"\n          },\n          \"key_prefix\"\
         : {\n            \"description\": \"The prefix of the object names the bridge\
         \ covers. Absent when the bridge covers the whole bucket.\",\n           \
         \ \"type\": \"string\"\n          },\n          \"delimiter\": {\n       \

@@ -20,6 +20,9 @@ entries:
       title: Qumulo qq CLI Command Guide Home
       url: /qq-cli-command-guide/
     - output: web
+      title: Change Log
+      url: /qq-cli-command-guide/change-log.html
+    - output: web
       title: Contacting the Qumulo Care Team
       url: /contacting-qumulo-care-team.html
     output: web
@@ -932,9 +935,6 @@ entries:
     - output: web,pdf
       title: portal_list_hubs
       url: /qq-cli-command-guide/portal/portal_list_hubs.html
-    - output: web,pdf
-      title: portal_list_quorum_events
-      url: /qq-cli-command-guide/portal/portal_list_quorum_events.html
     - output: web,pdf
       title: portal_list_spokes
       url: /qq-cli-command-guide/portal/portal_list_spokes.html

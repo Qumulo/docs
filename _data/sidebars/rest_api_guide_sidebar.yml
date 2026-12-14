@@ -267,10 +267,6 @@ entries:
       url: /rest-api-guide/cloud-data-fabric-v1/portal_ping.html
     - apiversion: v1
       output: web,pdf
-      title: portal/quorum/events
-      url: /rest-api-guide/cloud-data-fabric-v1/portal_quorum_events.html
-    - apiversion: v1
-      output: web,pdf
       title: portal/spokes/eviction-settings
       url: /rest-api-guide/cloud-data-fabric-v1/portal_spokes_eviction-settings.html
     output: web,pdf
@@ -1142,6 +1138,11 @@ entries:
     title: Node Management V1 (node)
     url: /rest-api-guide/node-management-v1/
   - folderitems:
+    - apiversion: v1
+      output: web,pdf
+      preview: true
+      title: object-portal/bridge-availability
+      url: /rest-api-guide/object-portals-v1/object-portal_bridge-availability.html
     - apiversion: v1
       output: web,pdf
       preview: true

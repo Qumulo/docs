@@ -3,7 +3,7 @@ For more information about the SAML standard for exchanging authentication infor
 ## Prerequisites
 Before you begin, make sure that you have done the following.
 
-* To join your cluster to an Active Directory (AD) domain, log in to the Qumulo Core Web UI and click **Cluster > Active Directory**.
+* To join your cluster to an Active Directory (AD) domain, log in to the Qumulo Core Web UI and click **Access > Active Directory**.
 
   {% include note.html content="Qumulo Core supports SAML authentication only for AD users." %}
 

@@ -3,11 +3,10 @@ category: /Frozen Deletes V1
 methods:
   get:
     summary: '[preview] Lists the bridge''s deletes, oldest first, each in the form
-      getting one delete returns, or only those in `state` when it''s given. A delete
-      stays listed until it is removed. Results come in pages of up to 100 deletes.
-      A page can hold fewer deletes than its limit, or none, and still not be the
-      last, so keep requesting the next page until a response has no next page. Returns
-      HTTP 404 if no Frozen bridge has this UUID.'
+      getting one delete returns. A delete stays listed until it is removed, whatever
+      its state. Results come in pages of up to 100 deletes. A page can hold fewer,
+      or none, and still not be the last, so keep requesting the next page until a
+      response has no next page. Returns HTTP 404 if no Frozen bridge has this UUID.'
     parameters:
     - name: filesystem_uuid
       description: The Frozen bridge's filesystem UUID, as `GET /v1/frozen/bridges/`

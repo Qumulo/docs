@@ -16,7 +16,7 @@ This section explains how to enable Active Directory for POSIX attributes in Qum
 
 1. {{site.logIntoWebUI}}
 
-1. Click **Cluster > Active Directory**.
+1. Click **Access > Active Directory**.
 
 1. On the **Active Directory** page: 
 

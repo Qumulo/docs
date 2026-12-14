@@ -18,7 +18,7 @@ This section explains how to download the `qq` CLI from your Qumulo cluster or h
 ### To Download and Run the qq CLI from Your Qumulo Cluster
 1. {{site.logIntoWebUI}}
 
-1. Click **APIs & Tools > Download qq Command-Line Tool for Python 3.8+**
+1. Click **Support > APIs & Tools** and then click **Download qq Command-Line Tool for Python 3.8+**.
 
 1. Run the `qq` CLI.
 

@@ -40,7 +40,7 @@ The following privileges are required for continuous replication.
 
 1. Log in to the Qumulo Core Web UI on the source cluster.
 
-1. Click **Cluster > Replication**.
+1. Click **Data > Replication**.
 
 1. On the right side of the **Replication Relationships** page, click **Create Relationship**.
 
@@ -94,7 +94,7 @@ The following privileges are required for continuous replication.
 
 1. Log in to the Qumulo Core Web UI on the source cluster.
 
-1. Click **Cluster > Replication**.
+1. Click **Data > Replication**.
 
    The **Replication Relationships** page shows a list of source and target clusters. The following table explains the icons that appear between the **Source** and **Target** columns.
 
@@ -145,7 +145,7 @@ The following privileges are required for continuous replication.
 
 1. {{site.logIntoWebUI}}
 
-1. Click **Cluster > Replication**.
+1. Click **Data > Replication**.
 
 1. On the **Replication Relationships** page, next to the relationship to modify, click {% include shared_inline_image.html alt="Vertical Ellipsis" file="shared-images/admin-guides/vertical-ellipsis.png" %} **> Edit Relationship...**
 
@@ -156,7 +156,7 @@ The following privileges are required for continuous replication.
 
 1. {{site.logIntoWebUI}}
 
-1. Click **Cluster > Replication**.
+1. Click **Data > Replication**.
 
 1. On the **Replication Relationships** page, next to the relationship to delete, click {% include shared_inline_image.html alt="Vertical Ellipsis" file="shared-images/admin-guides/vertical-ellipsis.png" %} **> Delete Relationship...**
 

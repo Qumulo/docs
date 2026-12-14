@@ -37,4 +37,6 @@ synopsis: Create a Frozen bridge, a directory whose files freeze jobs can move t
   archive storage.
 title: qq frozen_bridge_create
 usage: qq frozen_bridge_create [-h] --path PATH [--allow-archived-metadata-changes]
+  [--bucket-uri BUCKET_URI] [--notification-queue-url NOTIFICATION_QUEUE_URL] [--archive-class
+  {GLACIER,DEEP_ARCHIVE}]
 ---

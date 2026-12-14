@@ -82,9 +82,8 @@ summary: This section explains how to use the <code>qq nfs_create_export</code> 
 synopsis: Add a new NFS export
 title: qq nfs_create_export
 usage: "qq nfs_create_export [-h] --export-path EXPORT_PATH --fs-path FS_PATH [--tenant-id\
-  \ TENANT_ID] [--description DESCRIPTION]\n    (--no-restrictions | --restrictions\
-  \ JSON_FILE_PATH) [--create-fs-path] [--fields-to-present-as-32-bit FIELD [FIELD\
-  \ ...]]"
+  \ TENANT_ID] [--description DESCRIPTION] (--no-restrictions | --restrictions JSON_FILE_PATH)\
+  \ [--create-fs-path]\n    [--fields-to-present-as-32-bit FIELD [FIELD ...]]"
 ---
 
 ## Example

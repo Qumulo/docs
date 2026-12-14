@@ -48,6 +48,12 @@ optional_options:
     help: Disable audit log destination.
     name: --disable
     required: false
+  - alternate: []
+    help: Don't send this destination the audit entries in CATEGORY. Repeat for several
+      categories. One of FILE_DATA_READ, FILE_DATA_WRITE, FILE_METADATA_READ, FILE_METADATA_WRITE,
+      ADMINISTRATIVE.
+    name: --exclude
+    required: false
 permalink: /qq-cli-command-guide/audit/audit_create_destination.html
 positional_options: []
 sidebar: qq_cli_command_reference_sidebar
@@ -56,6 +62,7 @@ summary: This section explains how to use the <code>qq audit_create_destination<
 synopsis: Create new audit log destination
 title: qq audit_create_destination
 usage: "qq audit_create_destination [-h] --name NAME [--type {SYSLOG,CLOUDWATCH,LOCAL}]\
-  \ [--csv | --json] [--server-address SERVER_ADDRESS] [--server-port SERVER_PORT]\n\
-  \    [--log-group-name LOG_GROUP_NAME] [--region REGION] (--enable | --disable)"
+  \ [--csv | --json] [--server-address SERVER_ADDRESS] [--server-port SERVER_PORT]\
+  \ [--log-group-name LOG_GROUP_NAME] [--region REGION]\n    (--enable | --disable)\
+  \ [--exclude CATEGORY]"
 ---

@@ -26,7 +26,7 @@ curl -k -X POST https://{{site.exampleIP0}}:8000/v1/session/login \
 ### To Create a Bearer Token by Using the Qumulo Core Web UI
 1. {{site.logIntoWebUI}}
 
-1. Click **APIs & Tools**.
+1. Click **Support > APIs & Tools**.
 
 1. Under **Interactive API documentation**, enter your username and password and click **Apply credentials**.
 

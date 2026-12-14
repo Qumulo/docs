@@ -4,10 +4,10 @@ methods:
   get:
     summary: '[preview] Lists the bridge''s freeze and thaw jobs, oldest first, each
       in the form getting one job returns. A job stays listed until it is deleted,
-      including after it finishes, is canceled or fails. Results come in pages of
-      up to 100 jobs. A page can hold fewer jobs than that, or none, and still not
-      be the last, so keep requesting the next page until a response has no next page.
-      Returns HTTP 404 if no Frozen bridge has this UUID.'
+      whatever its state. Results come in pages of up to 100 jobs. A page can hold
+      fewer, or none, and still not be the last, so keep requesting the next page
+      until a response has no next page. Returns HTTP 404 if no Frozen bridge has
+      this UUID.'
     parameters:
     - name: filesystem_uuid
       description: The Frozen bridge's filesystem UUID, as `GET /v1/frozen/bridges/`
@@ -229,11 +229,12 @@ methods:
         \ already take changes to their data: no freeze froze them and their objects\
         \ are online, or an earlier thaw already brought them back online.\",\n  \
         \              \"type\": \"string\"\n              },\n              \"key_too_long\"\
-        : {\n                \"description\": \"Files whose name in Azure would be\
-        \ over Azure's limits: the bridge's prefix in Azure followed by the file's\
-        \ path is longer than 1,024 characters, or has more than 254 parts separated\
-        \ by `/`. A character outside Unicode's Basic Multilingual Plane, such as\
-        \ most emoji, counts as two. Shorten the path and freeze the file again.\"\
+        : {\n                \"description\": \"Files whose name in the bucket would\
+        \ be over its provider's limits. The name is the bridge's prefix in the bucket\
+        \ followed by the file's path. On AWS, it can be at most 1,024 bytes in UTF-8.\
+        \ On Azure, it can be at most 1,024 characters, a character outside Unicode's\
+        \ Basic Multilingual Plane, such as most emoji, counting as two, in at most\
+        \ 254 parts separated by `/`. Shorten the path and freeze the file again.\"\
         ,\n                \"type\": \"string\"\n              },\n              \"\
         key_holds_archive\": {\n                \"description\": \"Files whose name\
         \ in the bucket already holds an object in an archive tier or storage class\
@@ -269,31 +270,13 @@ methods:
       cluster path `/archive/projects/2025` is `/projects/2025`, and `/` is the whole
       bridge. A refusal gives paths as cluster paths, as qq and the web UI take them,
       except a path that doesn''t start with `/` or contains `..`, which it gives
-      as sent. A freeze''s response also estimates the files and bytes it covers,
-      which can miss very recent changes. A job goes through its files once, so a
-      file created under its directory after the job reaches that directory isn''t
-      covered. A job skips some files, leaving them as they are, and counts each by
-      reason in `skipped`: symbolic links and files another running job is working
-      on. A freeze also skips files an earlier freeze already put in the Azure Archive
-      tier, files whose name in Azure is longer than Azure allows, files whose name
-      in Azure already holds an archived object the cluster doesn''t record for them,
-      and files in the Azure Archive tier that hold a change the archived object lacks.
-      A thaw also skips files that already take changes to their data. A job fails,
-      giving the file in `failure_message`, if the provider refuses a request in a
-      way that would fail every file, or if the work on one file, or on the job''s
-      progress through its files, keeps failing after retries. Returns HTTP 400 if
-      the body has both `subtree` and `files` or neither; if `files` has more than
-      256 entries; if a path doesn''t start with `/`, contains `..`, is longer than
-      a bridge allows, doesn''t exist, is listed twice or lies under another listed
-      directory; if a freeze has a `tier`, `priority` or `restore_days`; on Azure,
-      if a thaw has `restore_days` or LOW `priority`; on AWS, if a thaw has a `tier`,
-      has no `restore_days` or one outside 1 to the bridge''s `restore_days_max`,
-      or has HIGH `priority` on a DEEP_ARCHIVE bridge; if `exclude` has more than
-      256 entries; or if a path in `exclude` fails any of those path checks or doesn''t
-      lie inside `subtree` or inside a directory in `files`. Returns HTTP 409, giving
-      the delete''s ID, while a delete that hasn''t ended covers any of these paths
-      or lies under one of them, unless it lies within `exclude`. Returns HTTP 404
-      if no Frozen bridge has this UUID, before any of the checks above.'
+      as sent. A freeze''s response also estimates the files and bytes it covers.
+      A job leaves some files as they are, such as symbolic links and files another
+      job is working on, and counts them by reason in `skipped`. Returns HTTP 404
+      if no Frozen bridge has this UUID, before any other check; HTTP 400 for a body
+      it can''t accept, such as a path that doesn''t exist, with a message that says
+      why; and HTTP 409, giving the delete''s ID, while a Frozen delete that hasn''t
+      ended covers any of these paths, or lies under one of them and outside `exclude`.'
     parameters:
     - name: filesystem_uuid
       description: The Frozen bridge's filesystem UUID, as `GET /v1/frozen/bridges/`

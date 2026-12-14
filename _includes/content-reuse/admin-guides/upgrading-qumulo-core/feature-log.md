@@ -18,6 +18,39 @@ For information about upgrade types for each release, see <a href='mode-referenc
 
 ## 7.11 Releases
 
+### Qumulo Core 7.11.1
+{{ nexusLink }}
+
+#### Features and Improvements
+{{site.data.alerts.important}}
+<ul>
+  <li><strong>Azure Native Qumulo (ANQ), Cloud Native Qumulo (CNQ), and Stratus Accelerator clusters:</strong> In Qumulo Core 7.11.1, the upgrade preflight check prevents upgrading an object-backed cluster until the cluster finishes its object metadata cache upgrade.</li>
+  <li>The Qumulo Core Web UI has a new top-level menu item structure:
+    <ul>
+      <li><strong>Data</strong></li>
+      <li><strong>Protocols</strong></li>
+      <li><strong>Access</strong></li>
+      <li><strong>Cluster</strong></li>
+      <li><strong>Support</strong></li>
+    </ul>
+  </li>
+</ul>
+{{site.data.alerts.end}}
+
+* **Cloud Data Fabric:** Improved portal resilience for scenarios in which a hub portal can connect to a spoke portal but the spoke portal can't connect to a hub portal
+* **Networking:** Changed the default bond transmit hash algorithm on hardware platforms to `layer3+4`
+* **NFS:** Replaced the NFSv4.2 server with a new implementation that improves performance and supports more features
+* **Permissions:** Added the ability to determine exactly why a user or group can or can't access specific data over SMB or NFS
+* **Security:** Upgraded the Linux kernel on Qumulo appliances and Azure Native Qumulo (ANQ) clusters
+* **Web UI:**
+  * Added a new file browser
+  * Reorganized the top-level menu items
+* **General Improvements:** Made file creation through the Qumulo REST API safe to retry
+
+#### Change Log
+* [REST API](https://docs.qumulo.com/rest-api-guide/change-log.html#qumulo-core-7111)
+* [`qq` CLI](https://docs.qumulo.com/qq-cli-command-guide/change-log.html#qumulo-core-7111)
+
 ### Qumulo Core 7.11.0 (Quarterly)
 {{ nexusLink }}
 

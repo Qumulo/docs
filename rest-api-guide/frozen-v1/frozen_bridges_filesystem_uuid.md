@@ -43,13 +43,12 @@ methods:
     summary: '[preview] Deletes the bridge, which must be empty. To delete a bridge''s
       files and their data, delete its top-level files and folders with a Frozen delete
       first, and wait for the cluster to finish deleting them. File access across
-      the cluster pauses briefly during this call while the cluster restarts its services,
-      so delete a bridge while clients are quiet. Returns HTTP 409 if the bridge holds
-      any file or folder, while a job on the bridge is still running or stopping,
-      or while the cluster is still deleting files deleted from the bridge, such as
-      one a client holds open, or still deleting their data, which usually takes up
-      to a few hours; and HTTP 404 if no Frozen bridge has this UUID. If the cluster
-      is still deleting files after a day, contact Qumulo.'
+      the cluster pauses briefly during or just after this call, so delete a bridge
+      while clients are quiet. Returns HTTP 409 while the bridge holds any file or
+      folder, a job on it is still running or stopping, or the cluster is still deleting
+      files deleted from it, such as one a client holds open, or their data, which
+      usually takes up to a few hours; and HTTP 404 if no Frozen bridge has this UUID.
+      If the cluster is still deleting files after a day, contact Qumulo.'
     parameters:
     - name: filesystem_uuid
       description: The Frozen bridge's filesystem UUID, as `GET /v1/frozen/bridges/`

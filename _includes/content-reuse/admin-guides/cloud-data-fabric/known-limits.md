@@ -54,7 +54,7 @@ This section lists the known limits in Cloud Data Fabric that pertain to configu
 ### Portal Relationship Management
 * In Qumulo Core versions lower than 7.10.1.3, it is possible to configure and manage Cloud Data Fabric functionality only by using the `qq` CLI.
 
-* In Qumulo Core 7.10.1.3 (and higher), it is possible to manage portal relationships by using the Qumulo Core Web UI (under **Cluster > Portals**) or the `qq` CLI.
+* In Qumulo Core 7.10.1.3 (and higher), it is possible to manage portal relationships by using the Qumulo Core Web UI (under **Data > Portals**) or the `qq` CLI.
 
 * In Qumulo Core 7.11.0 (and higher), it is possible to configure the portal relationship _type_ only by using the `qq` CLI.
 

@@ -32,8 +32,19 @@ methods:
         log_group_name\": {\n                \"description\": \"log_group_name\",\n\
         \                \"type\": \"string\"\n              },\n              \"\
         region\": {\n                \"description\": \"region\",\n              \
-        \  \"type\": \"string\"\n              }\n            }\n          }\n   \
-        \     }\n      }\n    }\n  }\n}"
+        \  \"type\": \"string\"\n              },\n              \"excluded_categories\"\
+        : {\n                \"type\": \"array\",\n                \"items\": {\n\
+        \                  \"type\": \"string\",\n                  \"enum\": [\n\
+        \                    \"FILE_DATA_READ\",\n                    \"FILE_DATA_WRITE\"\
+        ,\n                    \"FILE_METADATA_READ\",\n                    \"FILE_METADATA_WRITE\"\
+        ,\n                    \"ADMINISTRATIVE\"\n                  ],\n        \
+        \          \"description\": \"The audit categories to exclude from this destination.\
+        \ You can't exclude every audit category.:\\n * `ADMINISTRATIVE` - AUDIT_CATEGORY_ADMINISTRATIVE,\\\
+        n * `FILE_DATA_READ` - AUDIT_CATEGORY_FILE_DATA_READ,\\n * `FILE_DATA_WRITE`\
+        \ - AUDIT_CATEGORY_FILE_DATA_WRITE,\\n * `FILE_METADATA_READ` - AUDIT_CATEGORY_FILE_METADATA_READ,\\\
+        n * `FILE_METADATA_WRITE` - AUDIT_CATEGORY_FILE_METADATA_WRITE\"\n       \
+        \         }\n              }\n            }\n          }\n        }\n    \
+        \  }\n    }\n  }\n}"
     responses:
     - code: '200'
       description: Return value on success
@@ -62,8 +73,17 @@ methods:
         n * `json` - SYSLOG_AUDIT_FORMAT_JSON\"\n        },\n        \"log_group_name\"\
         : {\n          \"description\": \"log_group_name\",\n          \"type\": \"\
         string\"\n        },\n        \"region\": {\n          \"description\": \"\
-        region\",\n          \"type\": \"string\"\n        }\n      }\n    }\n  }\n\
-        }"
+        region\",\n          \"type\": \"string\"\n        },\n        \"excluded_categories\"\
+        : {\n          \"type\": \"array\",\n          \"items\": {\n            \"\
+        type\": \"string\",\n            \"enum\": [\n              \"FILE_DATA_READ\"\
+        ,\n              \"FILE_DATA_WRITE\",\n              \"FILE_METADATA_READ\"\
+        ,\n              \"FILE_METADATA_WRITE\",\n              \"ADMINISTRATIVE\"\
+        \n            ],\n            \"description\": \"The audit categories to exclude\
+        \ from this destination. You can't exclude every audit category.:\\n * `ADMINISTRATIVE`\
+        \ - AUDIT_CATEGORY_ADMINISTRATIVE,\\n * `FILE_DATA_READ` - AUDIT_CATEGORY_FILE_DATA_READ,\\\
+        n * `FILE_DATA_WRITE` - AUDIT_CATEGORY_FILE_DATA_WRITE,\\n * `FILE_METADATA_READ`\
+        \ - AUDIT_CATEGORY_FILE_METADATA_READ,\\n * `FILE_METADATA_WRITE` - AUDIT_CATEGORY_FILE_METADATA_WRITE\"\
+        \n          }\n        }\n      }\n    }\n  }\n}"
     responses:
     - code: '200'
       description: Return value on success
@@ -88,8 +108,17 @@ methods:
         n * `json` - SYSLOG_AUDIT_FORMAT_JSON\"\n        },\n        \"log_group_name\"\
         : {\n          \"description\": \"log_group_name\",\n          \"type\": \"\
         string\"\n        },\n        \"region\": {\n          \"description\": \"\
-        region\",\n          \"type\": \"string\"\n        }\n      }\n    }\n  }\n\
-        }"
+        region\",\n          \"type\": \"string\"\n        },\n        \"excluded_categories\"\
+        : {\n          \"type\": \"array\",\n          \"items\": {\n            \"\
+        type\": \"string\",\n            \"enum\": [\n              \"FILE_DATA_READ\"\
+        ,\n              \"FILE_DATA_WRITE\",\n              \"FILE_METADATA_READ\"\
+        ,\n              \"FILE_METADATA_WRITE\",\n              \"ADMINISTRATIVE\"\
+        \n            ],\n            \"description\": \"The audit categories to exclude\
+        \ from this destination. You can't exclude every audit category.:\\n * `ADMINISTRATIVE`\
+        \ - AUDIT_CATEGORY_ADMINISTRATIVE,\\n * `FILE_DATA_READ` - AUDIT_CATEGORY_FILE_DATA_READ,\\\
+        n * `FILE_DATA_WRITE` - AUDIT_CATEGORY_FILE_DATA_WRITE,\\n * `FILE_METADATA_READ`\
+        \ - AUDIT_CATEGORY_FILE_METADATA_READ,\\n * `FILE_METADATA_WRITE` - AUDIT_CATEGORY_FILE_METADATA_WRITE\"\
+        \n          }\n        }\n      }\n    }\n  }\n}"
 rest_endpoint: /v2/audit/destinations/
 api_version: v2
 deprecated: false

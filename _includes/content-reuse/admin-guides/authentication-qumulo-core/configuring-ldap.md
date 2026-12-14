@@ -1,7 +1,7 @@
 ## To Configure LDAP by Using the Qumulo Core Web UI
 1. {{site.logIntoWebUI}}
 
-1. Click **Cluster > LDAP**.
+1. Click **Access > LDAP**.
 
 1. On the **LDAP Configuration** page, click **Edit** and then take the following steps:
 

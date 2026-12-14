@@ -6,7 +6,7 @@ When you create a directory quota, Qumulo Core checks the directory tree every f
 
 1. {{site.logIntoWebUI}}
 
-1. Click **Sharing > Quotas**.
+1. Click **Data > Quotas**.
 
 1. On the right side of the **Storage Quotas** page, click **Create Quota**.
 
@@ -23,7 +23,7 @@ When you create a directory quota, Qumulo Core checks the directory tree every f
 
 1. {{site.logIntoWebUI}}
 
-1. Click **Sharing > Quotas**.
+1. Click **Data > Quotas**.
 
 1. For a storage quota, in the **Actions** column, click {% include shared_inline_image.html alt="Edit" file="shared-images/admin-guides/edit.png" max-width="40" %}.
 
@@ -34,7 +34,7 @@ When you create a directory quota, Qumulo Core checks the directory tree every f
 
 1. {{site.logIntoWebUI}}
 
-1. Click **Sharing > Quotas**.
+1. Click **Data > Quotas**.
 
 1. For a storage quota, in the **Actions** column, click {% include shared_inline_image.html alt="Delete" file="shared-images/admin-guides/delete.png" max-width="40" %}.
 

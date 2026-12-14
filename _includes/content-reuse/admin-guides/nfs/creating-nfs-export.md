@@ -2,7 +2,7 @@
 
 1. {{site.logIntoWebUI}}
 
-1. Click **Sharing > NFS Exports**.
+1. Click **Protocols > NFS > Exports**.
 
 1. On the right side of the **NFS Exports** page, click **Create Export**.
 
@@ -35,7 +35,7 @@
 
 1. {{site.logIntoWebUI}}
 
-1. Click **Sharing > NFS Exports**.
+1. Click **Protocols > NFS > Exports**.
 
 1. For an NFS Export, in the **Actions** column, click {% include shared_inline_image.html alt="Edit" file="shared-images/admin-guides/edit.png" max-width="40" %}.
 
@@ -46,7 +46,7 @@
 
 1. {{site.logIntoWebUI}}
 
-1. Click **Sharing > NFS Exports**.
+1. Click **Protocols > NFS > Exports**.
 
 1. For an NFS Export, in the **Actions** column, click {% include shared_inline_image.html alt="Delete" file="shared-images/admin-guides/delete.png" max-width="40" %}.
 

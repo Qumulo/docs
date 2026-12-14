@@ -5,20 +5,15 @@ methods:
     summary: '[preview] Cancels the job, which is CANCELED as soon as the call returns,
       and returns the job. The job starts on no more files, and what it already did
       stays done. Files a canceled freeze put in the Azure Archive tier stay frozen,
-      refusing writes until a thaw. A file whose upload may already have reached Azure
-      is put in the Azure Archive tier as the job winds down, and then stays frozen
-      until a thaw. Its other files take writes again once every request it sent to
-      Azure has returned. A file whose release keeps failing after retries stays frozen;
-      once several in a row keep failing, so do the rest. A later freeze or thaw that
-      reaches such a file tries its release again first. Azure still brings back the
-      data of files whose thaw it has already accepted, and charges for it; each such
-      file becomes writable once its data is online, unless a later freeze has taken
-      it, which keeps it frozen. Until every request the job already sent to Azure
-      has returned, and the files it puts in the Archive tier as it winds down are
-      archived, a later job that reaches one of its files waits for it. Canceling
-      a CANCELED job succeeds, so the call is safe to retry. Returns HTTP 409 for
-      a FINISHED or FAILED job, and HTTP 404 if no Frozen bridge has this UUID or
-      the bridge has no job with this ID.'
+      refusing writes until a thaw. So does a file whose upload may already have reached
+      Azure, which the job puts in the Archive tier as it winds down. Its other files
+      take writes again once the cluster releases them, though one whose release keeps
+      failing can stay frozen until a thaw. Files whose thaw Azure has already accepted
+      keep coming back online, and Azure charges for them; each becomes writable once
+      its data is online, unless a later freeze has taken it, which keeps it frozen.
+      Canceling a CANCELED job succeeds, so the call is safe to retry. Returns HTTP
+      409 for a FINISHED or FAILED job, and HTTP 404 if no Frozen bridge has this
+      UUID or the bridge has no job with this ID.'
     parameters:
     - name: filesystem_uuid
       description: The Frozen bridge's filesystem UUID, as `GET /v1/frozen/bridges/`
@@ -190,13 +185,14 @@ methods:
         \ to their data: no freeze froze them and their objects are online, or an\
         \ earlier thaw already brought them back online.\",\n          \"type\": \"\
         string\"\n        },\n        \"key_too_long\": {\n          \"description\"\
-        : \"Files whose name in Azure would be over Azure's limits: the bridge's prefix\
-        \ in Azure followed by the file's path is longer than 1,024 characters, or\
-        \ has more than 254 parts separated by `/`. A character outside Unicode's\
-        \ Basic Multilingual Plane, such as most emoji, counts as two. Shorten the\
-        \ path and freeze the file again.\",\n          \"type\": \"string\"\n   \
-        \     },\n        \"key_holds_archive\": {\n          \"description\": \"\
-        Files whose name in the bucket already holds an object in an archive tier\
+        : \"Files whose name in the bucket would be over its provider's limits. The\
+        \ name is the bridge's prefix in the bucket followed by the file's path. On\
+        \ AWS, it can be at most 1,024 bytes in UTF-8. On Azure, it can be at most\
+        \ 1,024 characters, a character outside Unicode's Basic Multilingual Plane,\
+        \ such as most emoji, counting as two, in at most 254 parts separated by `/`.\
+        \ Shorten the path and freeze the file again.\",\n          \"type\": \"string\"\
+        \n        },\n        \"key_holds_archive\": {\n          \"description\"\
+        : \"Files whose name in the bucket already holds an object in an archive tier\
         \ or storage class that the cluster didn't record for the file, usually one\
         \ an earlier file at the same path left behind. The freeze neither overwrites\
         \ nor deletes it. To freeze the file, rename or move it to a new path and\

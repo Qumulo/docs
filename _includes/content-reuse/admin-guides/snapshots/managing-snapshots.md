@@ -23,7 +23,7 @@ This section explains how to create on-demand snapshots and snapshot policies, v
 ### To Create a Snapshot Policy
 1. {{site.logIntoWebUI}}
 
-1. Click **Cluster > Policy**.
+1. Click **Data > Snapshot Policies**.
 
 1. On the **Snapshot Policies** page, in the upper right, click **Create Policy**.
 
@@ -44,7 +44,7 @@ You can use a single _lock key_ (private key) with multiple snapshot policies, o
 
 1. {{site.logIntoWebUI}}
 
-1. Click **Cluster > Policy**.
+1. Click **Data > Snapshot Policies**.
 
 1. On the **Snapshot Policies** page, next to a policy, click {% include shared_inline_image.html alt="Pagination controls" file="shared-images/admin-guides/vertical-ellipsis.png" max-width="40" %} **&gt; Edit Policy**.
 

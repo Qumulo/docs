@@ -89,6 +89,6 @@ synopsis: Modify a tenant
 title: qq multitenancy_modify_tenant
 usage: "qq multitenancy_modify_tenant [-h] --id ID [--name NAME] [--enable-web-ui\
   \ | --disable-web-ui] [--enable-rest-api | --disable-rest-api] [--enable-ssh | --disable-ssh]\
-  \ [--enable-replication | --disable-replication] [--enable-nfs | --disable-nfs]\n\
-  \    [--enable-smb | --disable-smb] [--network-id [NETWORK_ID [NETWORK_ID ...]]]"
+  \ [--enable-replication | --disable-replication]\n    [--enable-nfs | --disable-nfs]\
+  \ [--enable-smb | --disable-smb] [--network-id [NETWORK_ID [NETWORK_ID ...]]]"
 ---

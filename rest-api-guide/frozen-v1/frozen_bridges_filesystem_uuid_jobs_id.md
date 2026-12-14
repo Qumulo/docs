@@ -177,13 +177,14 @@ methods:
         \ to their data: no freeze froze them and their objects are online, or an\
         \ earlier thaw already brought them back online.\",\n          \"type\": \"\
         string\"\n        },\n        \"key_too_long\": {\n          \"description\"\
-        : \"Files whose name in Azure would be over Azure's limits: the bridge's prefix\
-        \ in Azure followed by the file's path is longer than 1,024 characters, or\
-        \ has more than 254 parts separated by `/`. A character outside Unicode's\
-        \ Basic Multilingual Plane, such as most emoji, counts as two. Shorten the\
-        \ path and freeze the file again.\",\n          \"type\": \"string\"\n   \
-        \     },\n        \"key_holds_archive\": {\n          \"description\": \"\
-        Files whose name in the bucket already holds an object in an archive tier\
+        : \"Files whose name in the bucket would be over its provider's limits. The\
+        \ name is the bridge's prefix in the bucket followed by the file's path. On\
+        \ AWS, it can be at most 1,024 bytes in UTF-8. On Azure, it can be at most\
+        \ 1,024 characters, a character outside Unicode's Basic Multilingual Plane,\
+        \ such as most emoji, counting as two, in at most 254 parts separated by `/`.\
+        \ Shorten the path and freeze the file again.\",\n          \"type\": \"string\"\
+        \n        },\n        \"key_holds_archive\": {\n          \"description\"\
+        : \"Files whose name in the bucket already holds an object in an archive tier\
         \ or storage class that the cluster didn't record for the file, usually one\
         \ an earlier file at the same path left behind. The freeze neither overwrites\
         \ nor deletes it. To freeze the file, rename or move it to a new path and\
@@ -212,16 +213,10 @@ methods:
     summary: '[preview] Removes a job that is FINISHED, CANCELED or FAILED, so it
       is no longer listed. Its files stay as they are. Returns HTTP 409 for a job
       in progress, including a thaw that is only waiting for the provider to bring
-      its files back; cancel it first. A job canceled or failed partway through its
-      files also returns HTTP 409 until every request it already sent to the provider
-      has returned, such as an upload part in flight; a freeze also returns it until
-      it has released its files, which for a large file can take hours. Retry then.
-      While Azure refuses the cluster''s requests, as with a revoked credential, or
-      is unavailable, a freeze can''t release its files, so its delete returns HTTP
-      409 until Azure answers again. A file whose release keeps failing after retries
-      stays frozen, and once several in a row keep failing, so do the files the freeze
-      hasn''t released yet. A later freeze or thaw that reaches such a file tries
-      its release again first. Returns HTTP 404 if no Frozen bridge has this UUID
+      its files back; cancel it first. A job canceled or failed partway through can
+      return HTTP 409 for a while longer: a freeze, up to hours while it releases
+      a large file, and for as long as Azure refuses the cluster''s requests or is
+      unavailable. Retry later. Returns HTTP 404 if no Frozen bridge has this UUID
       or the bridge has no job with this ID.'
     parameters:
     - name: filesystem_uuid

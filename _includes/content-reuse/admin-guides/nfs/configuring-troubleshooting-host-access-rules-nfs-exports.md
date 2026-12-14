@@ -78,7 +78,7 @@ This section explains how to add a host access rule to an existing NFS export by
 
 1. {{site.logIntoWebUI}}
 
-1. Click **Sharing > NFS Exports**.
+1. Click **Protocols > NFS > Exports**.
 
 1. For an NFS export, in the **Actions** column, click {% include shared_inline_image.html alt="Edit" file="shared-images/admin-guides/edit.png" max-width="40" %}.
 

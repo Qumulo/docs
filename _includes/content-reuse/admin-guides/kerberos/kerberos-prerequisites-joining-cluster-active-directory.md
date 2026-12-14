@@ -1,4 +1,4 @@
-To join your cluster to Active Directory, log in to the Qumulo Core Web UI and click **Cluster > Active Directory**.
+To join your cluster to Active Directory, log in to the Qumulo Core Web UI and click **Access > Active Directory**.
 
 ## Using Active Directory (AD) for POSIX Attributes (RFC 2307)
 While [using AD for POSIX attributes](https://docs.qumulo.com/administrator-guide/authorization-qumulo-core/using-active-directory-for-posix-attributes.html) is optional, it helps avoid issues with Linux ID mapping. We recommend enabling {% include rfc.html rfc='2307' %} to match your client's functionality.

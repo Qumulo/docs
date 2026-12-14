@@ -306,7 +306,7 @@ When you connect external services to the Qumulo REST API, we recommend creating
 
 1. Create a service account.
 
-   1. Click **Cluster > Local Users & Groups**.
+   1. Click **Access > Local Users & Groups**.
 
    1. In the **Users** section, click **Create**.
 
@@ -314,7 +314,7 @@ When you connect external services to the Qumulo REST API, we recommend creating
 
 1. Create a role with privileges.
 
-   1. Click **Cluster > Role Management**.
+   1. Click **Access > Role Management**.
 
    1. In the **Role Management** section, click **Create Role**.
 

@@ -54,9 +54,8 @@ methods:
     summary: '[preview] Removes a delete that is FINISHED, CANCELED or FAILED, so
       it is no longer listed; removing it changes no files. Returns HTTP 409 for a
       delete in progress; cancel it first. A delete canceled or failed moments ago
-      can answer HTTP 409 until the cluster has ended it; retry shortly. Returns HTTP
-      404 if no Frozen bridge has this UUID or the bridge has no delete with this
-      ID.'
+      can return HTTP 409 for a moment longer; retry shortly. Returns HTTP 404 if
+      no Frozen bridge has this UUID or the bridge has no delete with this ID.'
     parameters:
     - name: filesystem_uuid
       description: The Frozen bridge's filesystem UUID, as `GET /v1/frozen/bridges/`

@@ -128,6 +128,10 @@ entries:
       url: /cloud-native-gcp-administrator-guide/authorization-qumulo-core/managing-role-based-access-control-rbac.html
       output: web, pdf
 
+    - title: Explaining Access to a File or Directory
+      url: /cloud-native-gcp-administrator-guide/authorization-qumulo-core/explaining-access-to-files-directories.html
+      output: web, pdf
+
     - title: Managing Cross-Protocol (XPP) Permissions
       url: /cloud-native-gcp-administrator-guide/authorization-qumulo-core/managing-cross-protocol-permissions-xpp.html
       output: web, pdf
