@@ -1629,24 +1629,6 @@ fetch('/data/website.json')
           
           
           <li>
-            <a title="portal/quorum/events" href="/rest-api-guide/cloud-data-fabric-v1/portal_quorum_events.html">
-              portal/<wbr>quorum/<wbr>events
-              <span class="tag-container">
-              
-                <span class="apiversion v1">v1</span>
-              
-              
-              
-              </span>
-            </a>
-          </li>
-          
-          
-          
-          
-          
-          
-          <li>
             <a title="portal/spokes/eviction-settings" href="/rest-api-guide/cloud-data-fabric-v1/portal_spokes_eviction-settings.html">
               portal/<wbr>spokes/<wbr>eviction-settings
               <span class="tag-container">
@@ -5841,6 +5823,26 @@ fetch('/data/website.json')
           
           
           <li>
+            <a title="object-portal/bridge-availability" href="/rest-api-guide/object-portals-v1/object-portal_bridge-availability.html">
+              object-portal/<wbr>bridge-availability
+              <span class="tag-container">
+              
+                <span class="apiversion v1">v1</span>
+              
+              
+                <span class="apipreview">preview</span>
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
             <a title="object-portal/bridges" href="/rest-api-guide/object-portals-v1/object-portal_bridges.html">
               object-portal/<wbr>bridges
               <span class="tag-container">
@@ -9282,7 +9284,7 @@ $(document).ready(function() {
     
     
 
-    Creates a Frozen bridge at `mount_path` and returns it. File access across the cluster pauses briefly while the cluster restarts its services, so create a bridge while clients are quiet. On AWS the bridge uses the bucket, event queue and archive class the request names; on a Qumulo-managed Azure cluster, storage Qumulo set aside for it. Returns HTTP 409 if another bridge already uses the bucket, and HTTP 503 while the cluster or AWS is briefly unavailable, which a retry clears. Other refusals say what to fix.
+    Creates a Frozen bridge at `mount_path` and returns it. File access across the cluster pauses briefly during or just after this call, so create a bridge while clients are quiet. Until that pause ends, starting a job on the bridge can return HTTP 404; retry shortly. On AWS the bridge uses the bucket, event queue and archive class the request names; on a Qumulo-managed Azure cluster, storage Qumulo set aside for it. Returns HTTP 409 if another bridge already uses the bucket, and HTTP 503 while the cluster or AWS is briefly unavailable, which a retry clears. Other refusals say what to fix.
 
     
       

@@ -1629,24 +1629,6 @@ fetch('/data/website.json')
           
           
           <li>
-            <a title="portal/quorum/events" href="/rest-api-guide/cloud-data-fabric-v1/portal_quorum_events.html">
-              portal/<wbr>quorum/<wbr>events
-              <span class="tag-container">
-              
-                <span class="apiversion v1">v1</span>
-              
-              
-              
-              </span>
-            </a>
-          </li>
-          
-          
-          
-          
-          
-          
-          <li>
             <a title="portal/spokes/eviction-settings" href="/rest-api-guide/cloud-data-fabric-v1/portal_spokes_eviction-settings.html">
               portal/<wbr>spokes/<wbr>eviction-settings
               <span class="tag-container">
@@ -5840,6 +5822,26 @@ fetch('/data/website.json')
           
           
           
+          <li>
+            <a title="object-portal/bridge-availability" href="/rest-api-guide/object-portals-v1/object-portal_bridge-availability.html">
+              object-portal/<wbr>bridge-availability
+              <span class="tag-container">
+              
+                <span class="apiversion v1">v1</span>
+              
+              
+                <span class="apipreview">preview</span>
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
           <li class="active">
             <a title="object-portal/bridges" href="/rest-api-guide/object-portals-v1/object-portal_bridges.html">
               object-portal/<wbr>bridges
@@ -9225,7 +9227,7 @@ $(document).ready(function() {
     </span><span class="nl">"entries"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
       </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"array"</span><span class="p">,</span><span class="w">
       </span><span class="nl">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-        </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Every bridge on the cluster, in filesystem id order."</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Every bridge on the cluster, in filesystem UUID order."</span><span class="p">,</span><span class="w">
         </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
           </span><span class="nl">"filesystem_uuid"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
@@ -9299,7 +9301,7 @@ $(document).ready(function() {
     
     
 
-    Creates a bridge filesystem rooted at the given external bucket prefix. Requires a license whose `object_bridges` level permits the requested mode or, on a Qumulo-managed Azure cluster, a `key_vault_hostname` naming the cluster's own key vault, an arrangement Qumulo operations sets up. Without either the call returns HTTP 404; a license that permits only READ_ONLY bridges refuses a READ_WRITE_EXPORT one with HTTP 403. A FROZEN bridge requires a Qumulo-managed Azure cluster and a `key_vault_hostname` naming the cluster's own key vault, and is refused with HTTP 400 otherwise. A bucket that holds one of the cluster's own object stores, or a Qumulo account's managed container reached through the cluster's vault, is refused with HTTP 409. A FROZEN bridge requires a container that holds no objects under its `key_prefix`, and is refused with HTTP 409 otherwise. A cluster that already holds `fs_bridge_max_count` bridges refuses the create with HTTP 409, and while the `fs_api_file_id_omit_fs_id` tunable is set every create is refused with HTTP 412. A READ_WRITE_EXPORT bridge over an AWS S3 bucket requires `notification_queue_url`, and the create is refused with HTTP 400 without it. `allow_archived_metadata_changes` on a bridge that is not FROZEN is refused with HTTP 400. On Azure, the create is refused with HTTP 400 when the storage account has no change feed, when the bridge's credentials can't read it, or when the cluster can't confirm it can read it. The bridge sends no credentials of its own, or SAS tokens when `key_vault_hostname` names a vault.
+    Creates a bridge filesystem rooted at the given external bucket prefix, in an AWS S3 bucket or an Azure Blob container; any other `bucket_uri` is refused with HTTP 400, and so is an Azure Blob container without a `key_vault_hostname`. Requires a license whose `object_bridges` level permits the requested mode or, on a Qumulo-managed Azure cluster, a `key_vault_hostname` naming the cluster's own key vault, an arrangement Qumulo operations sets up. Without either the call returns HTTP 404; a license that permits only READ_ONLY bridges refuses a READ_WRITE_EXPORT one with HTTP 403. A FROZEN bridge requires a Qumulo-managed Azure cluster and a `key_vault_hostname` naming the cluster's own key vault, and is refused with HTTP 400 otherwise. A bucket that holds one of the cluster's own object stores, or a Qumulo account's managed container reached through the cluster's vault, is refused with HTTP 409. A FROZEN bridge requires a container that holds no objects under its `key_prefix`, and is refused with HTTP 409 otherwise. A cluster that already holds `fs_bridge_max_count` bridges refuses the create with HTTP 409, and while the `fs_api_file_id_omit_fs_id` tunable is set every create is refused with HTTP 412. A READ_WRITE_EXPORT bridge over an AWS S3 bucket requires `notification_queue_url`, and the create is refused with HTTP 400 without it. `allow_archived_metadata_changes` on a bridge that is not FROZEN is refused with HTTP 400. On Azure, the create is refused with HTTP 400 when the storage account has no change feed, when the bridge's credentials can't read it, or when the cluster can't confirm it can read it. The bridge sends no credentials of its own, or SAS tokens when `key_vault_hostname` names a vault.
 
     
       

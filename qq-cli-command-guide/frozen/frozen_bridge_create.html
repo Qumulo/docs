@@ -445,6 +445,22 @@ fetch('/data/website.json')
           
           
           <li>
+            <a title="Change Log" href="/qq-cli-command-guide/change-log.html">
+              Change Log
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
             <a title="Contacting the Qumulo Care Team" href="/contacting-qumulo-care-team.html">
               Contacting the Qumulo Care Team
               <span class="tag-container">
@@ -5518,22 +5534,6 @@ fetch('/data/website.json')
           
           
           <li>
-            <a title="portal_list_quorum_events" href="/qq-cli-command-guide/portal/portal_list_quorum_events.html">
-              portal_list_quorum_events
-              <span class="tag-container">
-              
-              
-              
-              </span>
-            </a>
-          </li>
-          
-          
-          
-          
-          
-          
-          <li>
             <a title="portal_list_spokes" href="/qq-cli-command-guide/portal/portal_list_spokes.html">
               portal_list_spokes
               <span class="tag-container">
@@ -8140,7 +8140,7 @@ $(document).ready(function() {
 
 
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>qq frozen_bridge_create <span class="o">[</span><span class="nt">-h</span><span class="o">]</span> <span class="nt">--path</span> PATH <span class="o">[</span><span class="nt">--allow-archived-metadata-changes</span><span class="o">]</span>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>qq frozen_bridge_create <span class="o">[</span><span class="nt">-h</span><span class="o">]</span> <span class="nt">--path</span> PATH <span class="o">[</span><span class="nt">--allow-archived-metadata-changes</span><span class="o">]</span> <span class="o">[</span><span class="nt">--bucket-uri</span> BUCKET_URI] <span class="o">[</span><span class="nt">--notification-queue-url</span> NOTIFICATION_QUEUE_URL] <span class="o">[</span><span class="nt">--archive-class</span> <span class="o">{</span>GLACIER,DEEP_ARCHIVE<span class="o">}]</span>
 </code></pre></div></div>
 
 
@@ -8240,6 +8240,9 @@ $(document).ready(function() {
         
     
   
+    
+      
+        
     
       
         
@@ -9129,9 +9132,6 @@ $(document).ready(function() {
         
     
   
-    
-      
-        
     
       
         

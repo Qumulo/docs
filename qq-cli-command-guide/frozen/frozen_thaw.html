@@ -445,6 +445,22 @@ fetch('/data/website.json')
           
           
           <li>
+            <a title="Change Log" href="/qq-cli-command-guide/change-log.html">
+              Change Log
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
             <a title="Contacting the Qumulo Care Team" href="/contacting-qumulo-care-team.html">
               Contacting the Qumulo Care Team
               <span class="tag-container">
@@ -5518,22 +5534,6 @@ fetch('/data/website.json')
           
           
           <li>
-            <a title="portal_list_quorum_events" href="/qq-cli-command-guide/portal/portal_list_quorum_events.html">
-              portal_list_quorum_events
-              <span class="tag-container">
-              
-              
-              
-              </span>
-            </a>
-          </li>
-          
-          
-          
-          
-          
-          
-          <li>
             <a title="portal_list_spokes" href="/qq-cli-command-guide/portal/portal_list_spokes.html">
               portal_list_spokes
               <span class="tag-container">
@@ -8133,14 +8133,14 @@ $(document).ready(function() {
 
 
 <h2>Description</h2>
-<div id="description"><p>Start a thaw job, which brings the data of frozen files on a Frozen bridge back online at the tier you choose, HOT by default, after which the files can be read and written again. Azure takes up to 15 hours at STANDARD priority.</p>
+<div id="description"><p>Start a thaw job, which brings back the data of frozen files on a Frozen bridge. On Azure the data comes back online at the tier you choose, HOT by default, after which the files can be read and written again, and takes up to 15 hours at STANDARD priority. On AWS a temporary copy of each file is restored for –restore-days, during which the file can be read but not written.</p>
 </div>
 
 <h2>Usage</h2>
 
 
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>qq frozen_thaw <span class="o">[</span><span class="nt">-h</span><span class="o">]</span> <span class="o">(</span><span class="nt">--subtree</span> SUBTREE | <span class="nt">--files</span> FILES <span class="o">[</span>FILES ...] | <span class="nt">--files-from</span> FILE<span class="o">)</span> <span class="o">[</span><span class="nt">--exclude</span> PATH <span class="o">[</span>PATH ...]] <span class="o">[</span><span class="nt">--tier</span> <span class="o">{</span>HOT,COOL,COLD<span class="o">}]</span> <span class="o">[</span><span class="nt">--priority</span> <span class="o">{</span>STANDARD,HIGH<span class="o">}]</span>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>qq frozen_thaw <span class="o">[</span><span class="nt">-h</span><span class="o">]</span> <span class="o">(</span><span class="nt">--subtree</span> SUBTREE | <span class="nt">--files</span> FILES <span class="o">[</span>FILES ...] | <span class="nt">--files-from</span> FILE<span class="o">)</span> <span class="o">[</span><span class="nt">--exclude</span> PATH <span class="o">[</span>PATH ...]] <span class="o">[</span><span class="nt">--tier</span> <span class="o">{</span>HOT,COOL,COLD<span class="o">}]</span> <span class="o">[</span><span class="nt">--priority</span> <span class="o">{</span>STANDARD,HIGH,LOW<span class="o">}]</span> <span class="o">[</span><span class="nt">--restore-days</span> RESTORE_DAYS]
 </code></pre></div></div>
 
 
@@ -8219,7 +8219,7 @@ $(document).ready(function() {
       
     </td>
     <td>
-      The tier to bring the data back to. HOT, the default, costs the most to store and the least to read. COOL and COLD cost less to store, and Azure charges an early-deletion fee for data that leaves them within 30 or 90 days.
+      Azure only: the tier to bring the data back to. HOT, the default, costs the most to store and the least to read. COOL and COLD cost less to store, and Azure charges an early-deletion fee for data that leaves them within 30 or 90 days.
     </td>
   </tr>
 
@@ -8233,7 +8233,21 @@ $(document).ready(function() {
       
     </td>
     <td>
-      How fast Azure brings the data back. STANDARD, the default, takes up to 15 hours. HIGH can bring a file under 10 GB back in under an hour, at a much higher price, but Azure limits it to about 10 GiB per hour for the storage account, so a HIGH thaw of more than about 150 GiB, counting other HIGH thaws still running, is no faster than STANDARD.
+      How fast, and at what price, the data comes back. STANDARD is the default. On Azure, STANDARD takes up to 15 hours. HIGH can bring a file under 10 GB back in under an hour, at a much higher price, but Azure limits it to about 10 GiB per hour for the storage account, so a HIGH thaw of more than about 150 GiB, counting other HIGH thaws still running, is no faster than STANDARD. On AWS, STANDARD restores each file within 3 to 5 hours from GLACIER and 12 hours from DEEP_ARCHIVE, HIGH within 1 to 5 minutes from GLACIER at a much higher price, and LOW, the cheapest and AWS only, within 5 to 12 hours from GLACIER and 48 hours from DEEP_ARCHIVE. HIGH is refused on a DEEP_ARCHIVE bridge.
+    </td>
+  </tr>
+
+  <tr>
+    <td>
+      <code>--restore-days</code>
+    </td>
+    <td>
+      
+        No
+      
+    </td>
+    <td>
+      AWS only, and required there: how many days each file's restored copy stays readable, from 1 to the bridge's restore_days_max. AWS charges for the copy's storage for each of those days.
     </td>
   </tr>
 
@@ -8254,6 +8268,9 @@ $(document).ready(function() {
         
     
   
+    
+      
+        
     
       
         
@@ -9143,9 +9160,6 @@ $(document).ready(function() {
         
     
   
-    
-      
-        
     
       
         

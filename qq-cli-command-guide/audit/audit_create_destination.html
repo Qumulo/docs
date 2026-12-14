@@ -445,6 +445,22 @@ fetch('/data/website.json')
           
           
           <li>
+            <a title="Change Log" href="/qq-cli-command-guide/change-log.html">
+              Change Log
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
             <a title="Contacting the Qumulo Care Team" href="/contacting-qumulo-care-team.html">
               Contacting the Qumulo Care Team
               <span class="tag-container">
@@ -5518,22 +5534,6 @@ fetch('/data/website.json')
           
           
           <li>
-            <a title="portal_list_quorum_events" href="/qq-cli-command-guide/portal/portal_list_quorum_events.html">
-              portal_list_quorum_events
-              <span class="tag-container">
-              
-              
-              
-              </span>
-            </a>
-          </li>
-          
-          
-          
-          
-          
-          
-          <li>
             <a title="portal_list_spokes" href="/qq-cli-command-guide/portal/portal_list_spokes.html">
               portal_list_spokes
               <span class="tag-container">
@@ -8140,8 +8140,8 @@ $(document).ready(function() {
 
 
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>qq audit_create_destination <span class="o">[</span><span class="nt">-h</span><span class="o">]</span> <span class="nt">--name</span> NAME <span class="o">[</span><span class="nt">--type</span> <span class="o">{</span>SYSLOG,CLOUDWATCH,LOCAL<span class="o">}]</span> <span class="o">[</span><span class="nt">--csv</span> | <span class="nt">--json</span><span class="o">]</span> <span class="o">[</span><span class="nt">--server-address</span> SERVER_ADDRESS] <span class="o">[</span><span class="nt">--server-port</span> SERVER_PORT]
-    <span class="o">[</span><span class="nt">--log-group-name</span> LOG_GROUP_NAME] <span class="o">[</span><span class="nt">--region</span> REGION] <span class="o">(</span><span class="nt">--enable</span> | <span class="nt">--disable</span><span class="o">)</span>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>qq audit_create_destination <span class="o">[</span><span class="nt">-h</span><span class="o">]</span> <span class="nt">--name</span> NAME <span class="o">[</span><span class="nt">--type</span> <span class="o">{</span>SYSLOG,CLOUDWATCH,LOCAL<span class="o">}]</span> <span class="o">[</span><span class="nt">--csv</span> | <span class="nt">--json</span><span class="o">]</span> <span class="o">[</span><span class="nt">--server-address</span> SERVER_ADDRESS] <span class="o">[</span><span class="nt">--server-port</span> SERVER_PORT] <span class="o">[</span><span class="nt">--log-group-name</span> LOG_GROUP_NAME] <span class="o">[</span><span class="nt">--region</span> REGION]
+    <span class="o">(</span><span class="nt">--enable</span> | <span class="nt">--disable</span><span class="o">)</span> <span class="o">[</span><span class="nt">--exclude</span> CATEGORY]
 </code></pre></div></div>
 
 
@@ -8294,6 +8294,20 @@ $(document).ready(function() {
     </td>
   </tr>
 
+  <tr>
+    <td>
+      <code>--exclude</code>
+    </td>
+    <td>
+      
+        No
+      
+    </td>
+    <td>
+      Don't send this destination the audit entries in CATEGORY. Repeat for several categories. One of FILE_DATA_READ, FILE_DATA_WRITE, FILE_METADATA_READ, FILE_METADATA_WRITE, ADMINISTRATIVE.
+    </td>
+  </tr>
+
 </table>
 
 
@@ -8311,6 +8325,9 @@ $(document).ready(function() {
         
     
   
+    
+      
+        
     
       
         
@@ -9155,9 +9172,6 @@ $(document).ready(function() {
         
     
   
-    
-      
-        
     
       
         

@@ -124,13 +124,13 @@ fetch('/data/website.json')
 </noscript>
 
 <!-- Define page metadata -->
-<meta name="description" content="[preview] Deletes files and directories on a Frozen bridge, whether their data is online or in the Azure Archive tier. File and directory permissions aren't checked. A delete removes a directory once everything under it is gone, so a file created there while the delete runs is deleted too. A delete can't start while a freeze or thaw is working on files under its paths, and no freeze or thaw can start over its paths until it ends. A failed delete says what to do in `failure_message`; what it already deleted stays deleted, and starting a delete of the paths that remain carries on. Azure charges for data in the Archive tier for at least 180 days after it was archived, even when it's deleted sooner.">
+<meta name="description" content="[preview] Deletes files and directories on a Frozen bridge, whether their data is online or in the Azure Archive tier. File and directory permissions aren't checked. A file created in a directory that a delete is still emptying is deleted too. A delete can't start while a freeze or thaw is working on files under its paths, and no freeze or thaw can start over its paths until it ends. A failed delete says what to do in `failure_message`; what it already deleted stays deleted, and starting a delete of the paths that remain carries on. Azure charges for data in the Archive tier for at least 180 days after it was archived, even when it's deleted sooner.">
 
 <!-- Open Graph Meta Tags -->
 <meta property="og:title" content="Frozen Deletes V1 (frozen) | Qumulo Documentation Portal">
 <meta property="og:url" content="https://docs.qumulo.com/rest-api-guide/frozen-deletes-v1/">
 <meta property="og:site_name" content="Qumulo Documentation Portal">
-<meta property="og:description" content="[preview] Deletes files and directories on a Frozen bridge, whether their data is online or in the Azure Archive tier. File and directory permissions aren't checked. A delete removes a directory once everything under it is gone, so a file created there while the delete runs is deleted too. A delete can't start while a freeze or thaw is working on files under its paths, and no freeze or thaw can start over its paths until it ends. A failed delete says what to do in `failure_message`; what it already deleted stays deleted, and starting a delete of the paths that remain carries on. Azure charges for data in the Archive tier for at least 180 days after it was archived, even when it's deleted sooner.">
+<meta property="og:description" content="[preview] Deletes files and directories on a Frozen bridge, whether their data is online or in the Azure Archive tier. File and directory permissions aren't checked. A file created in a directory that a delete is still emptying is deleted too. A delete can't start while a freeze or thaw is working on files under its paths, and no freeze or thaw can start over its paths until it ends. A failed delete says what to do in `failure_message`; what it already deleted stays deleted, and starting a delete of the paths that remain carries on. Azure charges for data in the Archive tier for at least 180 days after it was archived, even when it's deleted sooner.">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://docs.qumulo.com/images/docs.qumulo.com-qumulo-documentation-portal-630px.png">
@@ -141,7 +141,7 @@ fetch('/data/website.json')
 <meta name="twitter:title" content="Frozen Deletes V1 (frozen) | Qumulo Documentation Portal">
 <meta property="twitter:url" content="https://docs.qumulo.com/rest-api-guide/frozen-deletes-v1/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:description" content="[preview] Deletes files and directories on a Frozen bridge, whether their data is online or in the Azure Archive tier. File and directory permissions aren't checked. A delete removes a directory once everything under it is gone, so a file created there while the delete runs is deleted too. A delete can't start while a freeze or thaw is working on files under its paths, and no freeze or thaw can start over its paths until it ends. A failed delete says what to do in `failure_message`; what it already deleted stays deleted, and starting a delete of the paths that remain carries on. Azure charges for data in the Archive tier for at least 180 days after it was archived, even when it's deleted sooner.">
+<meta name="twitter:description" content="[preview] Deletes files and directories on a Frozen bridge, whether their data is online or in the Azure Archive tier. File and directory permissions aren't checked. A file created in a directory that a delete is still emptying is deleted too. A delete can't start while a freeze or thaw is working on files under its paths, and no freeze or thaw can start over its paths until it ends. A failed delete says what to do in `failure_message`; what it already deleted stays deleted, and starting a delete of the paths that remain carries on. Azure charges for data in the Archive tier for at least 180 days after it was archived, even when it's deleted sooner.">
 <meta name="twitter:image" content="https://docs.qumulo.com/images/docs.qumulo.com-qumulo-documentation-portal-418px.png">
 <meta property="twitter:domain" content="docs.qumulo.com">
 
@@ -1617,24 +1617,6 @@ fetch('/data/website.json')
               
               
                 <span class="apipreview">preview</span>
-              
-              
-              </span>
-            </a>
-          </li>
-          
-          
-          
-          
-          
-          
-          <li>
-            <a title="portal/quorum/events" href="/rest-api-guide/cloud-data-fabric-v1/portal_quorum_events.html">
-              portal/<wbr>quorum/<wbr>events
-              <span class="tag-container">
-              
-                <span class="apiversion v1">v1</span>
-              
               
               
               </span>
@@ -5837,6 +5819,26 @@ fetch('/data/website.json')
   </a>
 
       <ul>
+          
+          
+          
+          <li>
+            <a title="object-portal/bridge-availability" href="/rest-api-guide/object-portals-v1/object-portal_bridge-availability.html">
+              object-portal/<wbr>bridge-availability
+              <span class="tag-container">
+              
+                <span class="apiversion v1">v1</span>
+              
+              
+                <span class="apipreview">preview</span>
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
           
           
           

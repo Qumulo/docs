@@ -1629,24 +1629,6 @@ fetch('/data/website.json')
           
           
           <li>
-            <a title="portal/quorum/events" href="/rest-api-guide/cloud-data-fabric-v1/portal_quorum_events.html">
-              portal/<wbr>quorum/<wbr>events
-              <span class="tag-container">
-              
-                <span class="apiversion v1">v1</span>
-              
-              
-              
-              </span>
-            </a>
-          </li>
-          
-          
-          
-          
-          
-          
-          <li>
             <a title="portal/spokes/eviction-settings" href="/rest-api-guide/cloud-data-fabric-v1/portal_spokes_eviction-settings.html">
               portal/<wbr>spokes/<wbr>eviction-settings
               <span class="tag-container">
@@ -5841,6 +5823,26 @@ fetch('/data/website.json')
           
           
           <li>
+            <a title="object-portal/bridge-availability" href="/rest-api-guide/object-portals-v1/object-portal_bridge-availability.html">
+              object-portal/<wbr>bridge-availability
+              <span class="tag-container">
+              
+                <span class="apiversion v1">v1</span>
+              
+              
+                <span class="apipreview">preview</span>
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
             <a title="object-portal/bridges" href="/rest-api-guide/object-portals-v1/object-portal_bridges.html">
               object-portal/<wbr>bridges
               <span class="tag-container">
@@ -9701,7 +9703,7 @@ $(document).ready(function() {
     
     
 
-    Create a new file, link, or directory. In addition, this method can be use to rename an existing file. The return value is an attribute structure for the new file; refer to the 'Set Attributes' method for field descriptions.
+    Create a new file, link, or directory. In addition, this method can be use to rename an existing file. The return value is an attribute structure for the new file; refer to the 'Set Attributes' method for field descriptions. Every attribute but the path and name is empty when the caller can't read the file's attributes.
 
     
 

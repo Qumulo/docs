@@ -1629,24 +1629,6 @@ fetch('/data/website.json')
           
           
           <li>
-            <a title="portal/quorum/events" href="/rest-api-guide/cloud-data-fabric-v1/portal_quorum_events.html">
-              portal/<wbr>quorum/<wbr>events
-              <span class="tag-container">
-              
-                <span class="apiversion v1">v1</span>
-              
-              
-              
-              </span>
-            </a>
-          </li>
-          
-          
-          
-          
-          
-          
-          <li>
             <a title="portal/spokes/eviction-settings" href="/rest-api-guide/cloud-data-fabric-v1/portal_spokes_eviction-settings.html">
               portal/<wbr>spokes/<wbr>eviction-settings
               <span class="tag-container">
@@ -5841,6 +5823,26 @@ fetch('/data/website.json')
           
           
           <li>
+            <a title="object-portal/bridge-availability" href="/rest-api-guide/object-portals-v1/object-portal_bridge-availability.html">
+              object-portal/<wbr>bridge-availability
+              <span class="tag-container">
+              
+                <span class="apiversion v1">v1</span>
+              
+              
+                <span class="apipreview">preview</span>
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
             <a title="object-portal/bridges" href="/rest-api-guide/object-portals-v1/object-portal_bridges.html">
               object-portal/<wbr>bridges
               <span class="tag-container">
@@ -9279,6 +9281,20 @@ $(document).ready(function() {
         </span><span class="nl">"region"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
           </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"region"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="nl">"excluded_categories"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"array"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"enum"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+              </span><span class="s2">"FILE_DATA_READ"</span><span class="p">,</span><span class="w">
+              </span><span class="s2">"FILE_DATA_WRITE"</span><span class="p">,</span><span class="w">
+              </span><span class="s2">"FILE_METADATA_READ"</span><span class="p">,</span><span class="w">
+              </span><span class="s2">"FILE_METADATA_WRITE"</span><span class="p">,</span><span class="w">
+              </span><span class="s2">"ADMINISTRATIVE"</span><span class="w">
+            </span><span class="p">],</span><span class="w">
+            </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The audit categories to exclude from this destination. You can't exclude every audit category.:</span><span class="se">\n</span><span class="s2"> * `ADMINISTRATIVE` - AUDIT_CATEGORY_ADMINISTRATIVE,</span><span class="se">\n</span><span class="s2"> * `FILE_DATA_READ` - AUDIT_CATEGORY_FILE_DATA_READ,</span><span class="se">\n</span><span class="s2"> * `FILE_DATA_WRITE` - AUDIT_CATEGORY_FILE_DATA_WRITE,</span><span class="se">\n</span><span class="s2"> * `FILE_METADATA_READ` - AUDIT_CATEGORY_FILE_METADATA_READ,</span><span class="se">\n</span><span class="s2"> * `FILE_METADATA_WRITE` - AUDIT_CATEGORY_FILE_METADATA_WRITE"</span><span class="w">
+          </span><span class="p">}</span><span class="w">
         </span><span class="p">}</span><span class="w">
       </span><span class="p">}</span><span class="w">
     </span><span class="p">}</span><span class="w">
@@ -9381,6 +9397,20 @@ $(document).ready(function() {
     </span><span class="nl">"region"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
       </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"region"</span><span class="p">,</span><span class="w">
       </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"excluded_categories"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"array"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"enum"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="s2">"FILE_DATA_READ"</span><span class="p">,</span><span class="w">
+          </span><span class="s2">"FILE_DATA_WRITE"</span><span class="p">,</span><span class="w">
+          </span><span class="s2">"FILE_METADATA_READ"</span><span class="p">,</span><span class="w">
+          </span><span class="s2">"FILE_METADATA_WRITE"</span><span class="p">,</span><span class="w">
+          </span><span class="s2">"ADMINISTRATIVE"</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The audit categories to exclude from this destination. You can't exclude every audit category.:</span><span class="se">\n</span><span class="s2"> * `ADMINISTRATIVE` - AUDIT_CATEGORY_ADMINISTRATIVE,</span><span class="se">\n</span><span class="s2"> * `FILE_DATA_READ` - AUDIT_CATEGORY_FILE_DATA_READ,</span><span class="se">\n</span><span class="s2"> * `FILE_DATA_WRITE` - AUDIT_CATEGORY_FILE_DATA_WRITE,</span><span class="se">\n</span><span class="s2"> * `FILE_METADATA_READ` - AUDIT_CATEGORY_FILE_METADATA_READ,</span><span class="se">\n</span><span class="s2"> * `FILE_METADATA_WRITE` - AUDIT_CATEGORY_FILE_METADATA_WRITE"</span><span class="w">
+      </span><span class="p">}</span><span class="w">
     </span><span class="p">}</span><span class="w">
   </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span></code></pre></figure>
@@ -9457,6 +9487,20 @@ $(document).ready(function() {
         </span><span class="nl">"region"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
           </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"region"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="nl">"excluded_categories"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"array"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"enum"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+              </span><span class="s2">"FILE_DATA_READ"</span><span class="p">,</span><span class="w">
+              </span><span class="s2">"FILE_DATA_WRITE"</span><span class="p">,</span><span class="w">
+              </span><span class="s2">"FILE_METADATA_READ"</span><span class="p">,</span><span class="w">
+              </span><span class="s2">"FILE_METADATA_WRITE"</span><span class="p">,</span><span class="w">
+              </span><span class="s2">"ADMINISTRATIVE"</span><span class="w">
+            </span><span class="p">],</span><span class="w">
+            </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The audit categories to exclude from this destination. You can't exclude every audit category.:</span><span class="se">\n</span><span class="s2"> * `ADMINISTRATIVE` - AUDIT_CATEGORY_ADMINISTRATIVE,</span><span class="se">\n</span><span class="s2"> * `FILE_DATA_READ` - AUDIT_CATEGORY_FILE_DATA_READ,</span><span class="se">\n</span><span class="s2"> * `FILE_DATA_WRITE` - AUDIT_CATEGORY_FILE_DATA_WRITE,</span><span class="se">\n</span><span class="s2"> * `FILE_METADATA_READ` - AUDIT_CATEGORY_FILE_METADATA_READ,</span><span class="se">\n</span><span class="s2"> * `FILE_METADATA_WRITE` - AUDIT_CATEGORY_FILE_METADATA_WRITE"</span><span class="w">
+          </span><span class="p">}</span><span class="w">
         </span><span class="p">}</span><span class="w">
       </span><span class="p">}</span><span class="w">
     </span><span class="p">}</span><span class="w">
@@ -9620,6 +9664,20 @@ $(document).ready(function() {
     </span><span class="nl">"region"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
       </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"region"</span><span class="p">,</span><span class="w">
       </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"excluded_categories"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"array"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"enum"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="s2">"FILE_DATA_READ"</span><span class="p">,</span><span class="w">
+          </span><span class="s2">"FILE_DATA_WRITE"</span><span class="p">,</span><span class="w">
+          </span><span class="s2">"FILE_METADATA_READ"</span><span class="p">,</span><span class="w">
+          </span><span class="s2">"FILE_METADATA_WRITE"</span><span class="p">,</span><span class="w">
+          </span><span class="s2">"ADMINISTRATIVE"</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The audit categories to exclude from this destination. You can't exclude every audit category.:</span><span class="se">\n</span><span class="s2"> * `ADMINISTRATIVE` - AUDIT_CATEGORY_ADMINISTRATIVE,</span><span class="se">\n</span><span class="s2"> * `FILE_DATA_READ` - AUDIT_CATEGORY_FILE_DATA_READ,</span><span class="se">\n</span><span class="s2"> * `FILE_DATA_WRITE` - AUDIT_CATEGORY_FILE_DATA_WRITE,</span><span class="se">\n</span><span class="s2"> * `FILE_METADATA_READ` - AUDIT_CATEGORY_FILE_METADATA_READ,</span><span class="se">\n</span><span class="s2"> * `FILE_METADATA_WRITE` - AUDIT_CATEGORY_FILE_METADATA_WRITE"</span><span class="w">
+      </span><span class="p">}</span><span class="w">
     </span><span class="p">}</span><span class="w">
   </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span></code></pre></figure>
@@ -9696,6 +9754,20 @@ $(document).ready(function() {
         </span><span class="nl">"region"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
           </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"region"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="nl">"excluded_categories"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"array"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"enum"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+              </span><span class="s2">"FILE_DATA_READ"</span><span class="p">,</span><span class="w">
+              </span><span class="s2">"FILE_DATA_WRITE"</span><span class="p">,</span><span class="w">
+              </span><span class="s2">"FILE_METADATA_READ"</span><span class="p">,</span><span class="w">
+              </span><span class="s2">"FILE_METADATA_WRITE"</span><span class="p">,</span><span class="w">
+              </span><span class="s2">"ADMINISTRATIVE"</span><span class="w">
+            </span><span class="p">],</span><span class="w">
+            </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The audit categories to exclude from this destination. You can't exclude every audit category.:</span><span class="se">\n</span><span class="s2"> * `ADMINISTRATIVE` - AUDIT_CATEGORY_ADMINISTRATIVE,</span><span class="se">\n</span><span class="s2"> * `FILE_DATA_READ` - AUDIT_CATEGORY_FILE_DATA_READ,</span><span class="se">\n</span><span class="s2"> * `FILE_DATA_WRITE` - AUDIT_CATEGORY_FILE_DATA_WRITE,</span><span class="se">\n</span><span class="s2"> * `FILE_METADATA_READ` - AUDIT_CATEGORY_FILE_METADATA_READ,</span><span class="se">\n</span><span class="s2"> * `FILE_METADATA_WRITE` - AUDIT_CATEGORY_FILE_METADATA_WRITE"</span><span class="w">
+          </span><span class="p">}</span><span class="w">
         </span><span class="p">}</span><span class="w">
       </span><span class="p">}</span><span class="w">
     </span><span class="p">}</span><span class="w">

@@ -445,6 +445,22 @@ fetch('/data/website.json')
           
           
           <li>
+            <a title="Change Log" href="/qq-cli-command-guide/change-log.html">
+              Change Log
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
             <a title="Contacting the Qumulo Care Team" href="/contacting-qumulo-care-team.html">
               Contacting the Qumulo Care Team
               <span class="tag-container">
@@ -5518,22 +5534,6 @@ fetch('/data/website.json')
           
           
           <li>
-            <a title="portal_list_quorum_events" href="/qq-cli-command-guide/portal/portal_list_quorum_events.html">
-              portal_list_quorum_events
-              <span class="tag-container">
-              
-              
-              
-              </span>
-            </a>
-          </li>
-          
-          
-          
-          
-          
-          
-          <li>
             <a title="portal_list_spokes" href="/qq-cli-command-guide/portal/portal_list_spokes.html">
               portal_list_spokes
               <span class="tag-container">
@@ -8195,11 +8195,10 @@ ID Trustee                        Type    Rights
 
 
 
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>qq smb_modify_share <span class="o">[</span><span class="nt">-h</span><span class="o">]</span> <span class="o">(</span><span class="nt">--id</span> ID | <span class="nt">--name</span> NAME<span class="o">)</span> <span class="o">[</span><span class="nt">--tenant-id</span> TENANT_ID] <span class="o">[</span><span class="nt">--new-name</span> NEW_NAME] <span class="o">[</span><span class="nt">--new-tenant-id</span> NEW_TENANT_ID] <span class="o">[</span><span class="nt">--fs-path</span> FS_PATH]
-    <span class="o">[</span><span class="nt">--description</span> DESCRIPTION] <span class="o">[</span><span class="nt">--access-based-enumeration-enabled</span> <span class="o">{</span><span class="nb">true</span>,false<span class="o">}]</span> <span class="o">[</span><span class="nt">--create-fs-path</span><span class="o">]</span> <span class="o">[</span><span class="nt">--expand-fs-path-variables</span><span class="o">]</span>
-    <span class="o">[</span><span class="nt">--default-file-create-mode</span> DEFAULT_FILE_CREATE_MODE] <span class="o">[</span><span class="nt">--default-directory-create-mode</span> DEFAULT_DIRECTORY_CREATE_MODE]
-    <span class="o">[</span><span class="nt">--require-encryption</span> <span class="o">{</span><span class="nb">true</span>,false<span class="o">}]</span> <span class="o">[</span><span class="nt">--offline-files-caching-mode</span> <span class="o">{</span>no_caching,manual_caching,automatic_caching<span class="o">}]</span> <span class="o">[</span><span class="nt">--json</span><span class="o">]</span>
-    <span class="o">[</span><span class="nt">--full-control-hosts</span> IP/RANGE <span class="o">[</span>IP/RANGE ...]] <span class="o">[</span><span class="nt">--read-only-hosts</span> IP/RANGE <span class="o">[</span>IP/RANGE ...]] <span class="o">[</span><span class="nt">--deny-hosts</span> IP/RANGE <span class="o">[</span>IP/RANGE ...]] <span class="o">[</span><span class="nt">--deny-all-hosts</span><span class="o">]</span>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>qq smb_modify_share <span class="o">[</span><span class="nt">-h</span><span class="o">]</span> <span class="o">(</span><span class="nt">--id</span> ID | <span class="nt">--name</span> NAME<span class="o">)</span> <span class="o">[</span><span class="nt">--tenant-id</span> TENANT_ID] <span class="o">[</span><span class="nt">--new-name</span> NEW_NAME] <span class="o">[</span><span class="nt">--new-tenant-id</span> NEW_TENANT_ID] <span class="o">[</span><span class="nt">--fs-path</span> FS_PATH] <span class="o">[</span><span class="nt">--description</span> DESCRIPTION] <span class="o">[</span><span class="nt">--access-based-enumeration-enabled</span> <span class="o">{</span><span class="nb">true</span>,false<span class="o">}]</span>
+    <span class="o">[</span><span class="nt">--create-fs-path</span><span class="o">]</span> <span class="o">[</span><span class="nt">--expand-fs-path-variables</span><span class="o">]</span> <span class="o">[</span><span class="nt">--default-file-create-mode</span> DEFAULT_FILE_CREATE_MODE] <span class="o">[</span><span class="nt">--default-directory-create-mode</span> DEFAULT_DIRECTORY_CREATE_MODE] <span class="o">[</span><span class="nt">--require-encryption</span> <span class="o">{</span><span class="nb">true</span>,false<span class="o">}]</span>
+    <span class="o">[</span><span class="nt">--offline-files-caching-mode</span> <span class="o">{</span>no_caching,manual_caching,automatic_caching<span class="o">}]</span> <span class="o">[</span><span class="nt">--json</span><span class="o">]</span> <span class="o">[</span><span class="nt">--full-control-hosts</span> IP/RANGE <span class="o">[</span>IP/RANGE ...]] <span class="o">[</span><span class="nt">--read-only-hosts</span> IP/RANGE <span class="o">[</span>IP/RANGE ...]]
+    <span class="o">[</span><span class="nt">--deny-hosts</span> IP/RANGE <span class="o">[</span>IP/RANGE ...]] <span class="o">[</span><span class="nt">--deny-all-hosts</span><span class="o">]</span>
 </code></pre></div></div>
 
 
@@ -8529,143 +8528,12 @@ ID Trustee                        Type    Rights
       
         
     
-  
-    
-  
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
       
         
     
   
     
-      
-        
-    
   
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-  
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-  
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
     
       
         
@@ -8726,22 +8594,6 @@ ID Trustee                        Type    Rights
       
         
     
-      
-        
-    
-  
-    
-      
-        
-    
-      
-        
-    
-  
-    
-      
-        
-    
   
     
       
@@ -8756,153 +8608,7 @@ ID Trustee                        Type    Rights
       
         
     
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
   
-    
-      
-        
-    
-      
-        
-    
-  
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-  
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-  
-    
-      
-        
-    
-  
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
-    
-      
-        
     
       
         
@@ -9017,6 +8723,302 @@ ID Trustee                        Type    Rights
       
         
     
+  
+    
+      
+        
+    
+      
+        
+    
+  
+    
+      
+        
+    
+      
+        
+    
+  
+    
+      
+        
+    
+  
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+  
+    
+      
+        
+    
+      
+        
+    
+  
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+  
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+  
+    
+      
+        
+    
+  
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+  
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
+      
+        
+    
       
         
     
@@ -9327,9 +9329,6 @@ ID Trustee                        Type    Rights
         
     
   
-    
-      
-        
     
       
         

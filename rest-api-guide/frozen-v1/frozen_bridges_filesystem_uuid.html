@@ -1629,24 +1629,6 @@ fetch('/data/website.json')
           
           
           <li>
-            <a title="portal/quorum/events" href="/rest-api-guide/cloud-data-fabric-v1/portal_quorum_events.html">
-              portal/<wbr>quorum/<wbr>events
-              <span class="tag-container">
-              
-                <span class="apiversion v1">v1</span>
-              
-              
-              
-              </span>
-            </a>
-          </li>
-          
-          
-          
-          
-          
-          
-          <li>
             <a title="portal/spokes/eviction-settings" href="/rest-api-guide/cloud-data-fabric-v1/portal_spokes_eviction-settings.html">
               portal/<wbr>spokes/<wbr>eviction-settings
               <span class="tag-container">
@@ -5841,6 +5823,26 @@ fetch('/data/website.json')
           
           
           <li>
+            <a title="object-portal/bridge-availability" href="/rest-api-guide/object-portals-v1/object-portal_bridge-availability.html">
+              object-portal/<wbr>bridge-availability
+              <span class="tag-container">
+              
+                <span class="apiversion v1">v1</span>
+              
+              
+                <span class="apipreview">preview</span>
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
             <a title="object-portal/bridges" href="/rest-api-guide/object-portals-v1/object-portal_bridges.html">
               object-portal/<wbr>bridges
               <span class="tag-container">
@@ -9294,7 +9296,7 @@ $(document).ready(function() {
     
     
 
-    Deletes the bridge, which must be empty. To delete a bridge's files and their data, delete its top-level files and folders with a Frozen delete first, and wait for the cluster to finish deleting them. File access across the cluster pauses briefly during this call while the cluster restarts its services, so delete a bridge while clients are quiet. Returns HTTP 409 if the bridge holds any file or folder, while a job on the bridge is still running or stopping, or while the cluster is still deleting files deleted from the bridge, such as one a client holds open, or still deleting their data, which usually takes up to a few hours; and HTTP 404 if no Frozen bridge has this UUID. If the cluster is still deleting files after a day, contact Qumulo.
+    Deletes the bridge, which must be empty. To delete a bridge's files and their data, delete its top-level files and folders with a Frozen delete first, and wait for the cluster to finish deleting them. File access across the cluster pauses briefly during or just after this call, so delete a bridge while clients are quiet. Returns HTTP 409 while the bridge holds any file or folder, a job on it is still running or stopping, or the cluster is still deleting files deleted from it, such as one a client holds open, or their data, which usually takes up to a few hours; and HTTP 404 if no Frozen bridge has this UUID. If the cluster is still deleting files after a day, contact Qumulo.
 
     
       

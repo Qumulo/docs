@@ -1629,24 +1629,6 @@ fetch('/data/website.json')
           
           
           <li>
-            <a title="portal/quorum/events" href="/rest-api-guide/cloud-data-fabric-v1/portal_quorum_events.html">
-              portal/<wbr>quorum/<wbr>events
-              <span class="tag-container">
-              
-                <span class="apiversion v1">v1</span>
-              
-              
-              
-              </span>
-            </a>
-          </li>
-          
-          
-          
-          
-          
-          
-          <li>
             <a title="portal/spokes/eviction-settings" href="/rest-api-guide/cloud-data-fabric-v1/portal_spokes_eviction-settings.html">
               portal/<wbr>spokes/<wbr>eviction-settings
               <span class="tag-container">
@@ -5841,6 +5823,26 @@ fetch('/data/website.json')
           
           
           <li>
+            <a title="object-portal/bridge-availability" href="/rest-api-guide/object-portals-v1/object-portal_bridge-availability.html">
+              object-portal/<wbr>bridge-availability
+              <span class="tag-container">
+              
+                <span class="apiversion v1">v1</span>
+              
+              
+                <span class="apipreview">preview</span>
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
             <a title="object-portal/bridges" href="/rest-api-guide/object-portals-v1/object-portal_bridges.html">
               object-portal/<wbr>bridges
               <span class="tag-container">
@@ -9313,7 +9315,7 @@ $(document).ready(function() {
     
     
 
-    Removes a delete that is FINISHED, CANCELED or FAILED, so it is no longer listed; removing it changes no files. Returns HTTP 409 for a delete in progress; cancel it first. A delete canceled or failed moments ago can answer HTTP 409 until the cluster has ended it; retry shortly. Returns HTTP 404 if no Frozen bridge has this UUID or the bridge has no delete with this ID.
+    Removes a delete that is FINISHED, CANCELED or FAILED, so it is no longer listed; removing it changes no files. Returns HTTP 409 for a delete in progress; cancel it first. A delete canceled or failed moments ago can return HTTP 409 for a moment longer; retry shortly. Returns HTTP 404 if no Frozen bridge has this UUID or the bridge has no delete with this ID.
 
     
       

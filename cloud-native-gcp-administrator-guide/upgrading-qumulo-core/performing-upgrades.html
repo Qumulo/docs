@@ -852,6 +852,22 @@ fetch('/data/website.json')
           
           
           <li>
+            <a title="Explaining Access to a File or Directory" href="/cloud-native-gcp-administrator-guide/authorization-qumulo-core/explaining-access-to-files-directories.html">
+              Explaining Access to a File or Directory
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
             <a title="Managing Cross-Protocol (XPP) Permissions" href="/cloud-native-gcp-administrator-guide/authorization-qumulo-core/managing-cross-protocol-permissions-xpp.html">
               Managing Cross-Protocol (XPP) Permissions
               <span class="tag-container">
@@ -2535,7 +2551,7 @@ $(document).ready(function() {
 <div class="alert alert-warning" role="alert">
 <em class="fa fa-warning"></em> <strong>Important</strong><br>   <ul>
     <li>To allow certain background processes to run, multiple sequential Qumulo Core upgrades might require a waiting period between specific releases. Before installing multiple Qumulo Core releases within an extended maintenance window, <a href="https://docs.qumulo.com/contacting-qumulo-care-team.html">contact the Qumulo Care Team</a>.</li>
-    <li>When the node to which you are connected reboots, the Qumulo Core Web UI might redirect you to the <strong>Cluster is booting...</strong> page. To view the reboot status, you can connect to a different node or wait until the current node goes online and then click <strong>Support &gt; Software Upgrade</strong>.</li>
+    <li>When the node to which you are connected reboots, the Qumulo Core Web UI might redirect you to the <strong>Cluster is booting...</strong> page. To view the reboot status, you can connect to a different node or wait until the current node goes online and then click <strong>Cluster &gt; Software Upgrade</strong>.</li>
     <li>During rolling reboots, the system reboots one or more nodes (depending on the configured protection level) in the cluster in succession. If your cluster is under heavy load due to write or delete operations, this process can take a long time.</li>
   </ul>
 </div>
@@ -2550,7 +2566,7 @@ $(document).ready(function() {
     <p>Log in to the Qumulo Core Web UI.</p>
   </li>
   <li>
-    <p>Click <strong>Support &gt; Software Upgrade</strong>.</p>
+    <p>Click <strong>Cluster &gt; Software Upgrade</strong>.</p>
   </li>
   <li>
     <p>On the <strong>Software Upgrade</strong> page, enter the file system path for the upgrade file without the leading slash, for example: <code class="language-plaintext highlighter-rouge">upgrade/qumulo_core_9.1.0.qimg</code>.</p>
@@ -2763,6 +2779,9 @@ $(document).ready(function() {
         
     
   
+    
+      
+        
     
       
         
