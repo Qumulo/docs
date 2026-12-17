@@ -64,7 +64,7 @@ Qumulo is moving {{site.cnqShort}} deployments from the downloadable Terraform b
   <li>Nothing to download from Qumulo Nexus: no Terraform bundle, and no Qumulo Core installer to stage in a storage account.</li>
   <li>Day-2 operations are one variable change and one apply: node add and remove, capacity increases, and VM size changes need no multi-stage sequences, and cluster replacement needs no second workspace.</li>
 </ul>
-Existing clusters keep working and can be brought under the provider later. For more information, see the <a href="https://qumulo.github.io/terraform-provider-qumulo-cloud/import-guide/">Import Guide</a> in the Qumulo Terraform provider documentation.
+Existing clusters keep working and can be brought under the provider later. For more information, see the <a href="https://qumulo.github.io/terraform-provider-qumulo-cloud/import-guide/">Import Guide</a> in the Qumulo Terraform provider documentation. To manage these clusters with their original Terraform configurations, see <a href="terraform-legacy.html">Deploying Cloud Native Qumulo on Azure with Legacy Terraform Configurations (Deprecated)</a>.
 {{site.data.alerts.end}}
 
 The [qumulo-terraform-azure](https://github.com/Qumulo/qumulo-terraform-azure) repository contains Terraform configurations that let you deploy the resource group, storage accounts, managed identities, and the compute cluster, with 1 or 3&ndash;24 nodes. Together these form the {{site.cnqShort}} cluster, which has fully elastic compute and capacity.

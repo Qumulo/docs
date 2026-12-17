@@ -82,7 +82,7 @@ This section explains the prerequisites to deploying {{site.aws.cnqAWSshort}}.
   {{site.data.alerts.end}}
 
 ### Working with the Qumulo-terraform-aws Repository
-{% include note.html content="Existing clusters that used the previous deployment provisioning remain operational. For information about migrating your cluster to the new Terraform deployment method, see the [Import Guide](https://qumulo.github.io/terraform-provider-qumulo-cloud/import-guide/) in the Qumulo Terraform Provider documentation." %}
+{% include note.html content="Existing clusters that used the previous deployment provisioning remain operational. For information about migrating your cluster to the new Terraform deployment method, see the [Import Guide](https://qumulo.github.io/terraform-provider-qumulo-cloud/import-guide/) in the Qumulo Terraform Provider documentation. To manage these clusters with their original Terraform configurations, see [Deploying Cloud Native Qumulo on AWS with Legacy Terraform Configurations (Deprecated)](terraform-legacy.html)." %}
 
 The [Qumulo-terraform-aws](https://github.com/Qumulo/Qumulo-terraform-aws) repository contains Terraform configurations that let you deploy the persistent storage and the compute cluster, with 1 or 3&ndash;24 nodes. These resources form the {{site.cnqShort}} cluster, which adheres to the [AWS Well-Architected Framework](https://aws.amazon.com/architecture/well-architected/) and has fully elastic compute and capacity.
 

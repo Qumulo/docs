@@ -52,6 +52,10 @@ entries:
       url: /cloud-native-azure-administrator-guide/getting-started/terraform.html
       output: web, pdf
 
+    - title: Deploying with Legacy Terraform (Deprecated)
+      url: /cloud-native-azure-administrator-guide/getting-started/terraform-legacy.html
+      output: web, pdf
+
     - title: Supported Configurations and Known Limits
       url: /cloud-native-azure-administrator-guide/getting-started/supported-configurations-known-limits.html
       output: web, pdf
