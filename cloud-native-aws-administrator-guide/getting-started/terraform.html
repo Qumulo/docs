@@ -536,6 +536,22 @@ fetch('/data/website.json')
           
           
           <li>
+            <a title="Deploying with Legacy Terraform (Deprecated)" href="/cloud-native-aws-administrator-guide/getting-started/terraform-legacy.html">
+              Deploying with Legacy Terraform (Deprecated)
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
             <a title="Supported Configurations and Known Limits" href="/cloud-native-aws-administrator-guide/getting-started/supported-configurations-known-limits.html">
               Supported Configurations and Known Limits
               <span class="tag-container">
@@ -2610,7 +2626,7 @@ $(document).ready(function() {
 
 <h3 id="working-with-the-qumulo-terraform-aws-repository">Working with the Qumulo-terraform-aws Repository</h3>
 <div class="alert alert-info" role="alert">
-<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> Existing clusters that used the previous deployment provisioning remain operational. For information about migrating your cluster to the new Terraform deployment method, see the <a href="https://qumulo.github.io/terraform-provider-qumulo-cloud/import-guide/">Import Guide</a> in the Qumulo Terraform Provider documentation.
+<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> Existing clusters that used the previous deployment provisioning remain operational. For information about migrating your cluster to the new Terraform deployment method, see the <a href="https://qumulo.github.io/terraform-provider-qumulo-cloud/import-guide/">Import Guide</a> in the Qumulo Terraform Provider documentation. To manage these clusters with their original Terraform configurations, see <a href="terraform-legacy.html">Deploying Cloud Native Qumulo on AWS with Legacy Terraform Configurations (Deprecated)</a>.
 </div>
 
 <p>The <a href="https://github.com/Qumulo/Qumulo-terraform-aws">Qumulo-terraform-aws</a> repository contains Terraform configurations that let you deploy the persistent storage and the compute cluster, with 1 or 3–24 nodes. These resources form the CNQ cluster, which adheres to the <a href="https://aws.amazon.com/architecture/well-architected/">AWS Well-Architected Framework</a> and has fully elastic compute and capacity.</p>
@@ -3319,11 +3335,19 @@ provisioner_log = "https://us-west-2.console.aws.amazon.com/cloudwatch/..."
           
             
             
+  <li><a href="/cloud-native-aws-administrator-guide/getting-started/terraform-legacy.html">Deploying with Legacy Terraform (Deprecated)</a></li>
+            
+          
+            
+            
   <li><a href="/cloud-native-aws-administrator-guide/getting-started/supported-configurations-known-limits.html">Supported Configurations and Known Limits</a></li>
             
           
         
 </ul>
+        
+    
+      
         
     
       

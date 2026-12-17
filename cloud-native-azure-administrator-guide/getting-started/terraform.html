@@ -520,6 +520,22 @@ fetch('/data/website.json')
           
           
           <li>
+            <a title="Deploying with Legacy Terraform (Deprecated)" href="/cloud-native-azure-administrator-guide/getting-started/terraform-legacy.html">
+              Deploying with Legacy Terraform (Deprecated)
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
             <a title="Supported Configurations and Known Limits" href="/cloud-native-azure-administrator-guide/getting-started/supported-configurations-known-limits.html">
               Supported Configurations and Known Limits
               <span class="tag-container">
@@ -2577,7 +2593,7 @@ $(document).ready(function() {
     <li>Nothing to download from Qumulo Nexus: no Terraform bundle, and no Qumulo Core installer to stage in a storage account.</li>
     <li>Day-2 operations are one variable change and one apply: node add and remove, capacity increases, and VM size changes need no multi-stage sequences, and cluster replacement needs no second workspace.</li>
   </ul>
- Existing clusters keep working and can be brought under the provider later. For more information, see the <a href="https://qumulo.github.io/terraform-provider-qumulo-cloud/import-guide/">Import Guide</a> in the Qumulo Terraform provider documentation.
+ Existing clusters keep working and can be brought under the provider later. For more information, see the <a href="https://qumulo.github.io/terraform-provider-qumulo-cloud/import-guide/">Import Guide</a> in the Qumulo Terraform provider documentation. To manage these clusters with their original Terraform configurations, see <a href="terraform-legacy.html">Deploying Cloud Native Qumulo on Azure with Legacy Terraform Configurations (Deprecated)</a>.
 </div>
 
 <p>The <a href="https://github.com/Qumulo/qumulo-terraform-azure">qumulo-terraform-azure</a> repository contains Terraform configurations that let you deploy the resource group, storage accounts, managed identities, and the compute cluster, with 1 or 3–24 nodes. Together these form the CNQ cluster, which has fully elastic compute and capacity.</p>
@@ -3107,11 +3123,19 @@ soft_capacity_limit_tb = 100
           
             
             
+  <li><a href="/cloud-native-azure-administrator-guide/getting-started/terraform-legacy.html">Deploying with Legacy Terraform (Deprecated)</a></li>
+            
+          
+            
+            
   <li><a href="/cloud-native-azure-administrator-guide/getting-started/supported-configurations-known-limits.html">Supported Configurations and Known Limits</a></li>
             
           
         
 </ul>
+        
+    
+      
         
     
       
