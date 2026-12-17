@@ -37,6 +37,16 @@ This section explains the prerequisites to deploying {{site.aws.cnqAWSshort}}.
   </ul>
   {{site.data.alerts.end}}
 
+### Qumulo Nexus {#qumulo-nexus}
+* **Nexus API Token:** Release v7.9 (and higher) of the `Qumulo-terraform-aws` repository and version 1.4.25 (and higher) of the Qumulo Terraform Provider require a Qumulo Nexus API token from a Nexus user with the **Client View** role in the organization that your cluster joins. For more information, see [Creating a Qumulo Nexus API Token](/qumulo-nexus-configuration-guide/authorization/creating-nexus-api-tokens.html).
+
+  {{site.data.alerts.important}}
+  <ul>
+    <li>To mark your cluster as decommissioned in Nexus when you delete the cluster, the token's user also requires the <strong>Admin</strong> or <strong>Cluster Management Admin</strong> role.</li>
+    <li>To deploy <a href="#configuring-neuralprotect">NeuralProtect</a>, the token's user also requires the <strong>Threat Detection System Configurer</strong> role.</li>
+  </ul>
+  {{site.data.alerts.end}}
+
 ### AWS
 * **VPC:** Configure your VPC to use the [S3 gateway VPC endpoint](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html), attached to the route table that serves your cluster subnet.
 
@@ -203,7 +213,7 @@ During the following process, Terraform downloads the Qumulo Terraform Provider 
        
      * **Latest Release:** Don't enter a value
 
-1. Specify the administrator password. The password variable accepts a plain-text value or an AWS Secrets Manager ARN.
+1. Specify the administrator password for the `admin_pwd_or_secrets_arn` variable. This variable accepts a plain-text value or an AWS Secrets Manager ARN. For more information, see [Storing Credentials in AWS Secrets Manager](#storing-credentials-aws-secrets-manager).
 
    {% capture sensPass %}The system treats the administrator password as sensitive: It never writes it to Terraform states and reads it anew for every Terraform run.{% endcapture %}
    {{site.data.alerts.important}}
@@ -212,6 +222,10 @@ During the following process, Terraform downloads the Qumulo Terraform Provider 
      <li>We strongly recommend passing a <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/create_secret.html">Secrets Manager ARN</a> by rotating the secret in your store and allowing the next Terraform run to pick it up. Because secret handling functionality is located outside the Terraform Provider, you can also source the password from a HashiCorp Vault or another pipeline-integrated secrets store.</li>
    </ul>
    {{site.data.alerts.end}}
+
+1. Specify the [Nexus API token](#qumulo-nexus) for the `nexus_api_token_or_secrets_arn` variable. This variable accepts a plain-text value or an AWS Secrets Manager ARN. For more information, see [Storing Credentials in AWS Secrets Manager](#storing-credentials-aws-secrets-manager).
+
+1. (Optional) To deploy NeuralProtect or NeuralSearch together with your cluster, configure the variables that [Configuring NeuralProtect](#configuring-neuralprotect) and [Configuring NeuralSearch](#configuring-neuralsearch) describe.
 
 #### Recommended EC2 Instance Types {#recommended-ec2-instance-types}
 {% capture fullList %}<a target="_blank" href="https://qumulo.github.io/terraform-provider-qumulo-cloud/aws-basic/">full list of supported instance families and sizes</a>{% endcapture %}
@@ -313,6 +327,123 @@ The following table lists recommended _EC2 instance types_ (combinations of _EC2
     </tr>    
   </tbody>
 </table>
+
+#### Storing Credentials in AWS Secrets Manager {#storing-credentials-aws-secrets-manager}
+The `admin_pwd_or_secrets_arn` and `nexus_api_token_or_secrets_arn` variables accept the ARN of an AWS Secrets Manager secret. Store each credential in its own secret, as a key/value pair that uses the key in the following table.
+
+{% include important.html content="Use the exact key names. If a secret's JSON value doesn't contain the expected key, the `Qumulo-terraform-aws` repository uses the entire secret string as the credential." %}
+
+<table>
+  <thead>
+    <tr>
+      <th>Variable</th>
+      <th>Secret Key</th>
+      <th>Secret Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>admin_pwd_or_secrets_arn</code></td>
+      <td><code>password</code></td>
+      <td>The administrator password for your Qumulo cluster</td>
+    </tr>
+    <tr>
+      <td><code>nexus_api_token_or_secrets_arn</code></td>
+      <td><code>token</code></td>
+      <td>Your <a href="#qumulo-nexus">Nexus API token</a></td>
+    </tr>
+  </tbody>
+</table>
+
+To create the secrets by using the AWS CLI, run the `aws secretsmanager create-secret` command for each credential. For example:
+
+```bash
+aws secretsmanager create-secret \
+  --name my-deployment/admin-password \
+  --secret-string '{"password":"<my-admin-password>"}'
+```
+
+```bash
+aws secretsmanager create-secret \
+  --name my-deployment/nexus-api-token \
+  --secret-string '{"token":"<my-nexus-api-token>"}'
+```
+
+The output of each command includes the secret's `ARN`. Specify each ARN for the corresponding variable in the `terraform.tfvars` file. For example:
+
+```
+admin_pwd_or_secrets_arn       = "arn:aws:secretsmanager:us-west-2:<aws-account-id>:secret:my-deployment/admin-password-<suffix>"
+nexus_api_token_or_secrets_arn = "arn:aws:secretsmanager:us-west-2:<aws-account-id>:secret:my-deployment/nexus-api-token-<suffix>"
+```
+
+#### Configuring NeuralProtect {#configuring-neuralprotect}
+NeuralProtect detects ransomware and other threats in near real time. The `Qumulo-terraform-aws` repository can deploy the NeuralProtect appliance as a single EC2 instance in your cluster's VPC and first subnet. You configure and monitor NeuralProtect in Qumulo Nexus. For more information, see [NeuralProtect in Qumulo Nexus](/qumulo-nexus-configuration-guide/neuralprotect/neuralprotect-in-qumulo-nexus.html).
+
+{{site.data.alerts.important}}
+<ul>
+  <li>Additional charges apply for NeuralProtect.</li>
+  <li>Because Terraform creates a role-based access control (RBAC) role on your Qumulo cluster for NeuralProtect, the machine that runs Terraform must be able to connect to your cluster. If the machine can reach only the AWS APIs, the NeuralProtect deployment fails.</li>
+  <li>The user of your <a href="#qumulo-nexus">Nexus API token</a> requires the <strong>Threat Detection System Configurer</strong> role, in addition to the <strong>Client View</strong> role.</li>
+  <li>The appliance requires outbound HTTPS connectivity to the Qumulo Nexus API and to the AWS APIs. At first boot, the appliance downloads and installs its software.</li>
+</ul>
+{{site.data.alerts.end}}
+
+To deploy NeuralProtect, edit the `terraform.tfvars` file and specify the following values:
+
+* **Deployment:** Set `np_provision` to `true`.
+
+* **Instance Type:** Specify the EC2 instance type for the NeuralProtect appliance in `np_instance_type`, for example `m8a.4xlarge`.
+
+* **Deletion Protection:** To enable EC2 termination protection for the appliance, set `np_deletion_protection` to `true`.
+
+  {% include note.html content="To delete a protected appliance, set `np_deletion_protection` to `false` and run the `terraform apply` command before you run the `terraform destroy` command." %}
+
+After deployment, to view the NeuralProtect dashboard, log in to Qumulo Nexus, select your cluster, and then click the **Threat Detection** tab.
+
+#### Configuring NeuralSearch {#configuring-neuralsearch}
+NeuralSearch indexes the files on your Qumulo cluster and provides a Web UI for searching them. The `Qumulo-terraform-aws` repository can deploy the NeuralSearch appliance as a single EC2 instance in your cluster's VPC and first subnet.
+
+{{site.data.alerts.important}}
+<ul>
+  <li>At first boot, the appliance subnet requires outbound HTTPS connectivity (for example, through a NAT gateway) to the following endpoints. If any endpoint is unreachable, the <code>terraform apply</code> command waits until the <code>provider_timeout_minutes</code> value elapses.
+    <ul>
+      <li><code>qumulo-neuralsearch.s3.us-west-2.amazonaws.com</code></li>
+      <li><code>get.docker.com</code></li>
+      <li><code>download.docker.com</code></li>
+      <li><code>public.ecr.aws</code></li>
+      <li>Ubuntu package mirrors</li>
+      <li><code>ssm.&lt;region&gt;.amazonaws.com</code> (or an AWS Systems Manager interface VPC endpoint)</li>
+    </ul>
+  </li>
+  <li>The appliance must be able to reach your cluster on TCP port 8000 and over NFS. The default <code>allow_cidrs</code> configuration permits this traffic because it always includes your VPC CIDR. If you use your own cluster security group (<code>cluster_security_group_id</code>), you must add these rules yourself.</li>
+  <li>The appliance uses a 1 TiB <code>gp3</code> OS disk provisioned at 80,000 IOPS and 2,000 MiB/s. AWS bills IOPS and throughput above the <code>gp3</code> baseline.</li>
+  <li>It isn't possible to import a NeuralSearch appliance by using the <code>terraform import</code> command.</li>
+</ul>
+{{site.data.alerts.end}}
+
+{% include note.html content="NeuralSearch follows the `deletion_protection` variable for your cluster because NeuralSearch stores its index on your Qumulo cluster." %}
+
+To deploy NeuralSearch, edit the `terraform.tfvars` file and specify the following values:
+
+* **Deployment:** Set `ns_provision` to `true`.
+
+* **Instance Type:** Specify the EC2 instance type for the NeuralSearch appliance in `ns_instance_type`. If you don't specify a value, the Qumulo Terraform Provider uses `m6a.4xlarge`.
+
+* **Web UI Access:** Specify the CIDR blocks that can reach the NeuralSearch Web UI on TCP port 443 in `ns_allow_cidrs`. If you don't specify a value, only your cluster's VPC CIDR can reach the Web UI. To reach the Web UI from outside the VPC, add your peered VPC, VPN, or AWS Direct Connect ranges.
+
+After deployment, take the following steps to access NeuralSearch:
+
+1. In a browser, open the URL from the `neuralsearch_ui_url` Terraform output.
+
+   {% include note.html content="The appliance uses a self-signed certificate. Your browser displays a certificate warning." %}
+
+1. Enter the address of your cluster:
+
+   * **Single-AZ Deployment:** A floating IP address or your cluster's DNS name
+
+   * **Multi-AZ Deployment:** The DNS name of the Network Load Balancer (NLB)
+
+1. Sign in by using a Qumulo cluster account with the Administrators or Observers role.
 
 
 ### Step 3: Create the Necessary Resources {#create-the-necessary-resources}
@@ -463,7 +594,7 @@ The Qumulo Terraform Provider performs the replacement natively within the exist
 {{site.data.alerts.caution}}
 <ul>
   <li>When you no longer need your cluster, you must back up all important data on the cluster safely before deleting the cluster. Deleting the cluster deletes its compute and cache resources and its persistent storage.</li>
-  <li>The system won't run the <code>terraform destroy</code> command unless you disable deletion protection for your cluster and Network Load Balancer (if present) and then apply this change.</li>
+  <li>The system won't run the <code>terraform destroy</code> command unless you disable deletion protection for your cluster, Network Load Balancer (if present), and NeuralProtect appliance (if present) and then apply this change.</li>
 </ul>
 {{site.data.alerts.end}}
 
@@ -472,6 +603,8 @@ The Qumulo Terraform Provider performs the replacement natively within the exist
 1. If your deployment has a Network Load Balancer (NLB), set the `nlb_deletion_protection` variable to `false`.
 
    {% include note.html content="NLB configuration is present for every multi-AZ deployment and for single-AZ deployments with the `nlb_provision` variable set to `true`." %}
+
+1. If your deployment includes a [NeuralProtect](#configuring-neuralprotect) appliance, set the `np_deletion_protection` variable to `false`.
 
 1. Run the `terraform apply` command, review the Terraform execution plan, and then enter `yes`.
 

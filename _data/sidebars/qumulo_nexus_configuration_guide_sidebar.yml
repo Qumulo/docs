@@ -59,6 +59,10 @@ entries:
       url: /qumulo-nexus-configuration-guide/authorization/managing-user-access.html
       output: web, pdf
 
+    - title: Creating Nexus API Tokens
+      url: /qumulo-nexus-configuration-guide/authorization/creating-nexus-api-tokens.html
+      output: web, pdf
+
   - title: Monitoring and Metrics
     url: /qumulo-nexus-configuration-guide/monitoring-and-metrics/index.html
     output: web, pdf
