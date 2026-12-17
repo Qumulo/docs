@@ -2547,6 +2547,20 @@ $(document).ready(function() {
   </li>
 </ul>
 
+<h3 id="qumulo-nexus">Qumulo Nexus</h3>
+<ul>
+  <li>
+    <p><strong>Nexus API Token:</strong> Release v7.9 (and higher) of the <code class="language-plaintext highlighter-rouge">Qumulo-terraform-aws</code> repository and version 1.4.25 (and higher) of the Qumulo Terraform Provider require a Qumulo Nexus API token from a Nexus user with the <strong>Client View</strong> role in the organization that your cluster joins. For more information, see <a href="/qumulo-nexus-configuration-guide/authorization/creating-nexus-api-tokens.html">Creating a Qumulo Nexus API Token</a>.</p>
+
+    <div class="alert alert-warning" role="alert">
+<em class="fa fa-warning"></em> <strong>Important</strong><br>       <ul>
+        <li>To mark your cluster as decommissioned in Nexus when you delete the cluster, the token's user also requires the <strong>Admin</strong> or <strong>Cluster Management Admin</strong> role.</li>
+        <li>To deploy <a href="#configuring-neuralprotect">NeuralProtect</a>, the token's user also requires the <strong>Threat Detection System Configurer</strong> role.</li>
+      </ul>
+    </div>
+  </li>
+</ul>
+
 <h3 id="aws">AWS</h3>
 <ul>
   <li>
@@ -2763,7 +2777,7 @@ $(document).ready(function() {
     </ul>
   </li>
   <li>
-    <p>Specify the administrator password. The password variable accepts a plain-text value or an AWS Secrets Manager ARN.</p>
+    <p>Specify the administrator password for the <code class="language-plaintext highlighter-rouge">admin_pwd_or_secrets_arn</code> variable. This variable accepts a plain-text value or an AWS Secrets Manager ARN. For more information, see <a href="#storing-credentials-aws-secrets-manager">Storing Credentials in AWS Secrets Manager</a>.</p>
 
     <div class="alert alert-warning" role="alert">
 <em class="fa fa-warning"></em> <strong>Important</strong><br>       <ul>
@@ -2771,6 +2785,12 @@ $(document).ready(function() {
         <li>We strongly recommend passing a <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/create_secret.html">Secrets Manager ARN</a> by rotating the secret in your store and allowing the next Terraform run to pick it up. Because secret handling functionality is located outside the Terraform Provider, you can also source the password from a HashiCorp Vault or another pipeline-integrated secrets store.</li>
       </ul>
     </div>
+  </li>
+  <li>
+    <p>Specify the <a href="#qumulo-nexus">Nexus API token</a> for the <code class="language-plaintext highlighter-rouge">nexus_api_token_or_secrets_arn</code> variable. This variable accepts a plain-text value or an AWS Secrets Manager ARN. For more information, see <a href="#storing-credentials-aws-secrets-manager">Storing Credentials in AWS Secrets Manager</a>.</p>
+  </li>
+  <li>
+    <p>(Optional) To deploy NeuralProtect or NeuralSearch together with your cluster, configure the variables that <a href="#configuring-neuralprotect">Configuring NeuralProtect</a> and <a href="#configuring-neuralsearch">Configuring NeuralSearch</a> describe.</p>
   </li>
 </ol>
 
@@ -2876,6 +2896,150 @@ $(document).ready(function() {
     </tr>    
   </tbody>
 </table>
+
+<h4 id="storing-credentials-aws-secrets-manager">Storing Credentials in AWS Secrets Manager</h4>
+<p>The <code class="language-plaintext highlighter-rouge">admin_pwd_or_secrets_arn</code> and <code class="language-plaintext highlighter-rouge">nexus_api_token_or_secrets_arn</code> variables accept the ARN of an AWS Secrets Manager secret. Store each credential in its own secret, as a key/value pair that uses the key in the following table.</p>
+
+<div class="alert alert-warning" role="alert">
+<span class="alert-title"><span class="fa fa-warning"></span> <strong>Important</strong></span><br> Use the exact key names. If a secret’s JSON value doesn’t contain the expected key, the <code class="language-plaintext highlighter-rouge">Qumulo-terraform-aws</code> repository uses the entire secret string as the credential.
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Variable</th>
+      <th>Secret Key</th>
+      <th>Secret Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">admin_pwd_or_secrets_arn</code></td>
+      <td><code class="language-plaintext highlighter-rouge">password</code></td>
+      <td>The administrator password for your Qumulo cluster</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">nexus_api_token_or_secrets_arn</code></td>
+      <td><code class="language-plaintext highlighter-rouge">token</code></td>
+      <td>Your <a href="#qumulo-nexus">Nexus API token</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>To create the secrets by using the AWS CLI, run the <code class="language-plaintext highlighter-rouge">aws secretsmanager create-secret</code> command for each credential. For example:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>aws secretsmanager create-secret <span class="se">\</span>
+  <span class="nt">--name</span> my-deployment/admin-password <span class="se">\</span>
+  <span class="nt">--secret-string</span> <span class="s1">'{"password":"&lt;my-admin-password&gt;"}'</span>
+</code></pre></div></div>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>aws secretsmanager create-secret <span class="se">\</span>
+  <span class="nt">--name</span> my-deployment/nexus-api-token <span class="se">\</span>
+  <span class="nt">--secret-string</span> <span class="s1">'{"token":"&lt;my-nexus-api-token&gt;"}'</span>
+</code></pre></div></div>
+
+<p>The output of each command includes the secret’s <code class="language-plaintext highlighter-rouge">ARN</code>. Specify each ARN for the corresponding variable in the <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file. For example:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>admin_pwd_or_secrets_arn       = "arn:aws:secretsmanager:us-west-2:&lt;aws-account-id&gt;:secret:my-deployment/admin-password-&lt;suffix&gt;"
+nexus_api_token_or_secrets_arn = "arn:aws:secretsmanager:us-west-2:&lt;aws-account-id&gt;:secret:my-deployment/nexus-api-token-&lt;suffix&gt;"
+</code></pre></div></div>
+
+<h4 id="configuring-neuralprotect">Configuring NeuralProtect</h4>
+<p>NeuralProtect detects ransomware and other threats in near real time. The <code class="language-plaintext highlighter-rouge">Qumulo-terraform-aws</code> repository can deploy the NeuralProtect appliance as a single EC2 instance in your cluster’s VPC and first subnet. You configure and monitor NeuralProtect in Qumulo Nexus. For more information, see <a href="/qumulo-nexus-configuration-guide/neuralprotect/neuralprotect-in-qumulo-nexus.html">NeuralProtect in Qumulo Nexus</a>.</p>
+
+<div class="alert alert-warning" role="alert">
+<em class="fa fa-warning"></em> <strong>Important</strong><br>   <ul>
+    <li>Additional charges apply for NeuralProtect.</li>
+    <li>Because Terraform creates a role-based access control (RBAC) role on your Qumulo cluster for NeuralProtect, the machine that runs Terraform must be able to connect to your cluster. If the machine can reach only the AWS APIs, the NeuralProtect deployment fails.</li>
+    <li>The user of your <a href="#qumulo-nexus">Nexus API token</a> requires the <strong>Threat Detection System Configurer</strong> role, in addition to the <strong>Client View</strong> role.</li>
+    <li>The appliance requires outbound HTTPS connectivity to the Qumulo Nexus API and to the AWS APIs. At first boot, the appliance downloads and installs its software.</li>
+  </ul>
+</div>
+
+<p>To deploy NeuralProtect, edit the <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file and specify the following values:</p>
+
+<ul>
+  <li>
+    <p><strong>Deployment:</strong> Set <code class="language-plaintext highlighter-rouge">np_provision</code> to <code class="language-plaintext highlighter-rouge">true</code>.</p>
+  </li>
+  <li>
+    <p><strong>Instance Type:</strong> Specify the EC2 instance type for the NeuralProtect appliance in <code class="language-plaintext highlighter-rouge">np_instance_type</code>, for example <code class="language-plaintext highlighter-rouge">m8a.4xlarge</code>.</p>
+  </li>
+  <li>
+    <p><strong>Deletion Protection:</strong> To enable EC2 termination protection for the appliance, set <code class="language-plaintext highlighter-rouge">np_deletion_protection</code> to <code class="language-plaintext highlighter-rouge">true</code>.</p>
+
+    <div class="alert alert-info" role="alert">
+<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> To delete a protected appliance, set <code class="language-plaintext highlighter-rouge">np_deletion_protection</code> to <code class="language-plaintext highlighter-rouge">false</code> and run the <code class="language-plaintext highlighter-rouge">terraform apply</code> command before you run the <code class="language-plaintext highlighter-rouge">terraform destroy</code> command.
+    </div>
+  </li>
+</ul>
+
+<p>After deployment, to view the NeuralProtect dashboard, log in to Qumulo Nexus, select your cluster, and then click the <strong>Threat Detection</strong> tab.</p>
+
+<h4 id="configuring-neuralsearch">Configuring NeuralSearch</h4>
+<p>NeuralSearch indexes the files on your Qumulo cluster and provides a Web UI for searching them. The <code class="language-plaintext highlighter-rouge">Qumulo-terraform-aws</code> repository can deploy the NeuralSearch appliance as a single EC2 instance in your cluster’s VPC and first subnet.</p>
+
+<div class="alert alert-warning" role="alert">
+<em class="fa fa-warning"></em> <strong>Important</strong><br>   <ul>
+    <li>At first boot, the appliance subnet requires outbound HTTPS connectivity (for example, through a NAT gateway) to the following endpoints. If any endpoint is unreachable, the <code class="language-plaintext highlighter-rouge">terraform apply</code> command waits until the <code class="language-plaintext highlighter-rouge">provider_timeout_minutes</code> value elapses.       <ul>
+        <li><code class="language-plaintext highlighter-rouge">qumulo-neuralsearch.s3.us-west-2.amazonaws.com</code></li>
+        <li><code class="language-plaintext highlighter-rouge">get.docker.com</code></li>
+        <li><code class="language-plaintext highlighter-rouge">download.docker.com</code></li>
+        <li><code class="language-plaintext highlighter-rouge">public.ecr.aws</code></li>
+        <li>Ubuntu package mirrors</li>
+        <li><code class="language-plaintext highlighter-rouge">ssm.&lt;region&gt;.amazonaws.com</code> (or an AWS Systems Manager interface VPC endpoint)</li>
+      </ul>
+    </li>
+    <li>The appliance must be able to reach your cluster on TCP port 8000 and over NFS. The default <code class="language-plaintext highlighter-rouge">allow_cidrs</code> configuration permits this traffic because it always includes your VPC CIDR. If you use your own cluster security group (<code class="language-plaintext highlighter-rouge">cluster_security_group_id</code>), you must add these rules yourself.</li>
+    <li>The appliance uses a 1 TiB <code class="language-plaintext highlighter-rouge">gp3</code> OS disk provisioned at 80,000 IOPS and 2,000 MiB/s. AWS bills IOPS and throughput above the <code class="language-plaintext highlighter-rouge">gp3</code> baseline.</li>
+    <li>It isn't possible to import a NeuralSearch appliance by using the <code class="language-plaintext highlighter-rouge">terraform import</code> command.</li>
+  </ul>
+</div>
+
+<div class="alert alert-info" role="alert">
+<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> NeuralSearch follows the <code class="language-plaintext highlighter-rouge">deletion_protection</code> variable for your cluster because NeuralSearch stores its index on your Qumulo cluster.
+</div>
+
+<p>To deploy NeuralSearch, edit the <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file and specify the following values:</p>
+
+<ul>
+  <li>
+    <p><strong>Deployment:</strong> Set <code class="language-plaintext highlighter-rouge">ns_provision</code> to <code class="language-plaintext highlighter-rouge">true</code>.</p>
+  </li>
+  <li>
+    <p><strong>Instance Type:</strong> Specify the EC2 instance type for the NeuralSearch appliance in <code class="language-plaintext highlighter-rouge">ns_instance_type</code>. If you don’t specify a value, the Qumulo Terraform Provider uses <code class="language-plaintext highlighter-rouge">m6a.4xlarge</code>.</p>
+  </li>
+  <li>
+    <p><strong>Web UI Access:</strong> Specify the CIDR blocks that can reach the NeuralSearch Web UI on TCP port 443 in <code class="language-plaintext highlighter-rouge">ns_allow_cidrs</code>. If you don’t specify a value, only your cluster’s VPC CIDR can reach the Web UI. To reach the Web UI from outside the VPC, add your peered VPC, VPN, or AWS Direct Connect ranges.</p>
+  </li>
+</ul>
+
+<p>After deployment, take the following steps to access NeuralSearch:</p>
+
+<ol>
+  <li>
+    <p>In a browser, open the URL from the <code class="language-plaintext highlighter-rouge">neuralsearch_ui_url</code> Terraform output.</p>
+
+    <div class="alert alert-info" role="alert">
+<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> The appliance uses a self-signed certificate. Your browser displays a certificate warning.
+    </div>
+  </li>
+  <li>
+    <p>Enter the address of your cluster:</p>
+
+    <ul>
+      <li>
+        <p><strong>Single-AZ Deployment:</strong> A floating IP address or your cluster’s DNS name</p>
+      </li>
+      <li>
+        <p><strong>Multi-AZ Deployment:</strong> The DNS name of the Network Load Balancer (NLB)</p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p>Sign in by using a Qumulo cluster account with the Administrators or Observers role.</p>
+  </li>
+</ol>
 
 <h3 id="create-the-necessary-resources">Step 3: Create the Necessary Resources</h3>
 <div class="alert alert-warning" role="alert">
@@ -3070,7 +3234,7 @@ provisioner_log = "https://us-west-2.console.aws.amazon.com/cloudwatch/..."
 <div class="alert alert-danger" role="alert">
 <em class="fa fa-exclamation-circle"></em> <strong>Caution</strong><br>   <ul>
     <li>When you no longer need your cluster, you must back up all important data on the cluster safely before deleting the cluster. Deleting the cluster deletes its compute and cache resources and its persistent storage.</li>
-    <li>The system won't run the <code class="language-plaintext highlighter-rouge">terraform destroy</code> command unless you disable deletion protection for your cluster and Network Load Balancer (if present) and then apply this change.</li>
+    <li>The system won't run the <code class="language-plaintext highlighter-rouge">terraform destroy</code> command unless you disable deletion protection for your cluster, Network Load Balancer (if present), and NeuralProtect appliance (if present) and then apply this change.</li>
   </ul>
 </div>
 
@@ -3084,6 +3248,9 @@ provisioner_log = "https://us-west-2.console.aws.amazon.com/cloudwatch/..."
     <div class="alert alert-info" role="alert">
 <span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> NLB configuration is present for every multi-AZ deployment and for single-AZ deployments with the <code class="language-plaintext highlighter-rouge">nlb_provision</code> variable set to <code class="language-plaintext highlighter-rouge">true</code>.
     </div>
+  </li>
+  <li>
+    <p>If your deployment includes a <a href="#configuring-neuralprotect">NeuralProtect</a> appliance, set the <code class="language-plaintext highlighter-rouge">np_deletion_protection</code> variable to <code class="language-plaintext highlighter-rouge">false</code>.</p>
   </li>
   <li>
     <p>Run the <code class="language-plaintext highlighter-rouge">terraform apply</code> command, review the Terraform execution plan, and then enter <code class="language-plaintext highlighter-rouge">yes</code>.</p>
