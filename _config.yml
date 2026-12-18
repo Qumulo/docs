@@ -477,6 +477,7 @@ cnq:
   deploymentUniqueNameExampleAzure: mynameCompute-ABCDEFG
   deploymentUniqueNameExampleAzureTF: my-deployment-a1b2c3
   deploymentUniqueNameExampleGCP: mydeploymentname-ABCDE01EG2H
+  deploymentUniqueNameExampleGCPTF: my-deployment-a1b2c3d4
   persistentStorageResourceGroupAzure: mynamePStore-abcde
   paramStore: (In AWS Systems Manager, click <strong>Application Management &gt; Parameter Store &gt; /qumulo/&lt;my-unique-deployment-name&gt;/last-run-status</strong>. On the <strong>History</strong> tab, click <span class="emoji">⚙️</span>, and then in the <strong>Preferences</strong> dialog box, click <strong>Parameter history properties &gt; Value &gt; Confirm</strong>.)
   azureAppConfig: in Azure App Configuration (on the left navigation panel, click <strong>Operations &gt; Configuration Explorer</strong>)

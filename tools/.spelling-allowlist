@@ -105,6 +105,7 @@ FVT
 GbE
 GBps
 GCE
+gcloud
 GCP
 GCS
 GDPR
@@ -312,6 +313,8 @@ subcommand
 subcommands
 Subnet
 subnets
+subnetwork
+subnetworks
 subtree
 Supermicro
 São
