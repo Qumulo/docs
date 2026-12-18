@@ -46,7 +46,7 @@
 <link rel="service-doc" href="https://docs.qumulo.com/">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Deploying Cloud Native Qumulo on GCP with Terraform | Qumulo Documentation Portal</title>
+<title>Deploying Cloud Native Qumulo on GCP with the Qumulo Terraform Provider | Qumulo Documentation Portal</title>
 
 <link rel="canonical" href="https://docs.qumulo.com/cloud-native-gcp-administrator-guide/getting-started/terraform.html">
 
@@ -124,13 +124,13 @@ fetch('/data/website.json')
 </noscript>
 
 <!-- Define page metadata -->
-<meta name="description" content="This section explains how to deploy Cloud Native Qumulo (CNQ) on GCP by creating the persistent storage and the cluster compute and cache resources by using Terraform. It also provides recommendations for Terraform deployments and information about post-deployment actions and optimization.">
+<meta name="description" content="This section explains how to deploy Cloud Native Qumulo (CNQ) on GCP by preparing your infrastructure, environment, and authentication; deploying and configuring your Qumulo cluster; mounting the Qumulo file system; and performing post-deployment actions such as adding and removing nodes.">
 
 <!-- Open Graph Meta Tags -->
-<meta property="og:title" content="Deploying Cloud Native Qumulo on GCP with Terraform | Qumulo Documentation Portal">
+<meta property="og:title" content="Deploying Cloud Native Qumulo on GCP with the Qumulo Terraform Provider | Qumulo Documentation Portal">
 <meta property="og:url" content="https://docs.qumulo.com/cloud-native-gcp-administrator-guide/getting-started/terraform.html">
 <meta property="og:site_name" content="Qumulo Documentation Portal">
-<meta property="og:description" content="This section explains how to deploy Cloud Native Qumulo (CNQ) on GCP by creating the persistent storage and the cluster compute and cache resources by using Terraform. It also provides recommendations for Terraform deployments and information about post-deployment actions and optimization.">
+<meta property="og:description" content="This section explains how to deploy Cloud Native Qumulo (CNQ) on GCP by preparing your infrastructure, environment, and authentication; deploying and configuring your Qumulo cluster; mounting the Qumulo file system; and performing post-deployment actions such as adding and removing nodes.">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://docs.qumulo.com/images/docs.qumulo.com-qumulo-documentation-portal-630px.png">
@@ -138,10 +138,10 @@ fetch('/data/website.json')
 <meta property="og:image:height" content="630">
 
 <!-- Twitter Meta Tags -->
-<meta name="twitter:title" content="Deploying Cloud Native Qumulo on GCP with Terraform | Qumulo Documentation Portal">
+<meta name="twitter:title" content="Deploying Cloud Native Qumulo on GCP with the Qumulo Terraform Provider | Qumulo Documentation Portal">
 <meta property="twitter:url" content="https://docs.qumulo.com/cloud-native-gcp-administrator-guide/getting-started/terraform.html">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:description" content="This section explains how to deploy Cloud Native Qumulo (CNQ) on GCP by creating the persistent storage and the cluster compute and cache resources by using Terraform. It also provides recommendations for Terraform deployments and information about post-deployment actions and optimization.">
+<meta name="twitter:description" content="This section explains how to deploy Cloud Native Qumulo (CNQ) on GCP by preparing your infrastructure, environment, and authentication; deploying and configuring your Qumulo cluster; mounting the Qumulo file system; and performing post-deployment actions such as adding and removing nodes.">
 <meta name="twitter:image" content="https://docs.qumulo.com/images/docs.qumulo.com-qumulo-documentation-portal-418px.png">
 <meta property="twitter:domain" content="docs.qumulo.com">
 
@@ -506,6 +506,22 @@ fetch('/data/website.json')
           <li class="active">
             <a title="Deploying with Terraform" href="/cloud-native-gcp-administrator-guide/getting-started/terraform.html">
               Deploying with Terraform
+              <span class="tag-container">
+              
+              
+              
+              </span>
+            </a>
+          </li>
+          
+          
+          
+          
+          
+          
+          <li>
+            <a title="Deploying with Legacy Terraform (Deprecated)" href="/cloud-native-gcp-administrator-guide/getting-started/terraform-legacy.html">
+              Deploying with Legacy Terraform (Deprecated)
               <span class="tag-container">
               
               
@@ -2449,7 +2465,7 @@ fetch('/data/website.json')
   <a href='/cloud-native-gcp-administrator-guide/getting-started/index.html'>Getting Started</a> <span>&rsaquo;</span>
 
 
-  Deploying Cloud Native Qumulo on GCP with Terraform
+  Deploying Cloud Native Qumulo on GCP with the Qumulo Terraform Provider
   </div>
 </nav>
 
@@ -2458,7 +2474,7 @@ fetch('/data/website.json')
 
 <div class="post-header">
    <div class="star" id="page-star" title="Save to Favorites">&#9733;</div>
-   <h1 class="post-title-main">Deploying Cloud Native Qumulo on GCP with Terraform</h1>
+   <h1 class="post-title-main">Deploying Cloud Native Qumulo on GCP with the Qumulo Terraform Provider</h1>
 </div>
 
 
@@ -2495,315 +2511,665 @@ $(document).ready(function() {
 
     
 
-   <p>This section explains how to deploy Cloud Native Qumulo (CNQ) on GCP by creating the persistent storage and the cluster compute and cache resources by using Terraform. It also provides recommendations for Terraform deployments and information about post-deployment actions and optimization.</p>
+   <p>This section explains how to deploy Cloud Native Qumulo (CNQ) on GCP by preparing your infrastructure, environment, and authentication; deploying and configuring your Qumulo cluster; mounting the Qumulo file system; and performing post-deployment actions such as adding and removing nodes.</p>
    
      <p>For an overview of CNQ on GCP, its prerequisites, and limits, see <a href="how-cloud-native-qumulo-works.html">How Cloud Native Qumulo Works</a>.</p>
 
-<p>The <code class="language-plaintext highlighter-rouge">qumulo-terraform-gcp-&lt;x.y&gt;.zip</code> file (the version in the file name corresponds to the provisioning scripts, not to the Qumulo Core version) contains comprehensive Terraform configurations that let you deploy GCS buckets and then create a CNQ cluster with 1 or 3–24 instances that have fully elastic compute and capacity.</p>
+<div class="alert alert-warning" role="alert">
+<em class="fa fa-warning"></em> <strong>Important</strong><br> New CNQ deployments use the Qumulo Terraform Provider.   <ul>
+    <li>The Terraform Provider doesn't require downloading a Terraform bundle or staging an installer in a GCS bucket.</li>
+    <li>Persistent storage and compute resources deploy in a single Terraform workspace and don't require configuring a cross-workspace remote state.</li>
+    <li>Node addition and removal, soft capacity limit increases, and machine type changes deploy with one variable change and <code class="language-plaintext highlighter-rouge">terraform apply</code> command and don't require multi-stage sequences or a second Terraform workspace for cluster replacement.</li>
+  </ul>
+</div>
 
 <h2 id="prerequisites">Prerequisites</h2>
 <p>This section explains the prerequisites to deploying CNQ on GCP.</p>
 
+<h3 id="qumulo-core">Qumulo Core</h3>
 <ul>
   <li>
-    <p>To allow instances without external IP addresses to reach GCP APIs, you must enable Private Google Access.</p>
+    <p><strong>Deployment Version:</strong> This deployment requires Qumulo Core 7.11.0 (or higher).</p>
+
+    <div class="alert alert-success" role="alert">
+<span class="alert-title"><span class="fa fa-check-square-o"></span> <strong>Tip</strong></span><br> To deploy the latest release, leave the <code class="language-plaintext highlighter-rouge">cluster_version</code> variable empty.
+    </div>
   </li>
   <li>
-    <p>To allow your Qumulo cluster to report metrics to Qumulo, your VPC must have outbound Internet connectivity through a Cloud NAT gateway. Your instance shares no file data during this process.</p>
+    <p><strong>Metrics:</strong> To allow your Qumulo cluster to report metrics to Qumulo, your VPC must have outbound Internet connectivity through a <a href="https://cloud.google.com/nat/docs/overview">Cloud NAT gateway</a>. Your cluster shares no file data during this process. Because cluster nodes have no external IP addresses, they also use this route to download operating system packages.</p>
 
     <div class="alert alert-warning" role="alert">
-<em class="fa fa-warning"></em> <strong>Important</strong><br> Connectivity to the following endpoints is required for a successful deployment of a Qumulo instance and quorum formation:       <ul>
+<em class="fa fa-warning"></em> <strong>Important</strong><br> Connectivity to the following endpoints is required to successfully deploy a Qumulo cluster and form a quorum:       <ul>
         <li><code class="language-plaintext highlighter-rouge">api.missionq.qumulo.com</code></li>
         <li><code class="language-plaintext highlighter-rouge">api.nexus.qumulo.com</code></li>
       </ul>
     </div>
   </li>
+</ul>
+
+<h3 id="qumulo-nexus">Qumulo Nexus</h3>
+<ul>
   <li>
-    <p>To enable the following services for your Google Cloud project, use the <code class="language-plaintext highlighter-rouge">gcloud services enable</code> command:</p>
+    <p><strong>Nexus API Token:</strong> Release v3.0 (and higher) of the <code class="language-plaintext highlighter-rouge">qumulo-terraform-gcp</code> repository requires a Qumulo Nexus API token from a Nexus user with the <strong>Client View</strong> role in the organization that your cluster joins. For more information, see <a href="/qumulo-nexus-configuration-guide/authorization/creating-nexus-api-tokens.html">Creating a Qumulo Nexus API Token</a>.</p>
 
-    <ul class="two-columns">
-      <li><code class="language-plaintext highlighter-rouge">cloudkms.googleapis.com</code></li>
-      <li><code class="language-plaintext highlighter-rouge">compute.googleapis.com</code></li>
-      <li><code class="language-plaintext highlighter-rouge">logging.googleapis.com</code></li>
-      <li><code class="language-plaintext highlighter-rouge">monitoring.googleapis.com</code></li>
-      <li><code class="language-plaintext highlighter-rouge">secretmanager.googleapis.com</code></li>
-      <li><code class="language-plaintext highlighter-rouge">storage-api.googleapis.com</code>: Required only if you store your Terraform state in GCS buckets</li>
-      <li><code class="language-plaintext highlighter-rouge">storage.googleapis.com</code></li>
-    </ul>
-  </li>
-  <li>
-    <p>To configure IAM, add the least-privilege role configurations appropriate for your organization to separate service accounts:</p>
-
-    <ul>
-      <li>
-        <p><strong>Terraform Deployment Service Account</strong></p>
-
-        <ul class="two-columns">
-          <li><code class="language-plaintext highlighter-rouge">roles/cloudkms.cryptoKeyEncrypterDecrypter</code>: Required only if you use customer-managed encryption keys (CMEKs)</li>
-          <li><code class="language-plaintext highlighter-rouge">roles/compute.admin</code></li>
-          <li><code class="language-plaintext highlighter-rouge">roles/iam.serviceAccountUser</code></li>
-          <li><code class="language-plaintext highlighter-rouge">roles/logging.configWriter</code>: Required only for creating log sinks</li>
-          <li><code class="language-plaintext highlighter-rouge">roles/monitoring.editor</code>: Required only for creating dashboards and alerts</li>
-          <li><code class="language-plaintext highlighter-rouge">roles/resourcemanager.projectIamAdmin</code></li>
-          <li><code class="language-plaintext highlighter-rouge">roles/secretmanager.admin</code></li>
-          <li><code class="language-plaintext highlighter-rouge">roles/storage.admin</code></li>
-        </ul>
-      </li>
-      <li>
-        <p><strong>Virtual Machine (Node) Service Account</strong></p>
-
-        <ul>
-          <li><code class="language-plaintext highlighter-rouge">roles/compute.viewer</code>: Required only for instance metadata introspection</li>
-          <li><code class="language-plaintext highlighter-rouge">roles/secretmanager.secretAccessor</code></li>
-          <li><code class="language-plaintext highlighter-rouge">roles/storage.objectViewer</code></li>
-        </ul>
-      </li>
-    </ul>
+    <div class="alert alert-warning" role="alert">
+<em class="fa fa-warning"></em> <strong>Important</strong><br>       <ul>
+        <li>To mark your cluster as decommissioned in Nexus when you delete the cluster, the token's user also requires the <strong>Admin</strong> or <strong>Cluster Management Admin</strong> role.</li>
+        <li>To deploy <a href="#configuring-neuralprotect">NeuralProtect</a>, the token's user also requires the <strong>Threat Detection System Configurer</strong> role.</li>
+        <li>The machine that runs Terraform must be able to reach <code class="language-plaintext highlighter-rouge">api.nexus.qumulo.com</code> on TCP port 443.</li>
+      </ul>
+    </div>
   </li>
 </ul>
 
-<h3 id="how-the-provisioner-works">How the CNQ Provisioner Works</h3>
-<p>The CNQ Provisioner is a Google Compute Engine (GCE) instance that configures your Qumulo cluster and any additional GCP environment requirements.</p>
-
-<p>You can monitor the Provisioner from the GCP Console or by using the <code class="language-plaintext highlighter-rouge">gcloud</code> CLI.</p>
-
-<h4 id="to-monitor-the-provisioners-status-by-using-the-gcp-console">To Monitor the Provisioner’s Status by Using the GCP Console</h4>
-
-<ol>
+<h3 id="gcp">GCP</h3>
+<ul>
   <li>
-    <p>Log in to the GCP Console.</p>
-  </li>
-  <li>
-    <p>In your project, click <strong>Compute Engine &gt; VM Instances</strong>.</p>
-  </li>
-  <li>
-    <p>To ensure that the Provisioner shut downs automatically, monitor the <code class="language-plaintext highlighter-rouge">deployment_unique_name/compute</code> and <code class="language-plaintext highlighter-rouge">deployment_unique_name/last-run-status</code> document paths in the Firestore database for the Provisioner.</p>
+    <p><strong>Project:</strong> Enable billing and the following APIs for your Google Cloud project.</p>
 
-    <p>The Provisioner stores all necessary state information in a Firestore database and shuts down automatically when it completes its tasks.</p>
-  </li>
-</ol>
-
-<h4 id="to-monitor-the-provisioners-status-by-using-the-gcloud-cli">To Monitor the Provisioner’s Status by using the gcloud CLI</h4>
-
-<ol>
-  <li>
-    <p>To check whether the Provisioner is still running, use the <code class="language-plaintext highlighter-rouge">gcloud compute instances list</code> command and specify your deployment's name and the format. For example:</p>
-    <div class="highlight">
-      <div class="language-plaintext highlight highlighter-rouge"><div class="highlight"><pre class="highlight"><code>gcloud compute instances \
-  list --filter="mydeploymentname-ABCDE01EG2H" \
-  --format="table(name,zone,status)"</code></pre></div>      </div>
-    </div>
-  </li>
-  <li>
-    <p>Take one of the following actions:</p>
-    <ul>
-      <li>
-        <p>If the Provisioner's status is <code class="language-plaintext highlighter-rouge">RUNNING</code>, you can retrieve the last console logs for troubleshooting by using the <code class="language-plaintext highlighter-rouge">gcloud compute instances get-serial-port-output</code> command and specify your deployment's name and the availability zone. For example:</p>
-        <div class="highlight">
-          <div class="language-plaintext highlight highlighter-rouge"><div class="highlight"><pre class="highlight"><code>gcloud compute instances
-  get-serial-port-output "mydeploymentname-ABCDE01EG2H" \
-  --zone us-central1-a \
-  --port 1 | tail -n 100</code></pre></div>          </div>
-        </div>
-      </li>
-      <li>If the Provisioner's status is <code class="language-plaintext highlighter-rouge">TERMINATED</code>, you can check the Firestore database named after the unique deployment name of your persistent storage.</li>
+    <ul class="two-columns">
+      <li><code class="language-plaintext highlighter-rouge">compute.googleapis.com</code></li>
+      <li><code class="language-plaintext highlighter-rouge">firestore.googleapis.com</code></li>
+      <li><code class="language-plaintext highlighter-rouge">iam.googleapis.com</code></li>
+      <li><code class="language-plaintext highlighter-rouge">secretmanager.googleapis.com</code></li>
+      <li><code class="language-plaintext highlighter-rouge">storage.googleapis.com</code></li>
+      <li><code class="language-plaintext highlighter-rouge">cloudkms.googleapis.com</code>: Required only if you use customer-managed encryption keys (CMEKs)</li>
     </ul>
-  </li>
-</ol>
 
-<h2 id="monitor-provisioner-status">Step 1: Deploying Cluster Persistent Storage</h2>
-<p>This section explains how to deploy the GCS buckets that act as persistent storage for your Qumulo cluster.</p>
+    <p>To enable the APIs, run the <code class="language-plaintext highlighter-rouge">gcloud services enable</code> command. For example:</p>
 
-<h3 id="part-1-prepare-the-required-files">Part 1: Prepare the Required Files</h3>
-<p>Before you can deploy the persistent storage for your cluster, you must download and prepare the required files.</p>
-
-<ol>
-  <li>
-    <p>Log in to <a href="https://nexus.qumulo.com/login">Qumulo Nexus</a> and click <strong>Downloads &gt; Cloud Native Qumulo Downloads</strong>.</p>
-  </li>
-  <li>
-    <p>On the <strong>GCP</strong> tab, in the <strong>Download the required files</strong> section, select the Qumulo Core version that you want to deploy and then download the corresponding Terraform configuration and Debian or RPM package.</p>
-  </li>
-  <li>
-    <p>In a new or existing GCS bucket, within your chosen prefix, create the <code class="language-plaintext highlighter-rouge">qumulo-core-install</code> directory.</p>
-  </li>
-  <li>
-    <p>Within this directory, create another directory with the Qumulo Core version as its name. For example:</p>
-
-    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code> gs://my-gcs-bucket-name/my-prefix/qumulo-core-install/7.6.0
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>gcloud services <span class="nb">enable </span>compute.googleapis.com firestore.googleapis.com <span class="se">\</span>
+  iam.googleapis.com secretmanager.googleapis.com storage.googleapis.com <span class="se">\</span>
+  <span class="nt">--project</span><span class="o">=</span>&lt;my-project-id&gt;
 </code></pre></div>    </div>
+  </li>
+  <li>
+    <p><strong>Subnetwork:</strong> You must have an existing subnetwork in your cluster’s region, with <a href="https://cloud.google.com/vpc/docs/configure-private-google-access">Private Google Access</a> enabled. The subnetwork can be in your cluster’s own project or in a Shared VPC host project.</p>
+
+    <div class="alert alert-warning" role="alert">
+<em class="fa fa-warning"></em> <strong>Important</strong><br>       <ul>
+        <li>It isn't possible to complete deployment without Private Google Access. The <code class="language-plaintext highlighter-rouge">qumulo-terraform-gcp</code> repository checks this configuration for every Terraform operation.</li>
+        <li>A subnetwork from a Shared VPC host project has additional prerequisites. For more information, see <a href="#shared-vpc">Using a Shared VPC Subnetwork</a>.</li>
+      </ul>
+    </div>
+
+    <p>To enable Private Google Access, run the <code class="language-plaintext highlighter-rouge">gcloud compute networks subnets update</code> command. For example:</p>
+
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>gcloud compute networks subnets update &lt;my-subnetwork-name&gt; <span class="se">\</span>
+  <span class="nt">--region</span><span class="o">=</span>&lt;my-region&gt; <span class="se">\</span>
+  <span class="nt">--enable-private-ip-google-access</span>
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p><strong>Region:</strong> Your region must have a sufficient Compute Engine quota for the machine family of your nodes and for a temporary Provisioner VM.</p>
 
     <div class="alert alert-success" role="alert">
-<span class="alert-title"><span class="fa fa-check-square-o"></span> <strong>Tip</strong></span><br> Make a new subdirectory for every new release of Qumulo Core.
+<span class="alert-title"><span class="fa fa-check-square-o"></span> <strong>Tip</strong></span><br> Because a quota shortage can look identical to a capacity shortage, we recommend checking your <a href="https://cloud.google.com/compute/resource-usage">quotas</a> before beginning deployment.
     </div>
   </li>
-  <li>
-    <p>Copy <code class="language-plaintext highlighter-rouge">qumulo-core.deb</code> or <code class="language-plaintext highlighter-rouge">qumulo-core.rpm</code> into the directory named after the Qumulo Core version (in this example, it is <code class="language-plaintext highlighter-rouge">7.5.0</code>).</p>
-  </li>
-  <li>
-    <p>Copy <code class="language-plaintext highlighter-rouge">qumulo-terraform-gcp-&lt;x.y&gt;.zip</code> to your Terraform environment and then decompress the file.</p>
-  </li>
-</ol>
+</ul>
 
-<h3 id="part-2-configure-the-persistent-storage">Part 2: Configure the Persistent Storage</h3>
-<p>To configure the persistent storage, you must specify storage configuration in the <code class="language-plaintext highlighter-rouge">backend.tf</code> and <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> files.</p>
+<h4 id="shared-vpc">Using a Shared VPC Subnetwork</h4>
+<p>Release v3.0 (and higher) of the <code class="language-plaintext highlighter-rouge">qumulo-terraform-gcp</code> repository can deploy your cluster into a subnetwork of a Shared VPC host project. Your cluster’s resources remain in your cluster’s own project (the service project).</p>
+
+<div class="alert alert-warning" role="alert">
+<em class="fa fa-warning"></em> <strong>Important</strong><br>   <ul>
+    <li>The Qumulo Terraform Provider doesn't create firewall rules for a Shared VPC deployment. The firewall rules must exist in the host project before your cluster's nodes start. Otherwise, cluster creation fails.</li>
+    <li>It isn't possible to deploy <a href="#configuring-neuralprotect">NeuralProtect</a> or <a href="#configuring-neuralsearch">NeuralSearch</a> for a cluster on a Shared VPC subnetwork.</li>
+  </ul>
+</div>
+
+<p>Before you begin deployment, ensure that your environment meets the following prerequisites:</p>
+
+<ul>
+  <li>
+    <p><strong>Service Project:</strong> Shared VPC is enabled on the host project, and your cluster’s project is attached to the host project as a service project.</p>
+  </li>
+  <li>
+    <p><strong>Service Account:</strong> Create the service account for your cluster’s nodes before deployment and specify it for the <code class="language-plaintext highlighter-rouge">service_account_email</code> variable.</p>
+  </li>
+  <li>
+    <p><strong>IAM Roles:</strong> Grant the <code class="language-plaintext highlighter-rouge">roles/compute.networkUser</code> role on the subnetwork to the principal that runs Terraform and to the service account for your cluster’s nodes.</p>
+  </li>
+  <li>
+    <p><strong>Firewall Rules:</strong> In the host project, create the firewall rules for your cluster. For the list of rules, see <a href="https://qumulo.github.io/terraform-provider-qumulo-cloud/gcp-project-prerequisites/">GCP Project Prerequisites</a> in the Qumulo Terraform Provider documentation.</p>
+  </li>
+  <li>
+    <p><strong>Connectivity:</strong> Private Google Access is enabled on the host project’s subnetwork, and the host project provides outbound Internet connectivity, for example through a Cloud NAT gateway.</p>
+  </li>
+  <li>
+    <p><strong>IP Addresses:</strong> The primary range of the subnetwork has enough available addresses for your cluster’s nodes and floating IP addresses.</p>
+  </li>
+</ul>
+
+<h3 id="tools-and-authentication">Tools and authentication</h3>
+<ul>
+  <li>Install the following tools:
+    <ul>
+      <li>Terraform 1.11 (or higher)</li>
+      <li>Git CLI</li>
+      <li>gcloud CLI</li>
+    </ul>
+  </li>
+  <li>
+    <p>Authenticate to the GCP API by using Application Default Credentials, for example by running the <code class="language-plaintext highlighter-rouge">gcloud auth application-default login</code> command.</p>
+
+    <div class="alert alert-warning" role="alert">
+<em class="fa fa-warning"></em> <strong>Important</strong><br> The principal that runs Terraform requires the following IAM roles:       <ul>
+        <li><code class="language-plaintext highlighter-rouge">roles/compute.admin</code> on the project</li>
+        <li><code class="language-plaintext highlighter-rouge">roles/datastore.owner</code> on the project</li>
+        <li><code class="language-plaintext highlighter-rouge">roles/resourcemanager.projectIamAdmin</code> on the project</li>
+        <li><code class="language-plaintext highlighter-rouge">roles/secretmanager.admin</code> on the project</li>
+        <li><code class="language-plaintext highlighter-rouge">roles/storage.admin</code> on the project</li>
+        <li><code class="language-plaintext highlighter-rouge">roles/compute.networkUser</code> on the subnetwork: Required only if you use a <a href="#shared-vpc">Shared VPC subnetwork</a></li>
+        <li><code class="language-plaintext highlighter-rouge">roles/iam.serviceAccountAdmin</code> on the project: Required only if you don't specify the <code class="language-plaintext highlighter-rouge">service_account_email</code> variable</li>
+        <li><code class="language-plaintext highlighter-rouge">roles/cloudkms.cryptoKeyEncrypterDecrypter</code> on the KMS key: Required only if you specify the <code class="language-plaintext highlighter-rouge">kms_key_name</code> variable</li>
+        <li><code class="language-plaintext highlighter-rouge">roles/compute.imageUser</code> on the image or its project: Required only if you specify a node or Provisioner image from a different project</li>
+      </ul>
+ For the full checklist and the roles of the node service account, see <a href="https://qumulo.github.io/terraform-provider-qumulo-cloud/gcp-project-prerequisites/">GCP Project Prerequisites</a> in the Qumulo Terraform Provider documentation.
+    </div>
+  </li>
+</ul>
+
+<h3 id="working-with-the-qumulo-terraform-gcp-repository">Working with the qumulo-terraform-gcp Repository</h3>
+<div class="alert alert-info" role="alert">
+<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> Existing clusters that used the previous deployment provisioning remain operational. For information about migrating your cluster to the new Terraform deployment method, see <a href="https://qumulo.github.io/terraform-provider-qumulo-cloud/adopt-legacy-cnq-cluster/">Adopt a Cluster Built by the Legacy CNQ Modules</a> in the Qumulo Terraform Provider documentation. To manage these clusters with their original Terraform configurations, see <a href="terraform-legacy.html">Deploying Cloud Native Qumulo on GCP with Legacy Terraform Configurations (Deprecated)</a>.
+</div>
+
+<p>The <a href="https://github.com/Qumulo/qumulo-terraform-gcp">qumulo-terraform-gcp</a> repository contains Terraform configurations that let you deploy the persistent storage and the compute cluster, with 1 or 3–24 nodes. These resources form the CNQ cluster, which has fully elastic compute and capacity.</p>
+
+<p>This deployment uses the <a href="https://qumulo.github.io/terraform-provider-qumulo-cloud/">Qumulo Terraform Provider</a>, which greatly simplifies Terraform operations by ensuring that:</p>
+<ul>
+  <li>Persistent storage and compute deploy together in a single Terraform workspace</li>
+  <li>Node operations use a single variable and a single <code class="language-plaintext highlighter-rouge">terraform apply</code> command</li>
+</ul>
+
+<p>For the full list of arguments, see the <a href="https://qumulo.github.io/terraform-provider-qumulo-cloud/resources/qumulo_filesystem_gcp/">qumulo_filesystem_gcp resource reference</a> in the Qumulo Terraform Provider documentation.</p>
+
+<h3 id="working-with-the-terraform-apply-command">Working with the terraform apply Command</h3>
+<p>This section explains the most common scenarios that cause the <code class="language-plaintext highlighter-rouge">terraform plan</code> and <code class="language-plaintext highlighter-rouge">terraform apply</code> commands to fail.</p>
+
+<div class="alert alert-info" role="alert">
+<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> Every Terraform execution plan for this repository shows that the <code class="language-plaintext highlighter-rouge">null_resource.private_google_access_is_false</code> resource must be replaced, and counts this replacement as <code class="language-plaintext highlighter-rouge">1 to add</code> and <code class="language-plaintext highlighter-rouge">1 to destroy</code>. This is expected behavior: The resource contains no infrastructure. The repository uses it to check Private Google Access on your subnetwork for every Terraform operation.
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Symptom</th>
+      <th>Potential Resolution</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>The plan fails with the <code class="language-plaintext highlighter-rouge">Private Google Access is required</code> error</td>
+      <td>Your subnetwork doesn't have Private Google Access enabled. Enable it as the <a href="#prerequisites">Prerequisites</a> describe and then run the command again.</td>
+    </tr>
+    <tr>
+      <td>The plan fails with the <code class="language-plaintext highlighter-rouge">Attempt to get attribute from null value</code> or <code class="language-plaintext highlighter-rouge">Missing map element</code> error for the <code class="language-plaintext highlighter-rouge">node_hooks_files</code> or <code class="language-plaintext highlighter-rouge">provisioner_hooks_files</code> variable</td>
+      <td>The <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file must contain both variables, each with the <code class="language-plaintext highlighter-rouge">pre_run_file</code>, <code class="language-plaintext highlighter-rouge">post_run_file</code>, and <code class="language-plaintext highlighter-rouge">override_file</code> keys. If you don't use hooks, leave all three keys set to <code class="language-plaintext highlighter-rouge">null</code>, as in the <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file in the repository.</td>
+    </tr>
+    <tr>
+      <td>The plan fails with the <code class="language-plaintext highlighter-rouge">Requested capacity exceeds instance capacity</code> error</td>
+      <td>Lower the <code class="language-plaintext highlighter-rouge">soft_capacity_limit_tb</code> value, add nodes, or specify a larger machine type. For more information, see <a href="#supported-machine-types">Supported Machine Types</a>.</td>
+    </tr>
+    <tr>
+      <td>The plan fails with the <code class="language-plaintext highlighter-rouge">Invalid node_count for multi-zone deployment</code> error</td>
+      <td>For a multi-zone deployment, set <code class="language-plaintext highlighter-rouge">node_count</code> to <code class="language-plaintext highlighter-rouge">3</code>, or to <code class="language-plaintext highlighter-rouge">5</code> or more. Alternatively, deploy your cluster in a single zone.</td>
+    </tr>
+    <tr>
+      <td>The command fails early in the process with an error that states that a service isn't enabled</td>
+      <td>Enable the APIs that the <a href="#prerequisites">Prerequisites</a> list and then run the command again.</td>
+    </tr>
+    <tr>
+      <td>The command fails with a permission error while it creates the service account for your cluster</td>
+      <td>Grant the <code class="language-plaintext highlighter-rouge">roles/iam.serviceAccountAdmin</code> role to the principal that runs Terraform, or specify an existing service account for the <code class="language-plaintext highlighter-rouge">service_account_email</code> variable.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="alert alert-success" role="alert">
+<em class="fa fa-check-square-o"></em> <strong>Tip</strong><br> If the <code class="language-plaintext highlighter-rouge">terraform apply</code> command fails for a reason not listed in this section, <a href="https://docs.qumulo.com/contacting-qumulo-care-team.html">contact the Qumulo Care Team</a> and include the following items with your request:   <ul>
+    <li>Your deployment's unique name</li>
+    <li>GCP project and region</li>
+    <li>Terraform version</li>
+    <li><code class="language-plaintext highlighter-rouge">qumulo-terraform-gcp</code> repository release version</li>
+    <li>Any relevant Cloud Logging entries</li>
+  </ul>
+</div>
+
+<h3 id="how-the-provisioner-works">Working with the Provisioner</h3>
+<p>The Provisioner is a temporary GCE VM (<code class="language-plaintext highlighter-rouge">e2-standard-4</code> by default) that configures your Qumulo cluster. The Terraform Provider launches it during cluster creation, scaling, and node replacement operations.</p>
+
+<p>To monitor the Provisioner’s status, watch the Terraform operations in your terminal or inspect the Provisioner’s entries in Cloud Logging, for your deployment’s project.</p>
+
+<h4 id="monitor-provisioner-status">Viewing the Provisioner Log</h4>
+<p>The <code class="language-plaintext highlighter-rouge">provisioner_log</code> output of the <code class="language-plaintext highlighter-rouge">terraform apply</code> command is a link to a Cloud Logging query for your deployment’s Provisioner.</p>
+
+<div class="alert alert-success" role="alert">
+<span class="alert-title"><span class="fa fa-check-square-o"></span> <strong>Tip</strong></span><br> To find your deployment’s unique name, run the <code class="language-plaintext highlighter-rouge">terraform output deployment_unique_name</code> command.
+</div>
 
 <ol>
   <li>
-    <p>Navigate to the <code class="language-plaintext highlighter-rouge">persistent-storage</code> directory and edit the <code class="language-plaintext highlighter-rouge">backend.tf</code> file:</p>
-
-    <ul>
-      <li>
-        <p>To use remote storage, take the following steps:</p>
-
-        <ol>
-          <li>
-            <p>Set the <code class="language-plaintext highlighter-rouge">bucket</code> variable to the name of your GCS bucket.</p>
-          </li>
-          <li>
-            <p>Set the <code class="language-plaintext highlighter-rouge">prefix</code> variable to the your GCS bucket prefix.</p>
-          </li>
-        </ol>
-      </li>
-      <li>
-        <p>To use local storage, comment out the entire <code class="language-plaintext highlighter-rouge">terraform</code> section.</p>
-      </li>
-    </ul>
+    <p>Run the <code class="language-plaintext highlighter-rouge">terraform output provisioner_log</code> command and open the link, or log in to the GCP Console and click <strong>Logging &gt; Logs Explorer</strong>.</p>
   </li>
   <li>
-    <p>Edit the <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file:</p>
+    <p>If the Logs Explorer doesn’t show the query, enter the following query and specify your deployment’s unique name.</p>
 
-    <ul>
-      <li>
-        <p>To store the Terraform state remotely, take the following steps:</p>
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>SEARCH("`&lt;deployment_unique_name&gt;-provisioner`")
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Click <strong>Run query</strong>.</p>
+  </li>
+</ol>
 
-        <ol>
-          <li>
-            <p>Set the <code class="language-plaintext highlighter-rouge">tf_persistent_storage_backend_type</code> variable to <code class="language-plaintext highlighter-rouge">gcs</code>.</p>
-          </li>
-          <li>
-            <p>Set the <code class="language-plaintext highlighter-rouge">tf_persistent_storage_backend_bucket</code> variable to the name of your GCS bucket.</p>
-          </li>
-          <li>
-            <p>Set the <code class="language-plaintext highlighter-rouge">tf_persistent_storage_backend_prefix</code> variable to your GCS bucket prefix.</p>
-          </li>
-        </ol>
-      </li>
-      <li>
-        <p>To store the Terraform state locally, set the <code class="language-plaintext highlighter-rouge">tf_persistent_storage_backend_type</code> variable to <code class="language-plaintext highlighter-rouge">local</code>.</p>
+<h2 id="deploy-your-qumulo-cluster">Part 1: Deploying Your Qumulo Cluster</h2>
+<p>This section explains how to prepare the required files, configure your deployment, and create the resources necessary for your Qumulo cluster.</p>
 
-        <div class="alert alert-warning" role="alert">
-<span class="alert-title"><span class="fa fa-warning"></span> <strong>Important</strong></span><br> For production deployments, we don’t recommend storing the Terraform state locally. Instead, use the S3 backend and enable versioning on the state bucket. This configuration makes it possible to recover a previous state file if a particular state becomes corrupted or gets overwritten.
-        </div>
-      </li>
-    </ul>
+<h3 id="prepare-the-required-files">Step 1: Prepare the Required Files</h3>
+<p>During the following process, Terraform downloads the Qumulo Terraform Provider from Qumulo’s registry. Later, the Terraform Provider installs Qumulo Core on your cluster’s nodes.</p>
+
+<ol>
+  <li>
+    <p>Clone the <code class="language-plaintext highlighter-rouge">qumulo-terraform-gcp</code> repository, then check out the tag for a specific release.</p>
+
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git clone https://github.com/Qumulo/qumulo-terraform-gcp.git
+<span class="nb">cd </span>qumulo-terraform-gcp
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>To understand the deployment variables, review the <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> and <code class="language-plaintext highlighter-rouge">README</code> files.</p>
+  </li>
+</ol>
+
+<h3 id="configure-the-deployment">Step 2: Configure the Deployment</h3>
+<ol>
+  <li>
+    <p>Create a GCS bucket for the Terraform state and enable Object Versioning for the bucket. For example:</p>
+
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>gcloud storage buckets create gs://my-bucket-for-state <span class="se">\</span>
+  <span class="nt">--project</span><span class="o">=</span>&lt;my-project-id&gt; <span class="se">\</span>
+  <span class="nt">--location</span><span class="o">=</span>us-west1 <span class="se">\</span>
+  <span class="nt">--uniform-bucket-level-access</span>
+</code></pre></div>    </div>
+
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>gcloud storage buckets update gs://my-bucket-for-state <span class="nt">--versioning</span>
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Edit the <code class="language-plaintext highlighter-rouge">backend.tf</code> file and specify the name of the GCS bucket. For example:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>terraform {
+  backend "gcs" {
+    bucket = "my-bucket-for-state"
+    prefix = "tf-state/cnq"
+  }
+}
+</code></pre></div>    </div>
+
+    <div class="alert alert-warning" role="alert">
+<em class="fa fa-warning"></em> <strong>Important</strong><br>       <ul>
+        <li>We don't recommend making further changes to this part of the configuration.</li>
+        <li>For production deployments, we don't recommend storing the Terraform state locally. Instead, use the GCS backend and enable Object Versioning for the state bucket. This configuration makes it possible to recover a previous state file if a particular state becomes corrupted or gets overwritten.</li>
+        <li>Because the Terraform state for this repository can contain credentials, restrict access to the state bucket. For more information, see <a href="#storing-credentials-secret-manager">Storing Credentials in Secret Manager</a>.</li>
+        <li>To use a local state instead, comment out the entire <code class="language-plaintext highlighter-rouge">terraform</code> block.</li>
+      </ul>
+    </div>
   </li>
   <li>
     <p>Run the <code class="language-plaintext highlighter-rouge">terraform init</code> command.</p>
 
-    <p>Terraform prepares the environment and displays the message <code class="language-plaintext highlighter-rouge">Terraform has been successfully initialized!</code></p>
+    <p>Terraform prepares the environment, downloads the Qumulo Terraform Provider from Qumulo’s registry, verifies its GPG-signed checksums, and displays the message <code class="language-plaintext highlighter-rouge">Terraform has been successfully initialized!</code></p>
+
+    <div class="alert alert-info" role="alert">
+<em class="fa fa-info-circle"></em> <strong>Note</strong><br>       <ul>
+        <li>The <code class="language-plaintext highlighter-rouge">terraform init</code> command reports that the Qumulo Terraform Provider is self-signed. This is expected for instances of the Terraform Provider which are hosted outside <code class="language-plaintext highlighter-rouge">registry.terraform.io</code> and isn't a security issue; Terraform still performs full signature and checksum verification. For more information, see <a target="_blank" href="https://qumulo.github.io/terraform-provider-qumulo-cloud/installation-trust/">Installation and Trust</a> in the Qumulo Terraform Provider documentation.</li>
+        <li>If the <code class="language-plaintext highlighter-rouge">terraform init</code> command can't reach the Terraform Provider's registry, allow outbound HTTPS to <code class="language-plaintext highlighter-rouge">qumulo-terraform-registry.s3.us-east-1.amazonaws.com</code>.</li>
+      </ul>
+    </div>
   </li>
   <li>
-    <p>Edit the <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file.</p>
-
-    <ol>
-      <li>
-        <p>Specify the <code class="language-plaintext highlighter-rouge">deployment_name</code> and the correct <code class="language-plaintext highlighter-rouge">gcp_region</code> for your cluster’s persistent storage.</p>
-      </li>
-      <li>
-        <p>Set the <code class="language-plaintext highlighter-rouge">soft_capacity_limit</code> to <code class="language-plaintext highlighter-rouge">500</code> (or higher).</p>
-
-        <div class="alert alert-info" role="alert">
-<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> This value specifies the initial capacity limit of your Qumulo clusters (in TB). It is possible to increase this limit at any time.
-        </div>
-      </li>
-    </ol>
-  </li>
-</ol>
-
-<h3 id="part-3-create-the-necessary-resources">Part 3: Create the Necessary Resources</h3>
-<ol>
-  <li>
-    <p>To authenticate to your GCP account, use the <code class="language-plaintext highlighter-rouge">gcloud</code> CLI.</p>
-  </li>
-  <li>
-    <p>Run the <code class="language-plaintext highlighter-rouge">terraform apply</code> command.</p>
-  </li>
-  <li>
-    <p>Review the Terraform execution plan and then enter <code class="language-plaintext highlighter-rouge">yes</code>.</p>
-
-    <p>Terraform creates resources according to the execution plan and displays:</p>
+    <p>Edit the <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file and specify the following required values for your deployment:</p>
 
     <ul>
       <li>
-        <p>The names of the created GCS buckets</p>
+        <p><strong>Basic Details:</strong> <code class="language-plaintext highlighter-rouge">deployment_name</code> (2–16 characters: letters, digits, and interior hyphens), <code class="language-plaintext highlighter-rouge">project_id</code>, and the <code class="language-plaintext highlighter-rouge">region</code> for your cluster</p>
       </li>
       <li>
-        <p>Your deployment’s unique name</p>
+        <p><strong>Networking:</strong> <code class="language-plaintext highlighter-rouge">subnetwork</code> and <code class="language-plaintext highlighter-rouge">availability_zones</code></p>
+
+        <ul>
+          <li>
+            <p><strong>Single-Zone Deployment:</strong> Specify 1 zone</p>
+          </li>
+          <li>
+            <p><strong>Multi-Zone Deployment:</strong> Specify 3 unique zones in your cluster’s region.</p>
+
+            <div class="alert alert-info" role="alert">
+<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> Because 2 zones can’t form a majority quorum, it isn’t possible to deploy across 2 zones.
+            </div>
+          </li>
+          <li>
+            <p><strong>Shared VPC Deployment:</strong> Specify your cluster’s project (the service project) for <code class="language-plaintext highlighter-rouge">project_id</code> and specify <code class="language-plaintext highlighter-rouge">subnetwork</code> in the <code class="language-plaintext highlighter-rouge">projects/&lt;host-project-id&gt;/regions/&lt;region&gt;/subnetworks/&lt;subnetwork-name&gt;</code> format. For more information, see <a href="#shared-vpc">Using a Shared VPC Subnetwork</a>.</p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p><strong>Cluster Configuration:</strong> <code class="language-plaintext highlighter-rouge">machine_type</code> and <code class="language-plaintext highlighter-rouge">node_count</code> (1, or 3–24). See <a href="#supported-machine-types">Supported Machine Types</a>.</p>
+
+        <div class="alert alert-info" role="alert">
+<em class="fa fa-info-circle"></em> <strong>Note</strong><br>           <ul>
+            <li>A 4-node cluster can support only a single-zone deployment.</li>
+            <li>Because a 2-node cluster is unsupported and a 4-node cluster is single-zone only, a multi-zone deployment requires 3 nodes, or 5 or more nodes.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <p><strong>Floating IP Addresses:</strong> To use the default configuration, leave <code class="language-plaintext highlighter-rouge">floating_ip_count</code> at <code class="language-plaintext highlighter-rouge">12</code>. Alternatively, specify a value from <code class="language-plaintext highlighter-rouge">3</code> to <code class="language-plaintext highlighter-rouge">100</code>, or specify <code class="language-plaintext highlighter-rouge">0</code> to deploy without floating IP addresses.</p>
+
+        <div class="alert alert-info" role="alert">
+<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> If the value that you specify is lower than your <code class="language-plaintext highlighter-rouge">node_count</code> value, the repository creates one floating IP address for each node.
+        </div>
+      </li>
+      <li>
+        <p><strong>Soft Capacity Limit:</strong> If you don’t use the default limit (2,000 TB for each node, up to 10,000 TB), specify <code class="language-plaintext highlighter-rouge">soft_capacity_limit_tb</code> (50–10,000) to set the initial capacity limit of your Qumulo cluster (in TB).</p>
+
+        <div class="alert alert-info" role="alert">
+<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> It is possible to increase this limit at any time, but not to decrease it.
+        </div>
+      </li>
+      <li>
+        <p><strong>Cluster / Active Directory Name:</strong> <code class="language-plaintext highlighter-rouge">cluster_name</code> (2–15 characters)</p>
+      </li>
+      <li>
+        <p><strong>Product Type:</strong> <code class="language-plaintext highlighter-rouge">cluster_product_type</code></p>
+
+        <ul>
+          <li>
+            <p><strong>Frequently Accessed Data:</strong> Specify <code class="language-plaintext highlighter-rouge">HOT</code></p>
+          </li>
+          <li>
+            <p><strong>Archival Data:</strong> Specify <code class="language-plaintext highlighter-rouge">COLD</code></p>
+
+            <div class="alert alert-info" role="alert">
+<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> It isn’t possible to change the product type after you create your cluster.
+            </div>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p><strong>Client Access:</strong> <code class="language-plaintext highlighter-rouge">allow_cidrs</code></p>
+
+        <ul>
+          <li>
+            <p><strong>Cluster Subnetwork Only:</strong> Don’t enter a value</p>
+          </li>
+          <li>
+            <p><strong>Additional Networks:</strong> Specify the CIDR blocks of your client and management networks. The repository always adds the CIDR block of your cluster’s subnetwork.</p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p><strong>Labels:</strong> In <code class="language-plaintext highlighter-rouge">labels</code>, replace the example values with your own, or specify <code class="language-plaintext highlighter-rouge">null</code>. Label keys and values can contain only lowercase letters, numbers, hyphens, and underscores.</p>
+      </li>
+      <li>
+        <p><strong>Qumulo Core Version:</strong> <code class="language-plaintext highlighter-rouge">cluster_version</code></p>
+
+        <ul>
+          <li>
+            <p><strong>Specific Release:</strong> Specify <code class="language-plaintext highlighter-rouge">7.11.0</code> (or higher)</p>
+          </li>
+          <li>
+            <p><strong>Latest Release:</strong> Don’t enter a value</p>
+          </li>
+        </ul>
       </li>
     </ul>
+  </li>
+  <li>
+    <p>Specify the administrator password for the <code class="language-plaintext highlighter-rouge">admin_pwd_or_secrets_name</code> variable. This variable accepts a plain-text value or the resource name of a Secret Manager secret. For more information, see <a href="#storing-credentials-secret-manager">Storing Credentials in Secret Manager</a>.</p>
 
-    <p>For example:</p>
-
-    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>persistent_storage_bucket_names = tolist([
-  "ab5cdefghij-my-deployment-klmnopqr9st-qps-1",
-  "ab4cdefghij-my-deployment-klmnopqr8st-qps-2",
-  "ab3cdefghij-my-deployment-klmnopqr7st-qps-3",
-  ...
-  "ab2cdefghij-my-deployment-klmnopqr6st-qps-16"
-])
-deployment_unique_name = "mydeploymentname-ABCDE01EG2H"
-</code></pre></div>    </div>
+    <div class="alert alert-info" role="alert">
+<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> The password must have 8–128 characters and include at least one uppercase letter, one lowercase letter, and one number or special character.
+    </div>
+  </li>
+  <li>
+    <p>Specify the <a href="#qumulo-nexus">Nexus API token</a> for the <code class="language-plaintext highlighter-rouge">nexus_api_token_or_secrets_name</code> variable. This variable accepts a plain-text value or the resource name of a Secret Manager secret. For more information, see <a href="#storing-credentials-secret-manager">Storing Credentials in Secret Manager</a>.</p>
+  </li>
+  <li>
+    <p>(Optional) To deploy NeuralProtect or NeuralSearch together with your cluster, configure the variables that <a href="#configuring-neuralprotect">Configuring NeuralProtect</a> and <a href="#configuring-neuralsearch">Configuring NeuralSearch</a> describe.</p>
   </li>
 </ol>
 
-<h2 id="deploy-cluster-compute-and-cache-resources">Step 2: Deploying Cluster Compute and Cache Resources</h2>
-<p>This section explains how to deploy compute and cache resources for a Qumulo cluster by using a Ubuntu image and the Qumulo Core <code class="language-plaintext highlighter-rouge">.deb</code> installer.</p>
+<h4 id="supported-machine-types">Supported Machine Types</h4>
 
-<h3 id="recommendations">Recommendations</h3>
-<div class="alert alert-warning" role="alert">
-<span class="alert-title"><span class="fa fa-warning"></span> <strong>Important</strong></span><br> We strongly recommend reviewing the following recommendations before beginning this process.
+<p>The following table lists the <em>machine types</em> (combinations of a <em>machine family</em> and a <em>machine size</em>, such as <code class="language-plaintext highlighter-rouge">z3-highmem-8-highlssd</code>) that the Qumulo Terraform Provider accepts for the <code class="language-plaintext highlighter-rouge">machine_type</code> variable. For more information, see the <a target="_blank" href="https://qumulo.github.io/terraform-provider-qumulo-cloud/gcp-instance-types/">full list of supported machine types and their capacity for each node</a> in the Qumulo Terraform Provider documentation.</p>
+
+<div class="alert alert-success" role="alert">
+<span class="alert-title"><span class="fa fa-check-square-o"></span> <strong>Tip</strong></span><br> We recommend the <code class="language-plaintext highlighter-rouge">z3-highmem</code> machine family. The <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file in the repository uses <code class="language-plaintext highlighter-rouge">z3-highmem-8-highlssd</code>.
 </div>
+
+<div class="alert alert-warning" role="alert">
+<em class="fa fa-warning"></em> <strong>Important</strong><br>   <ul>
+    <li>Any <em>machine type</em> outside of the <a target="_blank" href="https://qumulo.github.io/terraform-provider-qumulo-cloud/gcp-instance-types/">full list of supported machine types and their capacity for each node</a> causes plan validation to fail.</li>
+    <li>The soft capacity limit of your cluster can't exceed the capacity for each node multiplied by your node count.</li>
+    <li>Changing the <code class="language-plaintext highlighter-rouge">machine_type</code> after deployment replaces the cluster's nodes within the existing deployment. For more information, see <a href="#changing-the-machine-type">Changing the Machine Type of a CNQ on GCP Cluster</a>.</li>
+  </ul>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Machine Family</th>
+      <th>Machine Types</th>
+      <th>Local SSD Read-Cache Disks</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>z3-highmem</code></td>
+      <td>
+        <ul>
+          <li><code>z3-highmem-8-highlssd</code></li>
+          <li><code>z3-highmem-14-standardlssd</code></li>
+          <li><code>z3-highmem-16-highlssd</code></li>
+          <li><code>z3-highmem-22-standardlssd</code></li>
+          <li><code>z3-highmem-22-highlssd</code></li>
+          <li><code>z3-highmem-32-highlssd</code></li>
+          <li><code>z3-highmem-44-standardlssd</code></li>
+          <li><code>z3-highmem-44-highlssd</code></li>
+          <li><code>z3-highmem-88-standardlssd</code></li>
+          <li><code>z3-highmem-88-highlssd</code></li>
+        </ul>
+      </td>
+      <td>None attached separately (the machine type includes local SSD)</td>
+    </tr>
+    <tr>
+      <td><code>n2-highmem</code></td>
+      <td>
+        <ul>
+          <li><code>n2-highmem-8</code></li>
+          <li><code>n2-highmem-16</code></li>
+          <li><code>n2-highmem-32</code></li>
+          <li><code>n2-highmem-48</code></li>
+        </ul>
+      </td>
+      <td rowspan="2">From <code>4</code> to <code>24</code> disks that the Terraform Provider attaches, depending on the machine size</td>
+    </tr>
+    <tr>
+      <td><code>n2d-highmem</code></td>
+      <td>
+        <ul>
+          <li><code>n2d-highmem-8</code></li>
+          <li><code>n2d-highmem-16</code></li>
+          <li><code>n2d-highmem-32</code></li>
+          <li><code>n2d-highmem-48</code></li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="storing-credentials-secret-manager">Storing Credentials in Secret Manager</h4>
+<p>The <code class="language-plaintext highlighter-rouge">admin_pwd_or_secrets_name</code> and <code class="language-plaintext highlighter-rouge">nexus_api_token_or_secrets_name</code> variables accept the resource name of a Secret Manager secret, in the <code class="language-plaintext highlighter-rouge">projects/&lt;project-id&gt;/secrets/&lt;secret-id&gt;</code> format. Store each credential in its own secret.</p>
+
+<div class="alert alert-warning" role="alert">
+<em class="fa fa-warning"></em> <strong>Important</strong><br>   <ul>
+    <li>Store only the credential itself as the value of each secret. The <code class="language-plaintext highlighter-rouge">qumulo-terraform-gcp</code> repository uses the entire value of the secret as the credential and doesn't read key/value pairs or JSON.</li>
+    <li>Don't include a trailing newline character in the value of the secret.</li>
+    <li>The repository reads the latest version of each secret for every Terraform operation. To use a specific version, append <code class="language-plaintext highlighter-rouge">/versions/&lt;version&gt;</code> to the resource name.</li>
+    <li>The Qumulo Terraform Provider never writes the administrator password to the Terraform state. However, when you specify the resource name of a secret, Terraform reads the secret by using a data source and records the value of the secret in the Terraform state. Restrict access to your Terraform state bucket.</li>
+  </ul>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Variable</th>
+      <th>Secret Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">admin_pwd_or_secrets_name</code></td>
+      <td>The administrator password for your Qumulo cluster</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">nexus_api_token_or_secrets_name</code></td>
+      <td>Your <a href="#qumulo-nexus">Nexus API token</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>To create the secrets by using the gcloud CLI, run the <code class="language-plaintext highlighter-rouge">gcloud secrets create</code> command for each credential. For example:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">printf</span> <span class="s1">'%s'</span> <span class="s1">'&lt;my-admin-password&gt;'</span> | gcloud secrets create my-deployment-admin-password <span class="se">\</span>
+  <span class="nt">--project</span><span class="o">=</span>&lt;my-project-id&gt; <span class="se">\</span>
+  <span class="nt">--replication-policy</span><span class="o">=</span>automatic <span class="se">\</span>
+  <span class="nt">--data-file</span><span class="o">=</span>-
+</code></pre></div></div>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">printf</span> <span class="s1">'%s'</span> <span class="s1">'&lt;my-nexus-api-token&gt;'</span> | gcloud secrets create my-deployment-nexus-api-token <span class="se">\</span>
+  <span class="nt">--project</span><span class="o">=</span>&lt;my-project-id&gt; <span class="se">\</span>
+  <span class="nt">--replication-policy</span><span class="o">=</span>automatic <span class="se">\</span>
+  <span class="nt">--data-file</span><span class="o">=</span>-
+</code></pre></div></div>
+
+<p>Specify the resource name of each secret for the corresponding variable in the <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file. For example:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>admin_pwd_or_secrets_name       = "projects/&lt;my-project-id&gt;/secrets/my-deployment-admin-password"
+nexus_api_token_or_secrets_name = "projects/&lt;my-project-id&gt;/secrets/my-deployment-nexus-api-token"
+</code></pre></div></div>
+
+<h4 id="configuring-neuralprotect">Configuring NeuralProtect</h4>
+<p>NeuralProtect detects ransomware and other threats in near real time. The <code class="language-plaintext highlighter-rouge">qumulo-terraform-gcp</code> repository can deploy the NeuralProtect appliance as a single GCE VM in your cluster’s subnetwork. You configure and monitor NeuralProtect in Qumulo Nexus. For more information, see <a href="/qumulo-nexus-configuration-guide/neuralprotect/neuralprotect-in-qumulo-nexus.html">NeuralProtect in Qumulo Nexus</a>.</p>
+
+<div class="alert alert-warning" role="alert">
+<em class="fa fa-warning"></em> <strong>Important</strong><br>   <ul>
+    <li>Additional charges apply for NeuralProtect.</li>
+    <li>Because Terraform creates a role-based access control (RBAC) role on your Qumulo cluster for NeuralProtect, the machine that runs Terraform must be able to connect to your cluster on TCP port 8000. If the machine can reach only the GCP APIs, the NeuralProtect deployment fails.</li>
+    <li>NeuralProtect requires a stable address for your cluster: Deploy your cluster with floating IP addresses, or specify a DNS name for your cluster in the <code class="language-plaintext highlighter-rouge">cluster_dns_name</code> variable.</li>
+    <li>The user of your <a href="#qumulo-nexus">Nexus API token</a> requires the <strong>Threat Detection System Configurer</strong> role, in addition to the <strong>Client View</strong> role.</li>
+    <li>It isn't possible to deploy NeuralProtect for a cluster on a <a href="#shared-vpc">Shared VPC subnetwork</a>.</li>
+    <li>The appliance requires outbound HTTPS connectivity to the Qumulo Nexus API and to the GCP APIs. At first boot, the appliance downloads and installs its software.</li>
+  </ul>
+</div>
+
+<p>To deploy NeuralProtect, edit the <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file and specify the following values:</p>
 
 <ul>
   <li>
-    <p>Provisioning completes successfully when the Provisioner shuts down automatically. If the Provisioner doesn’t shut down, the provisioning cycle has failed and you must troubleshoot it. To monitor the Provisioner’s status, you can watch the Terraform operations in your terminal or <a href="#monitor-provisioner-status">monitor the Provisioner in the GCP Console</a>.</p>
+    <p><strong>Deployment:</strong> Set <code class="language-plaintext highlighter-rouge">np_provision</code> to <code class="language-plaintext highlighter-rouge">true</code>.</p>
   </li>
   <li>
-    <p>The first variable in the example configuration files in the <code class="language-plaintext highlighter-rouge">qumulo-terraform-gcp</code> repository is <code class="language-plaintext highlighter-rouge">deployment_name</code>. To help avoid conflicts between resource labels and other deployment components, Terraform ignores the <code class="language-plaintext highlighter-rouge">deployment_name</code> value and generates a <code class="language-plaintext highlighter-rouge">deployment_unique_name</code> variable. Terraform appends a random, alphanumeric value to the variable and then tags all future resources with this value. The <code class="language-plaintext highlighter-rouge">deployment_unique_name</code> variable never changes during subsequent Terraform deployments.</p>
+    <p><strong>Machine Type:</strong> Specify the GCE machine type for the NeuralProtect appliance in <code class="language-plaintext highlighter-rouge">np_machine_type</code>, for example <code class="language-plaintext highlighter-rouge">n4d-standard-16</code>.</p>
   </li>
   <li>
-    <p>If you plan to deploy multiple Qumulo clusters, give the <code class="language-plaintext highlighter-rouge">q_cluster_name</code> variable a unique name for each cluster.</p>
+    <p><strong>Deletion Protection:</strong> To enable deletion protection for the appliance VM, leave <code class="language-plaintext highlighter-rouge">np_deletion_protection</code> set to <code class="language-plaintext highlighter-rouge">true</code>.</p>
+
+    <div class="alert alert-info" role="alert">
+<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> To delete a protected appliance, set <code class="language-plaintext highlighter-rouge">np_deletion_protection</code> to <code class="language-plaintext highlighter-rouge">false</code> and run the <code class="language-plaintext highlighter-rouge">terraform apply</code> command before you run the <code class="language-plaintext highlighter-rouge">terraform destroy</code> command.
+    </div>
   </li>
 </ul>
 
-<h3 id="part-1-to-deploy-the-cluster-compute-and-cache-resources">Part 1: To Deploy the Cluster Compute and Cache Resources</h3>
+<p>After deployment, to view the NeuralProtect dashboard, log in to Qumulo Nexus, select your cluster, and then click the <strong>Threat Detection</strong> tab.</p>
+
+<h4 id="configuring-neuralsearch">Configuring NeuralSearch</h4>
+<p>NeuralSearch indexes the files on your Qumulo cluster and provides a Web UI for searching them. The <code class="language-plaintext highlighter-rouge">qumulo-terraform-gcp</code> repository can deploy the NeuralSearch appliance as a single GCE VM in your cluster’s subnetwork.</p>
+
+<div class="alert alert-warning" role="alert">
+<em class="fa fa-warning"></em> <strong>Important</strong><br>   <ul>
+    <li>At first boot, the appliance requires outbound HTTPS connectivity (for example, through a Cloud NAT gateway) to the following endpoints. If any endpoint is unreachable, the <code class="language-plaintext highlighter-rouge">terraform apply</code> command waits until the <code class="language-plaintext highlighter-rouge">provider_timeout_minutes</code> value elapses.       <ul>
+        <li><code class="language-plaintext highlighter-rouge">qumulo-neuralsearch.s3.us-west-2.amazonaws.com</code></li>
+        <li><code class="language-plaintext highlighter-rouge">get.docker.com</code></li>
+        <li><code class="language-plaintext highlighter-rouge">download.docker.com</code></li>
+        <li><code class="language-plaintext highlighter-rouge">public.ecr.aws</code></li>
+        <li>Ubuntu package mirrors</li>
+        <li>The Google APIs (through a Cloud NAT gateway or Private Google Access)</li>
+      </ul>
+    </li>
+    <li>The appliance must be able to reach your cluster on TCP port 8000 and over NFS. The default <code class="language-plaintext highlighter-rouge">allow_cidrs</code> configuration permits this traffic because it always includes the CIDR block of your cluster's subnetwork.</li>
+    <li>The appliance uses a 1 TiB boot disk: <code class="language-plaintext highlighter-rouge">hyperdisk-balanced</code> for fourth-generation (and newer) machine series such as <code class="language-plaintext highlighter-rouge">n4d</code>, and <code class="language-plaintext highlighter-rouge">pd-ssd</code> for earlier machine series such as <code class="language-plaintext highlighter-rouge">n2d</code>. GCP bills this disk for as long as the appliance exists.</li>
+    <li>It isn't possible to deploy NeuralSearch for a cluster on a <a href="#shared-vpc">Shared VPC subnetwork</a>.</li>
+    <li>It isn't possible to import a NeuralSearch appliance by using the <code class="language-plaintext highlighter-rouge">terraform import</code> command.</li>
+  </ul>
+</div>
+
+<div class="alert alert-info" role="alert">
+<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> NeuralSearch follows the <code class="language-plaintext highlighter-rouge">deletion_protection</code> variable for your cluster because NeuralSearch stores its index on your Qumulo cluster.
+</div>
+
+<p>To deploy NeuralSearch, edit the <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file and specify the following values:</p>
+
+<ul>
+  <li>
+    <p><strong>Deployment:</strong> Set <code class="language-plaintext highlighter-rouge">ns_provision</code> to <code class="language-plaintext highlighter-rouge">true</code>.</p>
+  </li>
+  <li>
+    <p><strong>Machine Type:</strong> Specify the GCE machine type for the NeuralSearch appliance in <code class="language-plaintext highlighter-rouge">ns_machine_type</code>. The <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file in the repository uses <code class="language-plaintext highlighter-rouge">n4d-standard-16</code>. If you specify <code class="language-plaintext highlighter-rouge">null</code>, the Qumulo Terraform Provider uses <code class="language-plaintext highlighter-rouge">n2d-standard-16</code>.</p>
+  </li>
+  <li>
+    <p><strong>Web UI Access:</strong> Specify the CIDR blocks that can reach the NeuralSearch Web UI on TCP port 443 in <code class="language-plaintext highlighter-rouge">ns_allow_cidrs</code>. If you don’t specify a value, only the CIDR block of your cluster’s subnetwork can reach the Web UI. To reach the Web UI from outside the subnetwork, add the ranges of your other subnetworks, peered VPCs, Cloud VPN, or Cloud Interconnect.</p>
+  </li>
+</ul>
+
+<p>After deployment, take the following steps to access NeuralSearch:</p>
+
 <ol>
   <li>
-    <p>Edit the <code class="language-plaintext highlighter-rouge">provider.tf</code> file:</p>
+    <p>In a browser, open the URL from the <code class="language-plaintext highlighter-rouge">neuralsearch_ui_url</code> Terraform output.</p>
 
-    <ul>
-      <li>
-        <p>To store the Terraform state remotely, add the name of a GCS bucket to the sections that begin with <code class="language-plaintext highlighter-rouge">backend "gcp" {</code> and <code class="language-plaintext highlighter-rouge">data "terraform_remote_state" "persistent_storage_gcs" {</code>.</p>
-      </li>
-      <li>
-        <p>To store the Terraform state locally, comment the sections that begin with <code class="language-plaintext highlighter-rouge">backend "gcp" {</code> and <code class="language-plaintext highlighter-rouge">data "terraform_remote_state" "persistent_storage_gcs" {</code> and uncomment the section that contains <code class="language-plaintext highlighter-rouge">backend = "local"</code>.</p>
-
-        <div class="alert alert-warning" role="alert">
-<span class="alert-title"><span class="fa fa-warning"></span> <strong>Important</strong></span><br> For production deployments, we don’t recommend storing the Terraform state locally. Instead, use the S3 backend and enable versioning on the state bucket. This configuration makes it possible to recover a previous state file if a particular state becomes corrupted or gets overwritten.
-        </div>
-      </li>
-    </ul>
+    <div class="alert alert-info" role="alert">
+<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> The appliance uses a self-signed certificate. Your browser displays a certificate warning.
+    </div>
   </li>
   <li>
-    <p>Navigate to the <code class="language-plaintext highlighter-rouge">qumulo-terraform-gcp-&lt;x.y&gt;/compute</code> directory and then run the <code class="language-plaintext highlighter-rouge">terraform init</code> command.</p>
+    <p>In the first-boot setup wizard, enter your cluster’s REST API endpoint (for example, <code class="language-plaintext highlighter-rouge">https://&lt;cluster-ip&gt;:8000</code>), an API key, and the NFS export host.</p>
 
-    <p>Terraform prepares the environment and displays the message <code class="language-plaintext highlighter-rouge">Terraform has been successfully initialized!</code></p>
+    <div class="alert alert-info" role="alert">
+<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> Terraform doesn’t pass cluster credentials to the appliance. NeuralSearch stores its index on your cluster, in the <code class="language-plaintext highlighter-rouge">/.neuralsearch</code> NFS export.
+    </div>
   </li>
   <li>
-    <p>Edit the <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file and specify the values for all variables.</p>
+    <p>Sign in by using a Qumulo cluster account with the Administrators or Observers role.</p>
+  </li>
+</ol>
 
-    <p>For more information, see <code class="language-plaintext highlighter-rouge">README.pdf</code> in <code class="language-plaintext highlighter-rouge">qumulo-terraform-gcp-&lt;x.y&gt;.zip</code>.</p>
+<h3 id="create-the-necessary-resources">Step 3: Create the Necessary Resources</h3>
+<div class="alert alert-warning" role="alert">
+<em class="fa fa-warning"></em> <strong>Important</strong><br>   <ul>
+    <li>The repository applies the <code class="language-plaintext highlighter-rouge">provider_timeout_minutes</code> value to the creation, update, and deletion of your cluster. The default value is <code class="language-plaintext highlighter-rouge">30</code>.</li>
+    <li>If an operation requires more time, increase the <code class="language-plaintext highlighter-rouge">provider_timeout_minutes</code> value and re-run the <code class="language-plaintext highlighter-rouge">terraform apply</code> command.</li>
+    <li>The Terraform Provider doesn't move your deployment to different zones or to a different region. To relocate your deployment by replacing the cluster's nodes, change the <code class="language-plaintext highlighter-rouge">availability_zones</code> variable and re-run the <code class="language-plaintext highlighter-rouge">terraform apply</code> command.</li>
+  </ul>
+</div>
+
+<ol>
+  <li>
+    <p>To authenticate to your GCP project, use the <code class="language-plaintext highlighter-rouge">gcloud</code> CLI.</p>
   </li>
   <li>
     <p>Run the <code class="language-plaintext highlighter-rouge">terraform apply</code> command.</p>
@@ -2815,484 +3181,217 @@ deployment_unique_name = "mydeploymentname-ABCDE01EG2H"
 
     <ul>
       <li>
+        <p>The release version of the <code class="language-plaintext highlighter-rouge">qumulo-terraform-gcp</code> repository that you applied</p>
+      </li>
+      <li>
+        <p>The name, soft capacity limit, and UUID of your cluster</p>
+      </li>
+      <li>
         <p>Your deployment’s unique name</p>
       </li>
       <li>
-        <p>The names of the created GCS buckets</p>
+        <p>The endpoint IP addresses for your Qumulo cluster (floating IP addresses when configured, otherwise the primary IP addresses)</p>
       </li>
       <li>
-        <p>The floating IP addresses for your Qumulo cluster</p>
-
-        <div class="alert alert-info" role="alert">
-<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> You must specify the floating IP addresses in your <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file explicitly.
-        </div>
-      </li>
-      <li>
-        <p>The primary (static) IP addresses for your Qumulo cluster</p>
+        <p>The primary (static) IP addresses</p>
       </li>
       <li>
         <p>The Qumulo Core Web UI endpoint</p>
       </li>
+      <li>
+        <p>The link to the Provisioner’s entries in Cloud Logging</p>
+      </li>
     </ul>
 
-    <p>For example:</p>
+    <div class="alert alert-info" role="alert">
+<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> The four backslashes (<code class="language-plaintext highlighter-rouge">\\\\</code>) in the <code class="language-plaintext highlighter-rouge">smb</code> endpoint in the following example are intentional because Terraform escapes backslashes when it prints string values; a doubled backslash in the output represents a single backslash. The path that clients use in this example is <code class="language-plaintext highlighter-rouge">\\203.0.113.1\&lt;SMB Share Name&gt;</code>
+    </div>
 
-    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>deployment_unique_name = "mydeploymentname-ABCDE01EG2H"
-...
-persistent_storage_bucket_names = tolist([
-  "ab5cdefghij-my-deployment-klmnopqr9st-qps-1",
-  "ab4cdefghij-my-deployment-klmnopqr8st-qps-2",
-  "ab3cdefghij-my-deployment-klmnopqr7st-qps-3",
-  ...
-  "ab2cdefghij-my-deployment-klmnopqr6st-qps-16",
-])
-qumulo_floating_ips = tolist([
-  "203.0.113.42",
-  "203.0.113.84",
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>applied_wrapper_version = "3.0"
+cluster_name = "CNQ-GCP"
+cluster_soft_capacity_limit_tb = 6000
+cluster_uuid = "12345a6b-7c89-0d12-3456-78fe9012f345"
+deployment_unique_name = "my-deployment-a1b2c3d4"
+endpoint_ips = tolist([
+  "203.0.113.1",
+  "203.0.113.2",
+  "203.0.113.3",
   ...
 ])
-...
-qumulo_primary_ips = tolist([
+endpoints = {
+  "api" = "https://203.0.113.1:8000"
+  "nfs" = "203.0.113.1:/&lt;NFS Export Name&gt;"
+  "smb" = "\\\\203.0.113.1\\&lt;SMB Share Name&gt;"
+  "web_ui" = "https://203.0.113.1"
+}
+primary_ips = tolist([
   "203.0.113.5",
   "203.0.113.6",
-  "203.0.113.7"
+  "203.0.113.7",
 ])
-...
-qumulo_private_url_node1 = "https://203.0.113.5"
+provisioner_log = "https://console.cloud.google.com/logs/query;query=..."
 </code></pre></div>    </div>
   </li>
 </ol>
 
-<h3 id="part-2-to-mount-the-qumulo-file-system">Part 2: To Mount the Qumulo File System</h3>
-
+<h2 id="mounting-the-qumulo-file-system">Part 2: Mounting the Qumulo File System</h2>
 <ol>
   <li>
     <p>To log in to your cluster’s Web UI, use the endpoint from the Terraform output and the username and password that you have configured.</p>
 
     <div class="alert alert-warning" role="alert">
-<span class="alert-title"><span class="fa fa-warning"></span> <strong>Important</strong></span><br> If you change the administrative password for your cluster by using the Qumulo Core Web UI, <code class="language-plaintext highlighter-rouge">qq</code> CLI, or Qumulo REST API after deployment, you must update your password in GCP Secrets Manager.
+<em class="fa fa-warning"></em> <strong>Important</strong><br>       <ul>
+        <li>The system applies the administrator password when it creates your cluster.</li>
+        <li>If you change the administrator password by using the Qumulo Core Web UI, Qumulo REST API, or <code class="language-plaintext highlighter-rouge">qq</code> CLI after deployment, although Terraform configuration remains unaffected, we recommend keeping your secrets store up to date with your cluster's settings, so that future modifications made with Terraform use the correct value.</li>
+      </ul>
     </div>
 
-    <p>You can use the Qumulo Core Web UI to create and manage <a href="../nfs/creating-nfs-export.html">NFS exports</a>, <a href="../smb/creating-smb-share.html">SMB shares</a>, <a href="../snapshots/managing-snapshots.html">snapshots</a>, and <a href="../replicating-data/creating-managing-continuous-replication-relationship.html">continuous replication relationships</a>. You can also <a href="../authentication-qumulo-core/configuring-ad.html">join your cluster to Active Directory</a>, <a href="../authentication-qumulo-core/configuring-ldap.html">configure LDAP</a>, and <a href="../">perform many other operations</a>.</p>
+    <p>You can use the Qumulo Core Web UI to create and manage the following:</p>
+    <ul>
+      <li><a href="../nfs/creating-nfs-export.html">NFS exports</a></li>
+      <li><a href="../smb/creating-smb-share.html">SMB shares</a></li>
+      <li><a href="../snapshots/managing-snapshots.html">Snapshots</a></li>
+      <li><a href="../replicating-data/creating-managing-continuous-replication-relationship.html">Continuous replication relationships</a></li>
+    </ul>
+
+    <p>You can also <a href="../authentication-qumulo-core/configuring-ad.html">join your cluster to Active Directory</a> and <a href="../authentication-qumulo-core/configuring-ldap.html">configure LDAP</a>.</p>
   </li>
   <li>
-    <p>Mount your Qumulo file system by using NFS or SMB and your cluster’s DNS name or IP address.</p>
+    <p>Mount your Qumulo file system by using NFS or SMB and your cluster’s DNS name or an IP address from the Terraform output.</p>
+
+    <div class="alert alert-info" role="alert">
+<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> Clients must be inside a range that you specify in <code class="language-plaintext highlighter-rouge">allow_cidrs</code>, or inside your cluster’s subnetwork.
+    </div>
   </li>
 </ol>
 
-<h2 id="perform-post-deployment-actions">Step 3: Performing Post-Deployment Actions</h2>
+<h2 id="perform-post-deployment-actions">Part 3: Performing Post-Deployment Actions</h2>
 <p>This section describes the common actions you can perform on a CNQ cluster after deploying it.</p>
-
-<h3 id="adding-node-to-existing-cluster">Adding Nodes to an Existing Cluster</h3>
-<div class="alert alert-warning" role="alert">
-<span class="alert-title"><span class="fa fa-warning"></span> <strong>Important</strong></span><br> To add nodes to an existing cluster, the total node count must be greater than that of the current deployment.
-</div>
-
-<ol>
-  <li>Edit the <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file.
-    <ol>
-      <li>Specify the <code class="language-plaintext highlighter-rouge">q_node_count</code>.</li>
-      <li>Set the <code class="language-plaintext highlighter-rouge">q_cluster_version</code> to the Qumulo Core version that your cluster is running.</li>
-    </ol>
-  </li>
-  <li>Run the <code class="language-plaintext highlighter-rouge">terraform apply</code> command.</li>
-  <li>
-    <p>Review the Terraform execution plan and then enter <code class="language-plaintext highlighter-rouge">yes</code>.</p>
-
-    <p>Terraform displays an additional primary (static) IP for the new node. For example:</p>
-
-    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>qumulo_primary_ips = tolist([
-  "203.0.113.5",
-  "203.0.113.6",
-  "203.0.113.7",
-  "203.0.113.8",
-  "203.0.113.9"   
-])
-</code></pre></div>    </div>
-  </li>
-  <li>To ensure that the Provisioner shut downs automatically, monitor the <code class="language-plaintext highlighter-rouge">deployment_unique_name/compute</code> and <code class="language-plaintext highlighter-rouge">deployment_unique_name/last-run-status</code> document paths in the Firestore database for the Provisioner. To monitor the Provisioner’s status, you can watch the Terraform operations in your terminal or <a href="#monitor-provisioner-status">monitor the Provisioner in the GCP Console</a>.</li>
-  <li>To check that the cluster is healthy and has the needed number of nodes, log in to the Qumulo Core Web UI.</li>
-</ol>
-
-<h3 id="removing-node-from-existing-cluster">Removing Nodes from an Existing Cluster</h3>
-<p>Removing nodes from an existing cluster is a two-step process in which you remove the nodes from your cluster’s quorum and then tidy up the GCP resources for the removed nodes.</p>
-
-<h4 id="step-1-remove-nodes-from-the-clusters-quorum">Step 1: Remove Nodes from the Cluster’s Quorum</h4>
-
-<div class="alert alert-warning" role="alert">
-<span class="alert-title"><span class="fa fa-warning"></span> <strong>Important</strong></span><br> You must perform this step while the cluster is running.
-</div>
-
-<ol>
-  <li>
-    <p>Edit the <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file and set the value of <code class="language-plaintext highlighter-rouge">q_target_node_count</code> to a lower number of nodes.</p>
-  </li>
-  <li>
-    <p>Run the <code class="language-plaintext highlighter-rouge">terraform apply</code> command.</p>
-  </li>
-  <li>
-    <p>Review the nodes to be removed and then enter <code class="language-plaintext highlighter-rouge">yes</code>.</p>
-
-    <p>Terraform removes the nodes and displays:</p>
-
-    <ul>
-      <li>
-        <p>Your deployment’s unique name</p>
-      </li>
-      <li>
-        <p>The remaining GCS buckets for your Qumulo cluster</p>
-      </li>
-      <li>
-        <p>The primary (static) IP addresses for the node removed from your Qumulo cluster</p>
-      </li>
-      <li>
-        <p>The Qumulo Core Web UI endpoint</p>
-      </li>
-    </ul>
-
-    <p>For example:</p>
-
-    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>deployment_unique_name = "mydeploymentname-ABCDE01EG2H"
-...
-persistent_storage_bucket_names = tolist([
-  "ab5cdefghij-my-deployment-klmnopqr9st-qps-1",
-  "ab4cdefghij-my-deployment-klmnopqr8st-qps-2",
-  "ab3cdefghij-my-deployment-klmnopqr7st-qps-3",
-  ...
-  "ab2cdefghij-my-deployment-klmnopqr6st-qps-16"
-])
-qumulo_floating_ips = tolist([
-  "203.0.113.42",
-  "203.0.113.84",
-  ...
-])
-...
-qumulo_primary_ips_removed_nodes = "203.0.113.24",
-...
-qumulo_private_url_node1 = "https://203.0.113.10"
-</code></pre></div>    </div>
-  </li>
-</ol>
-
-<h4 id="step-2-tidy-up-gcp-resources-for-removed-nodes">Step 2: Tidy Up GCP Resources for Removed Nodes</h4>
-<ol>
-  <li>
-    <p>Edit the <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file:</p>
-
-    <ol>
-      <li>
-        <p>Set the value of the <code class="language-plaintext highlighter-rouge">q_node_count</code> variable to a lower number of nodes.</p>
-      </li>
-      <li>
-        <p>Set the value of the <code class="language-plaintext highlighter-rouge">q_target_node_count</code> to <code class="language-plaintext highlighter-rouge">null</code>.</p>
-      </li>
-    </ol>
-  </li>
-  <li>
-    <p>Run the <code class="language-plaintext highlighter-rouge">terraform apply</code> command.</p>
-  </li>
-  <li>
-    <p>Review the resources to be removed and then enter <code class="language-plaintext highlighter-rouge">yes</code>.</p>
-  </li>
-  <li>
-    <p>To check that the cluster is healthy and has the needed number of nodes, log in to the Qumulo Core Web UI.</p>
-
-    <p>Terraform tidies up the resources for removed nodes and displays:</p>
-
-    <ul>
-      <li>
-        <p>Your deployment’s unique name</p>
-      </li>
-      <li>
-        <p>The remaining GCS buckets for your Qumulo cluster</p>
-      </li>
-      <li>
-        <p>The remaining floating IP addresses for your Qumulo cluster</p>
-      </li>
-      <li>
-        <p>The remaining primary (static) IP addresses for your Qumulo cluster</p>
-      </li>
-      <li>
-        <p>The Qumulo Core Web UI endpoint</p>
-      </li>
-    </ul>
-
-    <p>For example:</p>
-
-    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>deployment_unique_name = "mydeploymentname-ABCDE01EG2H"
-...
-persistent_storage_bucket_names = tolist([
-  "ab5cdefghij-my-deployment-klmnopqr9st-qps-1",
-  "ab4cdefghij-my-deployment-klmnopqr8st-qps-2",
-  "ab3cdefghij-my-deployment-klmnopqr7st-qps-3",
-  ...
-  "ab2cdefghij-my-deployment-klmnopqr6st-qps-16"
-])
-qumulo_floating_ips = tolist([
-  "203.0.113.42",
-  "203.0.113.84",
-  ...
-])
-...
-qumulo_primary_ips = tolist([
-  "203.0.113.4",
-  "203.0.113.5",
-  "203.0.113.6",
-  "203.0.113.7"
-])
-...
-qumulo_private_url_node1 = "https://203.0.113.10"
-</code></pre></div>    </div>
-  </li>
-</ol>
-
-<h3 id="increasing-soft-capacity-limit-existing-cluster">Increasing the Soft Capacity Limit for an Existing Cluster</h3>
-<p>Increasing the soft capacity limit for an existing cluster is a two-step process in which you configure new persistent storage parameters and then configure new compute and cache deployment parameters.</p>
-
-<h4 id="step-1-set-new-persistent-storage-parameters">Step 1: Set New Persistent Storage Parameters</h4>
-<ol>
-  <li>Edit the <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file in the <code class="language-plaintext highlighter-rouge">persistent-storage</code> directory and set the <code class="language-plaintext highlighter-rouge">soft_capacity_limit</code> variable to a higher value.</li>
-  <li>
-    <p>Run the <code class="language-plaintext highlighter-rouge">terraform apply</code> command.</p>
-
-    <p>Review the Terraform execution plan and then enter <code class="language-plaintext highlighter-rouge">yes</code>.</p>
-
-    <p>Terraform creates new GCS buckets as necessary and displays:</p>
-
-    <ul>
-      <li>
-        <p>The <code class="language-plaintext highlighter-rouge">Apply complete!</code> message with a count of changed resources</p>
-      </li>
-      <li>
-        <p>The names of the created GCS buckets</p>
-      </li>
-      <li>
-        <p>Your deployment’s unique name</p>
-      </li>
-      <li>
-        <p>The new soft capacity limit</p>
-      </li>
-    </ul>
-
-    <p>For example:</p>
-
-    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
-
-Outputs:
-
-persistent_storage_bucket_names = tolist([
-  "ab5cdefghij-my-deployment-klmnopqr9st-qps-1",
-  "ab4cdefghij-my-deployment-klmnopqr8st-qps-2",
-  "ab3cdefghij-my-deployment-klmnopqr7st-qps-3",
-  ...
-  "ab2cdefghij-my-deployment-klmnopqr6st-qps--16"
-])
-deployment_unique_name = "mydeploymentname-ABCDE01EG2H"
-...
-soft_capacity_limit = "1000 TB"
-</code></pre></div>    </div>
-  </li>
-</ol>
-
-<h4 id="step-2-update-existing-compute-and-cache-resource-deployment">Step 2: Update Existing Compute and Cache Resource Deployment</h4>
-<ol>
-  <li>Navigate to the root directory of the <code class="language-plaintext highlighter-rouge">qumulo-terraform-gcp-&lt;x.y&gt;</code> repository.</li>
-  <li>
-    <p>Run the <code class="language-plaintext highlighter-rouge">terraform apply</code> command.</p>
-
-    <p>Review the Terraform execution plan and then enter <code class="language-plaintext highlighter-rouge">yes</code>.</p>
-
-    <p>Terraform updates the necessary IAM roles and GCS bucket policies, adds GCS buckets to the persistent storage list for the cluster, increases the soft capacity limit, and displays the <code class="language-plaintext highlighter-rouge">Apply complete!</code> message.</p>
-
-    <p>When the Provisioner shuts down automatically, this process is complete.</p>
-  </li>
-</ol>
-
-<h3 id="changing-the-gce-instance-type-of-your-cnq-on-gcp-cluster">Changing the GCE Instance Type of Your CNQ on GCP Cluster</h3>
-<p>You can change the GCE instance type, node count, and to convert your cluster from single-zone to multi-zone, or the other way around.</p>
 
 <div class="alert alert-warning" role="alert">
 <em class="fa fa-warning"></em> <strong>Important</strong><br>   <ul>
-    <li>To minimize potential availability interruptions, you must perform the <em>cluster replacement procedure</em> as a two-quorum event. For example, if you stop the existing GCE instances by using the GCP Console and change the GCE instance types, two quorum events occur <em>for each node</em> and the read and write cache isn't optimized for the GCE instance type.</li>
-    <li>Performing the cluster replacement procedure ensures that the required GCE instance types are available in advance.</li>
+    <li>After you create your Qumulo cluster, the deployed version (and the <code class="language-plaintext highlighter-rouge">cluster_version</code> variable) becomes immutable in the Terraform configuration. It isn't possible to upgrade Qumulo Core by changing this variable or by performing a Terraform operation.</li>
+    <li>To upgrade Qumulo Core, use the Qumulo Core Web UI or the <code class="language-plaintext highlighter-rouge">qq</code> CLI. For more information, see <a href="../upgrading-qumulo-core/performing-upgrades.html">Performing Upgrades</a>.</li>
+    <li>For all node addition and machine type change operations, the Qumulo Terraform Provider deploys the same Qumulo Core version as the one that your cluster is currently running.</li>
+    <li>If you upgrade Qumulo Core outside of Terraform, don't change the <code class="language-plaintext highlighter-rouge">cluster_version</code> variable. Changing it to match the upgraded version causes the next <code class="language-plaintext highlighter-rouge">terraform apply</code> command to fail.</li>
   </ul>
 </div>
 
-<p>Changing the GCE instance type of your CNQ on GCP cluster is a three-step process in which you create a new deployment in a new Terraform workspace and join the new GCE instances to a quorum, remove the existing GCE instances, and then clean up your GCS bucket policies.</p>
-
-<h4 id="step-1-create-a-new-deployment-in-a-new-terraform-workspace">Step 1: Create a New Deployment in a New Terraform Workspace</h4>
+<h3 id="adding-node-to-existing-cluster">Adding Nodes to an Existing CNQ on GCP Cluster</h3>
 <ol>
-  <li>To create a new Terraform workspace, run the <code class="language-plaintext highlighter-rouge">terraform workspace new my-new-workspace-name</code> command.</li>
   <li>
-    <p>Edit the <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file:</p>
-
-    <ol>
-      <li>
-        <p>Specify the value for the <code class="language-plaintext highlighter-rouge">gcp_subnet_name</code> variable.</p>
-      </li>
-      <li>
-        <p>Specify the value for the <code class="language-plaintext highlighter-rouge">gcp_zones</code> variable.</p>
-
-        <div class="alert alert-info" role="alert">
-<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> For multi-zone deployments, specify values as a comma-delimited list.
-        </div>
-      </li>
-      <li>
-        <p>Specify the value for the <code class="language-plaintext highlighter-rouge">q_instance_type</code> variable.</p>
-      </li>
-      <li>
-        <p>Set the value of the <code class="language-plaintext highlighter-rouge">q_replacement_cluster</code> variable to <code class="language-plaintext highlighter-rouge">true</code>.</p>
-      </li>
-      <li>
-        <p>Set the value of the <code class="language-plaintext highlighter-rouge">q_existing_deployment_unique_name</code> variable to the current deployment’s name.</p>
-      </li>
-      <li>
-        <p>(Optional) To change the number of nodes, specify the value for the <code class="language-plaintext highlighter-rouge">q_node_count</code> variable.</p>
-      </li>
-    </ol>
-
-    <div class="alert alert-warning" role="alert">
-<span class="alert-title"><span class="fa fa-warning"></span> <strong>Important</strong></span><br> Leave the other variables unchanged.
-    </div>
+    <p>Edit the <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file and set <code class="language-plaintext highlighter-rouge">node_count</code> to a higher value.</p>
   </li>
   <li>
     <p>Run the <code class="language-plaintext highlighter-rouge">terraform apply</code> command.</p>
-
-    <p>Review the Terraform execution plan and then enter <code class="language-plaintext highlighter-rouge">yes</code>.</p>
-
-    <p>Terraform creates resources according to the execution plan and displays:</p>
-
-    <ul>
-      <li>
-        <p>Your deployment’s unique name</p>
-      </li>
-      <li>
-        <p>The names of the created GCS buckets</p>
-      </li>
-      <li>
-        <p>The same floating IP addresses for your Qumulo cluster</p>
-      </li>
-      <li>
-        <p>New primary (static) IP addresses for your Qumulo cluster</p>
-      </li>
-      <li>
-        <p>The Qumulo Core Web UI endpoint</p>
-      </li>
-    </ul>
-
-    <p>For example:</p>
-
-    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>deployment_unique_name = "mydeploymentname-ABCDE01EG2H"
-...
-persistent_storage_bucket_names = tolist([
-  "ab5cdefghij-my-deployment-klmnopqr9st-qps-1",
-  "ab4cdefghij-my-deployment-klmnopqr8st-qps-2",
-  "ab3cdefghij-my-deployment-klmnopqr7st-qps-3",
-  ...
-  "ab2cdefghij-my-deployment-klmnopqr6st-qps--16"
-])
-qumulo_floating_ips = tolist([
-  "203.0.113.42",
-  "203.0.113.84",
-  ...
-])
-...
-qumulo_primary_ips = tolist([
-  "203.0.113.4",
-  "203.0.113.5",
-  "203.0.113.6",
-  "203.0.113.7"
-])
-...
-qumulo_private_url_node1 = "https://203.0.113.10"
-</code></pre></div>    </div>
   </li>
-  <li>To ensure that the Provisioner shut downs automatically, monitor the <code class="language-plaintext highlighter-rouge">deployment_unique_name/compute</code> and <code class="language-plaintext highlighter-rouge">deployment_unique_name/last-run-status</code> document paths in the Firestore database for the Provisioner. To monitor the Provisioner’s status, you can watch the Terraform operations in your terminal or <a href="#monitor-provisioner-status">monitor the Provisioner in the GCP Console</a>.</li>
-  <li>To check that the cluster is healthy and has the needed number of nodes, log in to the Qumulo Core Web UI.</li>
-</ol>
-
-<h4 id="step-2-remove-the-previous-deployment">Step 2: Remove the Previous Deployment</h4>
-<ol>
-  <li>To select the previous Terraform workspace (for example, <code class="language-plaintext highlighter-rouge">default</code>), run the <code class="language-plaintext highlighter-rouge">terraform workspace select default</code> command.</li>
-  <li>To ensure that the correct workspace is selected, run the <code class="language-plaintext highlighter-rouge">terraform workspace show</code> command.</li>
   <li>
-    <p>Run the <code class="language-plaintext highlighter-rouge">terraform destroy</code> command.</p>
-
-    <p>Review the Terraform execution plan and then enter <code class="language-plaintext highlighter-rouge">yes</code>.</p>
-
-    <p>Terraform displays the <code class="language-plaintext highlighter-rouge">Destroy complete!</code> message with a count of destroyed resources.</p>
-
-    <p>The previous deployment is deleted.</p>
+    <p>Review the Terraform execution plan, confirm that it shows an in-place update for your cluster, and then enter <code class="language-plaintext highlighter-rouge">yes</code>.</p>
   </li>
 </ol>
 
-<div class="alert alert-info" role="alert">
-<span class="alert-title"><span class="fa fa-info-circle"></span> <strong>Note</strong></span><br> The persistent storage deployment remains in its original Terraform workspace. You can perform the next cluster replacement procedure in the <code class="language-plaintext highlighter-rouge">default</code> workspace.
+<p>Terraform adds the nodes to your cluster and displays the additional primary (static) IP addresses.</p>
+
+<h3 id="removing-node-from-existing-cluster">Removing Nodes from an Existing CNQ on GCP Cluster</h3>
+<p>Removing nodes is a single Terraform operation. The Qumulo Terraform Provider handles the separate quorum removal and resource cleanup steps.</p>
+
+<div class="alert alert-warning" role="alert">
+<em class="fa fa-warning"></em> <strong>Important</strong><br>   <ul>
+    <li>It isn't possible to choose which specific nodes the Terraform Provider removes from a cluster. To retire a specific node, you must replace the cluster's nodes.</li>
+    <li>Lowering the value of the <code class="language-plaintext highlighter-rouge">node_count</code> variable removes the highest-numbered nodes. For example, to reduce a 4-node cluster to a 3-node cluster, the Terraform Provider removes node <code class="language-plaintext highlighter-rouge">4</code>. In this scenario, it isn't possible to remove node 2 and keep node 4.</li>
+  </ul>
 </div>
 
-<h4 id="step-3-clean-up-gcs-bucket-policies">Step 3: Clean Up GCS Bucket Policies</h4>
 <ol>
-  <li>To list your Terraform workspaces, run the <code class="language-plaintext highlighter-rouge">terraform workspace list</code> command.</li>
-  <li>To select your new Terraform workspace, run the <code class="language-plaintext highlighter-rouge">terraform workspace select &lt;my-new-workspace-name&gt;</code> command.</li>
-  <li>Edit the <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file and set the <code class="language-plaintext highlighter-rouge">q_replacement_cluster</code> variable to <code class="language-plaintext highlighter-rouge">false</code>.</li>
   <li>
-    <p>Run the <code class="language-plaintext highlighter-rouge">terraform apply</code> command. This ensures that the GCS bucket policies have least privilege.</p>
-
+    <p>Edit the <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file and set <code class="language-plaintext highlighter-rouge">node_count</code> to a lower value.</p>
+  </li>
+  <li>
+    <p>Run the <code class="language-plaintext highlighter-rouge">terraform apply</code> command.</p>
+  </li>
+  <li>
     <p>Review the Terraform execution plan and then enter <code class="language-plaintext highlighter-rouge">yes</code>.</p>
-
-    <p>Terraform displays the <code class="language-plaintext highlighter-rouge">Apply complete!</code> message with a count of destroyed resources.</p>
   </li>
 </ol>
 
-<h3 id="deleting-existing-cluster">Deleting an Existing Cluster</h3>
-<p>Deleting a cluster is a two-step process in which you delete your cluster’s compute and cache resources and then delete your persistent storage.</p>
+<p>Terraform removes the highest-numbered nodes from your cluster.</p>
 
+<h3 id="increasing-soft-capacity-limit-existing-cluster">Increasing the Soft Capacity Limit for an Existing CNQ on GCP Cluster</h3>
+<div class="alert alert-warning" role="alert">
+<em class="fa fa-warning"></em> <strong>Important</strong><br>   <ul>
+    <li>A single operation can increase the soft capacity limit by any amount under 5,000 TB.</li>
+    <li>To increase the soft capacity limit by 5,000 TB or more, apply the increase in incremental steps.</li>
+    <li>The maximum soft capacity limit is 10,000 TB. The soft capacity limit also can't exceed the capacity for each node of your <a href="#supported-machine-types">machine type</a> multiplied by your node count.</li>
+    <li>It isn't possible to decrease the soft capacity limit.</li>
+  </ul>
+</div>
+
+<ol>
+  <li>
+    <p>Edit the <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file and set <code class="language-plaintext highlighter-rouge">soft_capacity_limit_tb</code> to a higher value.</p>
+  </li>
+  <li>
+    <p>Run the <code class="language-plaintext highlighter-rouge">terraform apply</code> command.</p>
+  </li>
+  <li>
+    <p>Review the Terraform execution plan and then enter <code class="language-plaintext highlighter-rouge">yes</code>.</p>
+  </li>
+</ol>
+
+<p>Terraform creates new GCS buckets as necessary and increases the soft capacity limit.</p>
+
+<h3 id="changing-the-machine-type">Changing the Machine Type of a CNQ on GCP Cluster</h3>
+<p>The Qumulo Terraform Provider performs the replacement natively within the existing deployment.</p>
+
+<div class="alert alert-warning" role="alert">
+<em class="fa fa-warning"></em> <strong>Important</strong><br>   <ul>
+    <li>Changing the machine type creates new nodes of the specified type, moves the cluster membership to the new nodes, and then deletes the existing nodes. Your cluster remains in service during this operation.</li>
+    <li>The operation preserves the identity and data of your cluster. However, the primary IP addresses of the nodes change.</li>
+    <li>Changing the <code class="language-plaintext highlighter-rouge">availability_zones</code> variable (including a change from a single-zone to a multi-zone deployment) or any node image variable replaces the nodes in the same way.</li>
+    <li>To replace your cluster's nodes without changing the machine type, change the value of the <code class="language-plaintext highlighter-rouge">node_replacement_when_changed</code> variable to any new string, for example the current date.</li>
+  </ul>
+</div>
+
+<ol>
+  <li>
+    <p>Edit the <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file and specify the new <code class="language-plaintext highlighter-rouge">machine_type</code>.</p>
+  </li>
+  <li>
+    <p>Run the <code class="language-plaintext highlighter-rouge">terraform apply</code> command.</p>
+  </li>
+  <li>
+    <p>Review the Terraform execution plan, and then enter <code class="language-plaintext highlighter-rouge">yes</code>.</p>
+  </li>
+</ol>
+
+<h3 id="deleting-existing-cluster">Deleting an Existing CNQ on GCP Cluster</h3>
 <div class="alert alert-danger" role="alert">
 <em class="fa fa-exclamation-circle"></em> <strong>Caution</strong><br>   <ul>
-    <li>When you no longer need your cluster, you must back up all important data on the cluster safely before deleting the cluster.</li>
-    <li>When you delete your cluster's cache and computer resources, it isn't possible to access your persistent storage anymore.</li>
+    <li>When you no longer need your cluster, you must back up all important data on the cluster safely before deleting the cluster. Deleting the cluster deletes its compute and cache resources and its persistent storage.</li>
+    <li>The system won't run the <code class="language-plaintext highlighter-rouge">terraform destroy</code> command unless you disable deletion protection for your cluster and NeuralProtect appliance (if present) and then apply this change.</li>
+    <li>If the user of your <a href="#qumulo-nexus">Nexus API token</a> doesn't have the <strong>Admin</strong> or <strong>Cluster Management Admin</strong> role, the <code class="language-plaintext highlighter-rouge">terraform destroy</code> command deletes all cloud resources and displays a warning, and your cluster remains active in Nexus until an administrator marks it as decommissioned.</li>
   </ul>
 </div>
 
-<h4 id="step-1-to-delete-your-clusters-compute-and-cache-resources">Step 1: To Delete Your Cluster’s Compute and Cache Resources</h4>
 <ol>
-  <li>After you back up your data safely, edit your <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file and set the <code class="language-plaintext highlighter-rouge">term_protection</code> variable to <code class="language-plaintext highlighter-rouge">false</code>.</li>
   <li>
-    <p>Run the <code class="language-plaintext highlighter-rouge">terraform apply</code> command.</p>
-
-    <p>Review the Terraform execution plan and then enter <code class="language-plaintext highlighter-rouge">yes</code>.</p>
-
-    <p>Terraform displays the <code class="language-plaintext highlighter-rouge">Apply complete!</code> message with a count of changed resources.</p>
+    <p>After you back up your data safely, edit your <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file and set the <code class="language-plaintext highlighter-rouge">deletion_protection</code> variable to <code class="language-plaintext highlighter-rouge">false</code>.</p>
+  </li>
+  <li>
+    <p>If your deployment includes a <a href="#configuring-neuralprotect">NeuralProtect</a> appliance, set the <code class="language-plaintext highlighter-rouge">np_deletion_protection</code> variable to <code class="language-plaintext highlighter-rouge">false</code>.</p>
+  </li>
+  <li>
+    <p>Run the <code class="language-plaintext highlighter-rouge">terraform apply</code> command, review the Terraform execution plan, and then enter <code class="language-plaintext highlighter-rouge">yes</code>.</p>
   </li>
   <li>
     <p>Run the <code class="language-plaintext highlighter-rouge">terraform destroy</code> command.</p>
-
-    <p>Review the Terraform execution plan and then enter <code class="language-plaintext highlighter-rouge">yes</code>.</p>
-
-    <p>Terraform deletes all of your cluster’s compute and cache resources and displays the <code class="language-plaintext highlighter-rouge">Destroy complete!</code> message and a count of destroyed resources.</p>
-  </li>
-</ol>
-
-<h4 id="step-2-to-delete-your-clusters-persistent-storage">Step 2: To Delete Your Cluster’s Persistent Storage</h4>
-<ol>
-  <li>Navigate to the <code class="language-plaintext highlighter-rouge">persistent-storage</code> directory.</li>
-  <li>Edit your <code class="language-plaintext highlighter-rouge">terraform.tfvars</code> file and set the <code class="language-plaintext highlighter-rouge">prevent_destroy</code> parameter to <code class="language-plaintext highlighter-rouge">false</code>.</li>
-  <li>
-    <p>Run the <code class="language-plaintext highlighter-rouge">terraform apply</code> command.</p>
-
-    <p>Review the Terraform execution plan and then enter <code class="language-plaintext highlighter-rouge">yes</code>.</p>
-
-    <p>Terraform displays the <code class="language-plaintext highlighter-rouge">Apply complete!</code> message with a count of changed resources.</p>
   </li>
   <li>
-    <p>Run the <code class="language-plaintext highlighter-rouge">terraform destroy</code> command.</p>
-
     <p>Review the Terraform execution plan and then enter <code class="language-plaintext highlighter-rouge">yes</code>.</p>
 
-    <p>Terraform deletes all of your cluster’s persistent storage and displays the <code class="language-plaintext highlighter-rouge">Destroy complete!</code> message and a count of destroyed resources.</p>
+    <p>Terraform deletes all of your cluster’s resources, including the persistent storage, and displays the <code class="language-plaintext highlighter-rouge">Destroy complete!</code> message with a count of destroyed resources.</p>
   </li>
 </ol>
-
 
    
 
@@ -3340,11 +3439,19 @@ qumulo_private_url_node1 = "https://203.0.113.10"
           
             
             
+  <li><a href="/cloud-native-gcp-administrator-guide/getting-started/terraform-legacy.html">Deploying with Legacy Terraform (Deprecated)</a></li>
+            
+          
+            
+            
   <li><a href="/cloud-native-gcp-administrator-guide/getting-started/supported-configurations-known-limits.html">Supported Configurations and Known Limits</a></li>
             
           
         
 </ul>
+        
+    
+      
         
     
       
